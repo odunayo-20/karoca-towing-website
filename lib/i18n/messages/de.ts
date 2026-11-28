@@ -11,6 +11,7 @@ const de: Dictionary = {
     howItWorks: "So funktioniert’s",
     coverage: "Einsatzgebiet",
     help: "Hilfe",
+    about: "Über uns",
   },
   header: {
     call: "Anrufen",
@@ -163,6 +164,45 @@ const de: Dictionary = {
       waitingQuestion: "Was soll ich tun, während ich warte?",
       areaQuestion: "Sind Sie in meiner Gegend im Einsatz?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "Über uns – Surać Towing",
+      description:
+        "Wer wir sind und wie wir arbeiten: Surać Towing, Abschleppdienst und Pannenhilfe.",
+    },
+    title: "Über uns",
+    intro: "Wenn Ihr Fahrzeug stehen bleibt, bringen wir es wieder in Gang oder dorthin, wo es hin muss.",
+    who: {
+      title: "Wer wir sind",
+      paragraphs: [
+        "Surać Towing ist ein Abschleppdienst mit Pannenhilfe. Wir helfen bei Pannen, Unfällen, Reifenschäden, leerem Tank, ausgesperrten Fahrern und Fahrzeugen, die abseits der Straße feststecken.",
+        "Unser Ansatz ist einfach: Wir gehen ans Telefon, sagen Ihnen klar, was wir tun und was es kostet, und kommen zu Ihnen.",
+      ],
+    },
+    principles: {
+      title: "Worauf Sie sich verlassen können",
+      intro: "Das sagen wir Ihnen bei jedem Anruf zu.",
+      items: {
+        available: {
+        title: "Rund um die Uhr erreichbar",
+        text: "Pannen halten sich nicht an Bürozeiten. Sie erreichen uns tagsüber und nachts, am Wochenende und an Feiertagen.",
+      },
+        price: {
+        title: "Preis vor dem Einsatz",
+        text: "Bevor wir losfahren, sagen wir Ihnen, was der Einsatz kostet.",
+      },
+        care: {
+        title: "Sorgfalt mit Ihrem Fahrzeug",
+        text: "Wir behandeln Ihr Fahrzeug, als wäre es unser eigenes – vom Aufladen bis zur Übergabe.",
+      },
+        communication: {
+        title: "Klare Kommunikation",
+        text: "Wir sagen Ihnen, was wir tun und wann wir ungefähr ankommen, ohne vage Versprechen.",
+      },
+      },
+    },
+    servicesLink: "Alle Leistungen ansehen",
   },
   footer: {
     rights: "Alle Rechte vorbehalten.",

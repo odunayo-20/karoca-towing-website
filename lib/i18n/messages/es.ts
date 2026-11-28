@@ -11,6 +11,7 @@ const es: Dictionary = {
     howItWorks: "Cómo funciona",
     coverage: "Zona de cobertura",
     help: "Ayuda",
+    about: "Sobre nosotros",
   },
   header: {
     call: "Llamar",
@@ -163,6 +164,45 @@ const es: Dictionary = {
       waitingQuestion: "¿Qué hago mientras espero?",
       areaQuestion: "¿Trabajáis en mi zona?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "Sobre nosotros – Surać Towing",
+      description:
+        "Quiénes somos y cómo trabajamos: Surać Towing, grúa y asistencia en carretera.",
+    },
+    title: "Sobre nosotros",
+    intro: "Cuando tu vehículo se detiene, lo ponemos en marcha o lo llevamos a donde tiene que ir.",
+    who: {
+      title: "Quiénes somos",
+      paragraphs: [
+        "Surać Towing es un servicio de grúa y asistencia en carretera. Atendemos averías, accidentes, pinchazos, depósitos vacíos, llaves olvidadas dentro y vehículos atascados fuera de la carretera.",
+        "Nuestra forma de trabajar es sencilla: atendemos la llamada, te decimos con claridad qué haremos y cuánto costará, y llegamos hasta ti.",
+      ],
+    },
+    principles: {
+      title: "Con qué puedes contar",
+      intro: "Nuestro compromiso cada vez que nos llamas.",
+      items: {
+        available: {
+        title: "Disponibles a cualquier hora",
+        text: "Las averías no respetan horarios. Puedes llamarnos de día o de noche, los fines de semana y festivos.",
+      },
+        price: {
+        title: "Precio antes de empezar",
+        text: "Antes de salir, te decimos cuánto costará el servicio.",
+      },
+        care: {
+        title: "Cuidado con tu vehículo",
+        text: "Tratamos tu vehículo como si fuera nuestro, desde la carga hasta la entrega.",
+      },
+        communication: {
+        title: "Comunicación clara",
+        text: "Te decimos qué haremos y cuándo llegaremos aproximadamente, sin promesas vagas.",
+      },
+      },
+    },
+    servicesLink: "Ver todos los servicios",
   },
   footer: {
     rights: "Todos los derechos reservados.",

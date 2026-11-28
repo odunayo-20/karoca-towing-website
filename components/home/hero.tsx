@@ -1,6 +1,5 @@
-import Image from "next/image";
-
 import { CallButton } from "@/components/call-button";
+import { LogoPanel } from "@/components/logo-panel";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -47,19 +46,7 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
           </div>
         </div>
 
-        <div className="hidden overflow-hidden rounded-3xl bg-ink-raised ring-1 ring-ink-foreground/10 lg:block">
-          <div className="p-10">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={2172}
-              height={724}
-              sizes="480px"
-              className="h-auto w-full"
-            />
-          </div>
-          <div className="hazard-stripe h-3" aria-hidden="true" />
-        </div>
+        <LogoPanel className="hidden lg:block" />
       </div>
     </section>
   );

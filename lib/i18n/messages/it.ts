@@ -11,6 +11,7 @@ const it: Dictionary = {
     howItWorks: "Come funziona",
     coverage: "Zona di copertura",
     help: "Aiuto",
+    about: "Chi siamo",
   },
   header: {
     call: "Chiama",
@@ -163,6 +164,45 @@ const it: Dictionary = {
       waitingQuestion: "Cosa devo fare mentre aspetto?",
       areaQuestion: "Lavorate nella mia zona?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "Chi siamo – Surać Towing",
+      description:
+        "Chi siamo e come lavoriamo: Surać Towing, carro attrezzi e soccorso stradale.",
+    },
+    title: "Chi siamo",
+    intro: "Quando il tuo veicolo si ferma, lo rimettiamo in moto o lo portiamo dove deve andare.",
+    who: {
+      title: "La nostra attività",
+      paragraphs: [
+        "Surać Towing è un servizio di carro attrezzi e soccorso stradale. Interveniamo per guasti, incidenti, gomme forate, serbatoi vuoti, chiavi chiuse dentro e veicoli bloccati fuori strada.",
+        "Il nostro approccio è semplice: rispondiamo alla chiamata, ti diciamo chiaramente cosa faremo e quanto costerà, e arriviamo da te.",
+      ],
+    },
+    principles: {
+      title: "Su cosa puoi contare",
+      intro: "Il nostro impegno ogni volta che ci chiami.",
+      items: {
+        available: {
+        title: "Raggiungibili a ogni ora",
+        text: "I guasti non rispettano l’orario d’ufficio. Puoi chiamarci di giorno e di notte, nei fine settimana e nei festivi.",
+      },
+        price: {
+        title: "Prezzo prima di partire",
+        text: "Prima di metterci in viaggio, ti diciamo quanto costerà l’intervento.",
+      },
+        care: {
+        title: "Cura del tuo veicolo",
+        text: "Trattiamo il tuo veicolo come se fosse nostro, dal carico alla consegna.",
+      },
+        communication: {
+        title: "Comunicazione chiara",
+        text: "Ti diciamo cosa faremo e più o meno quando arriveremo, senza promesse vaghe.",
+      },
+      },
+    },
+    servicesLink: "Vedi tutti i servizi",
   },
   footer: {
     rights: "Tutti i diritti riservati.",

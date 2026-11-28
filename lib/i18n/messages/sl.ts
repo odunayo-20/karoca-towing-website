@@ -11,6 +11,7 @@ const sl: Dictionary = {
     howItWorks: "Kako deluje",
     coverage: "Območje delovanja",
     help: "Pomoč",
+    about: "O nas",
   },
   header: {
     call: "Pokliči",
@@ -163,6 +164,45 @@ const sl: Dictionary = {
       waitingQuestion: "Kaj naj naredim, medtem ko čakam?",
       areaQuestion: "Ali delujete na mojem območju?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "O nas – Surać Towing",
+      description:
+        "Kdo smo in kako delamo: Surać Towing, vleka in pomoč na cesti.",
+    },
+    title: "O nas",
+    intro: "Ko se vaše vozilo ustavi, ga spet zaženemo ali odpeljemo tja, kamor mora.",
+    who: {
+      title: "Kdo smo",
+      paragraphs: [
+        "Surać Towing je služba za vleko in pomoč na cesti. Pomagamo pri okvarah, nesrečah, praznih pnevmatikah, praznih rezervoarjih, zaklenjenih ključih in vozilih, ki so obtičala zunaj ceste.",
+        "Naš pristop je preprost: oglasimo se na klic, jasno povemo, kaj bomo naredili in koliko bo stalo, ter pridemo do vas.",
+      ],
+    },
+    principles: {
+      title: "Na kaj se lahko zanesete",
+      intro: "Naša zaveza ob vsakem vašem klicu.",
+      items: {
+        available: {
+        title: "Dosegljivi ves čas",
+        text: "Okvare se ne držijo delovnega časa. Pokličete nas lahko podnevi in ponoči, ob vikendih in praznikih.",
+      },
+        price: {
+        title: "Cena pred začetkom",
+        text: "Preden se odpravimo na pot, vam povemo, koliko bo stala storitev.",
+      },
+        care: {
+        title: "Skrb za vaše vozilo",
+        text: "Z vašim vozilom ravnamo, kot da je naše, od nakladanja do predaje.",
+      },
+        communication: {
+        title: "Jasna komunikacija",
+        text: "Povemo vam, kaj bomo naredili in kdaj približno pridemo, brez meglenih obljub.",
+      },
+      },
+    },
+    servicesLink: "Oglejte si vse storitve",
   },
   footer: {
     rights: "Vse pravice pridržane.",

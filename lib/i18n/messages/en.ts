@@ -11,6 +11,7 @@ const en: Dictionary = {
     howItWorks: "How it works",
     coverage: "Coverage",
     help: "Help",
+    about: "About us",
   },
   header: {
     call: "Call",
@@ -163,6 +164,45 @@ const en: Dictionary = {
       waitingQuestion: "What should I do while I wait?",
       areaQuestion: "Do you work in my area?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "About us – Surać Towing",
+      description:
+        "Who we are and how we work at Surać Towing, a towing and roadside help service.",
+    },
+    title: "About us",
+    intro: "When your vehicle stops, we get it moving again or take it where it needs to go.",
+    who: {
+      title: "Who we are",
+      paragraphs: [
+        "Surać Towing is a towing and roadside help service. We handle breakdowns, accidents, flat tyres, empty tanks, lockouts and vehicles stuck off the road.",
+        "Our approach is simple: answer the call, tell you clearly what we will do and what it will cost, and get to you.",
+      ],
+    },
+    principles: {
+      title: "What you can expect",
+      intro: "What we commit to every time you call us.",
+      items: {
+        available: {
+        title: "Reachable around the clock",
+        text: "Breakdowns don’t keep office hours. You can call us day or night, on weekends and holidays.",
+      },
+        price: {
+        title: "Price before we start",
+        text: "Before we set off, we tell you what the job will cost.",
+      },
+        care: {
+        title: "Care for your vehicle",
+        text: "We treat your vehicle as if it were our own, from loading to handover.",
+      },
+        communication: {
+        title: "Clear communication",
+        text: "We tell you what we will do and roughly when we will arrive, without vague promises.",
+      },
+      },
+    },
+    servicesLink: "See all our services",
   },
   footer: {
     rights: "All rights reserved.",

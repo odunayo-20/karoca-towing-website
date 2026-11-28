@@ -11,6 +11,7 @@ const cs: Dictionary = {
     howItWorks: "Jak to funguje",
     coverage: "Oblast působení",
     help: "Pomoc",
+    about: "O nás",
   },
   header: {
     call: "Zavolat",
@@ -163,6 +164,45 @@ const cs: Dictionary = {
       waitingQuestion: "Co mám dělat, než dorazíte?",
       areaQuestion: "Působíte v mé oblasti?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "O nás – Surać Towing",
+      description:
+        "Kdo jsme a jak pracujeme: Surać Towing, odtahová služba a pomoc na silnici.",
+    },
+    title: "O nás",
+    intro: "Když vaše vozidlo zastaví, rozjedeme ho, nebo ho odvezeme tam, kam potřebuje.",
+    who: {
+      title: "Kdo jsme",
+      paragraphs: [
+        "Surać Towing je odtahová služba a pomoc na silnici. Řešíme poruchy, nehody, prázdné pneumatiky, prázdné nádrže, zabouchnuté klíče i vozidla uvízlá mimo silnici.",
+        "Náš přístup je jednoduchý: zvedneme telefon, jasně vám řekneme, co uděláme a kolik to bude stát, a přijedeme za vámi.",
+      ],
+    },
+    principles: {
+      title: "Na co se můžete spolehnout",
+      intro: "K čemu se zavazujeme při každém vašem telefonátu.",
+      items: {
+        available: {
+        title: "Dostupní nonstop",
+        text: "Poruchy se neřídí pracovní dobou. Zavolat nám můžete ve dne i v noci, o víkendu i o svátcích.",
+      },
+        price: {
+        title: "Cena předem",
+        text: "Než vyrazíme, řekneme vám, kolik bude zásah stát.",
+      },
+        care: {
+        title: "Péče o vaše vozidlo",
+        text: "S vaším vozidlem zacházíme, jako by bylo naše, od naložení po předání.",
+      },
+        communication: {
+        title: "Jasná komunikace",
+        text: "Řekneme vám, co uděláme a kdy zhruba dorazíme, bez vágních slibů.",
+      },
+      },
+    },
+    servicesLink: "Zobrazit všechny služby",
   },
   footer: {
     rights: "Všechna práva vyhrazena.",

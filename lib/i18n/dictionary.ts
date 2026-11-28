@@ -19,6 +19,7 @@ export interface Dictionary {
     howItWorks: string;
     coverage: string;
     help: string;
+    about: string;
   };
   header: {
     call: string;
@@ -82,6 +83,19 @@ export interface Dictionary {
       /** Answered with `coverage.text`. */
       areaQuestion: string;
     };
+  };
+  aboutPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    who: { title: string; paragraphs: [string, string] };
+    principles: {
+      title: string;
+      intro: string;
+      /** `available` is only shown when `business.openAllHours` is true. */
+      items: Record<"available" | "price" | "care" | "communication", TitledText>;
+    };
+    servicesLink: string;
   };
   footer: { rights: string; languages: string };
 }

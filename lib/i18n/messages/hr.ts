@@ -11,6 +11,7 @@ const hr: Dictionary = {
     howItWorks: "Kako radimo",
     coverage: "Područje rada",
     help: "Pomoć",
+    about: "O nama",
   },
   header: {
     call: "Nazovi",
@@ -163,6 +164,45 @@ const hr: Dictionary = {
       waitingQuestion: "Što da radim dok čekam?",
       areaQuestion: "Radite li na mom području?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "O nama – Surać Towing",
+      description:
+        "Tko smo i kako radimo u Surać Towingu, službi za šlepanje i pomoć na cesti.",
+    },
+    title: "O nama",
+    intro: "Kad vam vozilo stane, pokrećemo ga ili ga odvozimo tamo gdje treba.",
+    who: {
+      title: "Tko smo",
+      paragraphs: [
+        "Surać Towing je služba za šlepanje i pomoć na cesti. Rješavamo kvarove, nesreće, probušene gume, prazne spremnike, zaključana vozila i vozila zaglavljena izvan ceste.",
+        "Naš pristup je jednostavan: javimo se na poziv, jasno vam kažemo što ćemo napraviti i koliko će koštati te dođemo do vas.",
+      ],
+    },
+    principles: {
+      title: "Na što možete računati",
+      intro: "Što možete očekivati svaki put kad nas nazovete.",
+      items: {
+        available: {
+        title: "Dostupni u svako doba",
+        text: "Kvarovi ne poštuju radno vrijeme. Možete nas nazvati danju i noću, vikendom i blagdanom.",
+      },
+        price: {
+        title: "Cijena prije početka",
+        text: "Prije nego što krenemo, kažemo vam koliko će usluga koštati.",
+      },
+        care: {
+        title: "Pažnja prema vašem vozilu",
+        text: "S vašim vozilom postupamo kao da je naše, od utovara do predaje.",
+      },
+        communication: {
+        title: "Jasna komunikacija",
+        text: "Kažemo vam što ćemo napraviti i otprilike kada stižemo, bez nejasnih obećanja.",
+      },
+      },
+    },
+    servicesLink: "Pogledajte sve usluge",
   },
   footer: {
     rights: "Sva prava pridržana.",

@@ -20,6 +20,7 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
     { href: `/${locale}/services`, label: nav.services },
     { href: `/${locale}#how-it-works`, label: nav.howItWorks },
     { href: `/${locale}#coverage`, label: nav.coverage },
+    { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/help`, label: nav.help },
   ];
 

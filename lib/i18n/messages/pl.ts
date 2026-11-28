@@ -11,6 +11,7 @@ const pl: Dictionary = {
     howItWorks: "Jak to działa",
     coverage: "Obszar działania",
     help: "Pomoc",
+    about: "O nas",
   },
   header: {
     call: "Zadzwoń",
@@ -163,6 +164,45 @@ const pl: Dictionary = {
       waitingQuestion: "Co robić w oczekiwaniu na pomoc?",
       areaQuestion: "Czy działacie w mojej okolicy?",
     },
+  },
+  aboutPage: {
+    meta: {
+      title: "O nas – Surać Towing",
+      description:
+        "Kim jesteśmy i jak pracujemy: Surać Towing, holowanie i pomoc drogowa.",
+    },
+    title: "O nas",
+    intro: "Gdy Twój pojazd stanie, uruchomimy go albo zawieziemy tam, gdzie trzeba.",
+    who: {
+      title: "Kim jesteśmy",
+      paragraphs: [
+        "Surać Towing to firma zajmująca się holowaniem i pomocą drogową. Pomagamy przy awariach, wypadkach, przebitych oponach, pustych bakach, zatrzaśniętych kluczach i pojazdach, które utknęły poza drogą.",
+        "Nasze podejście jest proste: odbieramy telefon, jasno mówimy, co zrobimy i ile to będzie kosztować, i przyjeżdżamy do Ciebie.",
+      ],
+    },
+    principles: {
+      title: "Na co możesz liczyć",
+      intro: "Nasze zobowiązania przy każdym telefonie.",
+      items: {
+        available: {
+        title: "Dostępni całą dobę",
+        text: "Awarie nie trzymają się godzin pracy. Możesz dzwonić w dzień i w nocy, w weekendy i święta.",
+      },
+        price: {
+        title: "Cena przed rozpoczęciem",
+        text: "Zanim wyruszymy, powiemy Ci, ile będzie kosztować usługa.",
+      },
+        care: {
+        title: "Dbałość o Twój pojazd",
+        text: "Traktujemy Twój pojazd jak własny, od załadunku po przekazanie.",
+      },
+        communication: {
+        title: "Jasna komunikacja",
+        text: "Mówimy, co zrobimy i mniej więcej kiedy przyjedziemy, bez mglistych obietnic.",
+      },
+      },
+    },
+    servicesLink: "Zobacz wszystkie usługi",
   },
   footer: {
     rights: "Wszelkie prawa zastrzeżone.",
