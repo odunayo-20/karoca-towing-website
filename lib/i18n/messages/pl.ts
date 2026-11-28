@@ -10,11 +10,14 @@ const pl: Dictionary = {
     services: "Usługi",
     howItWorks: "Jak to działa",
     coverage: "Obszar działania",
+    help: "Pomoc",
   },
   header: {
     call: "Zadzwoń",
     languageLabel: "Wybierz język",
     mainNavLabel: "Nawigacja główna",
+    menuLabel: "Menu",
+    closeLabel: "Zamknij",
   },
   hero: {
     badge: "Czynni całą dobę",
@@ -118,6 +121,47 @@ const pl: Dictionary = {
         { title: "Pora", text: "Kiedy potrzebujesz pomocy: w dzień, w nocy lub w święto." },
         { title: "Sprzęt", text: "Czy potrzebna jest wyciągarka lub inny specjalny sprzęt." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Pomoc – Surać Towing",
+      description:
+        "Co nam powiedzieć, gdy dzwonisz, odpowiedzi na częste pytania i jak się z nami skontaktować o każdej porze.",
+    },
+    title: "Pomoc i kontakt",
+    intro:
+      "Najszybciej uzyskasz pomoc, dzwoniąc do nas. Te odpowiedzi dotyczą najczęstszych pytań.",
+    checklist: {
+      title: "Co nam powiedzieć, gdy dzwonisz",
+      intro: "Przygotowanie tych informacji oszczędza czas.",
+      items: [
+        "Gdzie jesteś: adres, nazwa drogi, kilometr lub pobliski punkt orientacyjny.",
+        "Twój pojazd: marka, model, kolor i numer rejestracyjny.",
+        "Co się stało: nie odpala, wypadek, przebita opona, brak paliwa, zatrzaśnięte klucze lub utknięcie.",
+        "Dokąd zawieźć pojazd: do warsztatu, do domu lub pod inny adres.",
+        "Numer telefonu, pod którym możemy się z Tobą skontaktować.",
+      ],
+    },
+    faq: {
+      title: "Częste pytania",
+      cost: {
+        question: "Ile to będzie kosztować?",
+        answer:
+          "Cena zależy od odległości, pojazdu, pory i ewentualnego specjalnego sprzętu. Zadzwoń, a podamy cenę dla Twojego przypadku.",
+      },
+      arrival: {
+        question: "Jak szybko do mnie dojedziecie?",
+        answer:
+          "To zależy od tego, gdzie jesteś, i od ruchu. Gdy zadzwonisz, powiemy, kiedy mniej więcej przyjedzie kierowca.",
+      },
+      forSomeoneElse: {
+        question: "Czy mogę zadzwonić w imieniu kogoś innego?",
+        answer:
+          "Tak. Powiedz nam dokładnie, gdzie jest pojazd, i podaj numer telefonu osoby, która przy nim czeka.",
+      },
+      waitingQuestion: "Co robić w oczekiwaniu na pomoc?",
+      areaQuestion: "Czy działacie w mojej okolicy?",
     },
   },
   footer: {

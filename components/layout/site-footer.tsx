@@ -1,10 +1,11 @@
 import { Phone } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 import { business } from "@/lib/business";
-import { localeNames, locales, type Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
+
+import { LanguageLinks } from "./language-links";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -36,25 +37,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
           </a>
         </div>
 
-        <nav aria-label={footer.languages}>
-          <p className="mb-2 text-sm font-medium text-ink-muted">
-            {footer.languages}
-          </p>
-          <ul className="flex flex-wrap gap-x-1 gap-y-0.5">
-            {locales.map((target) => (
-              <li key={target}>
-                <Link
-                  href={`/${target}`}
-                  hrefLang={target}
-                  aria-current={target === locale ? "true" : undefined}
-                  className="inline-flex min-h-9 items-center rounded-md px-2 text-sm text-ink-muted hover:text-ink-foreground aria-[current=true]:font-semibold aria-[current=true]:text-ink-foreground"
-                >
-                  {localeNames[target]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <LanguageLinks locale={locale} label={footer.languages} />
       </div>
       <p className="border-t border-ink-foreground/10 px-4 py-4 text-center text-sm text-ink-muted">
         © {business.name}. {footer.rights}

@@ -10,11 +10,14 @@ const cs: Dictionary = {
     services: "Služby",
     howItWorks: "Jak to funguje",
     coverage: "Oblast působení",
+    help: "Pomoc",
   },
   header: {
     call: "Zavolat",
     languageLabel: "Vyberte jazyk",
     mainNavLabel: "Hlavní navigace",
+    menuLabel: "Nabídka",
+    closeLabel: "Zavřít",
   },
   hero: {
     badge: "Nonstop 24/7",
@@ -118,6 +121,47 @@ const cs: Dictionary = {
         { title: "Čas", text: "Kdy pomoc potřebujete: ve dne, v noci nebo o svátku." },
         { title: "Vybavení", text: "Zda je potřeba naviják nebo jiné speciální vybavení." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Pomoc – Surać Towing",
+      description:
+        "Co nám říct při telefonátu, odpovědi na časté otázky a jak nás zastihnout kdykoli.",
+    },
+    title: "Pomoc a kontakt",
+    intro:
+      "Nejrychleji pomoc získáte telefonátem. Tyto odpovědi pokrývají nejčastější otázky.",
+    checklist: {
+      title: "Co nám říct při telefonátu",
+      intro: "Když to budete mít připravené, ušetříme čas.",
+      items: [
+        "Kde jste: adresa, název silnice, kilometr nebo blízký orientační bod.",
+        "Vaše vozidlo: značka, model, barva a registrační značka.",
+        "Co se stalo: nestartuje, nehoda, prázdná pneumatika, došlo palivo, zabouchnuté klíče nebo uvíznutí.",
+        "Kam má vozidlo jet: do servisu, domů nebo na jinou adresu.",
+        "Telefonní číslo, na kterém vás zastihneme.",
+      ],
+    },
+    faq: {
+      title: "Časté otázky",
+      cost: {
+        question: "Kolik to bude stát?",
+        answer:
+          "Cena závisí na vzdálenosti, vozidle, čase a případném speciálním vybavení. Zavolejte nám a řekneme vám cenu pro váš případ.",
+      },
+      arrival: {
+        question: "Jak rychle k vám dorazíte?",
+        answer:
+          "Záleží na tom, kde jste, a na provozu. Při telefonátu vám řekneme, kdy zhruba řidič dorazí.",
+      },
+      forSomeoneElse: {
+        question: "Mohu volat za někoho jiného?",
+        answer:
+          "Ano. Řekněte nám přesně, kde vozidlo je, a dejte nám telefonní číslo osoby, která u něj čeká.",
+      },
+      waitingQuestion: "Co mám dělat, než dorazíte?",
+      areaQuestion: "Působíte v mé oblasti?",
     },
   },
   footer: {

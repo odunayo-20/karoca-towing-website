@@ -7,10 +7,26 @@ interface TitledText {
   text: string;
 }
 
+interface QuestionAnswer {
+  question: string;
+  answer: string;
+}
+
 export interface Dictionary {
   meta: { title: string; description: string };
-  nav: { services: string; howItWorks: string; coverage: string };
-  header: { call: string; languageLabel: string; mainNavLabel: string };
+  nav: {
+    services: string;
+    howItWorks: string;
+    coverage: string;
+    help: string;
+  };
+  header: {
+    call: string;
+    languageLabel: string;
+    mainNavLabel: string;
+    menuLabel: string;
+    closeLabel: string;
+  };
   hero: {
     badge: string;
     title: string;
@@ -49,6 +65,22 @@ export interface Dictionary {
       title: string;
       text: string;
       factors: [TitledText, TitledText, TitledText, TitledText];
+    };
+  };
+  helpPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    checklist: { title: string; intro: string; items: string[] };
+    faq: {
+      title: string;
+      cost: QuestionAnswer;
+      arrival: QuestionAnswer;
+      forSomeoneElse: QuestionAnswer;
+      /** Answered with `steps.safety.text`, so the advice lives in one place. */
+      waitingQuestion: string;
+      /** Answered with `coverage.text`. */
+      areaQuestion: string;
     };
   };
   footer: { rights: string; languages: string };

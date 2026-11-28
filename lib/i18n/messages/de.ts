@@ -10,11 +10,14 @@ const de: Dictionary = {
     services: "Leistungen",
     howItWorks: "So funktioniert’s",
     coverage: "Einsatzgebiet",
+    help: "Hilfe",
   },
   header: {
     call: "Anrufen",
     languageLabel: "Sprache wählen",
     mainNavLabel: "Hauptnavigation",
+    menuLabel: "Menü",
+    closeLabel: "Schließen",
   },
   hero: {
     badge: "24/7 erreichbar",
@@ -118,6 +121,47 @@ const de: Dictionary = {
         { title: "Zeitpunkt", text: "Wann Sie Hilfe brauchen: tagsüber, nachts oder an Feiertagen." },
         { title: "Ausrüstung", text: "Ob eine Seilwinde oder andere Spezialausrüstung nötig ist." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Hilfe – Surać Towing",
+      description:
+        "Was Sie uns beim Anruf sagen sollten, Antworten auf häufige Fragen und wie Sie uns jederzeit erreichen.",
+    },
+    title: "Hilfe und Kontakt",
+    intro:
+      "Am schnellsten bekommen Sie Hilfe per Anruf. Hier finden Sie Antworten auf die häufigsten Fragen.",
+    checklist: {
+      title: "Was Sie uns beim Anruf sagen sollten",
+      intro: "Wenn Sie das bereithalten, sparen wir Zeit.",
+      items: [
+        "Wo Sie sind: Adresse, Straßenname, Kilometerangabe oder ein Orientierungspunkt in der Nähe.",
+        "Ihr Fahrzeug: Marke, Modell, Farbe und Kennzeichen.",
+        "Was passiert ist: springt nicht an, Unfall, Reifenpanne, kein Kraftstoff, ausgesperrt oder festgefahren.",
+        "Wohin das Fahrzeug soll: in eine Werkstatt, nach Hause oder an eine andere Adresse.",
+        "Eine Telefonnummer, unter der wir Sie erreichen.",
+      ],
+    },
+    faq: {
+      title: "Häufige Fragen",
+      cost: {
+        question: "Was kostet das?",
+        answer:
+          "Der Preis hängt von Entfernung, Fahrzeug, Zeitpunkt und eventuell nötiger Spezialausrüstung ab. Rufen Sie uns an, wir nennen Ihnen den Preis für Ihren Fall.",
+      },
+      arrival: {
+        question: "Wie schnell sind Sie bei mir?",
+        answer:
+          "Das hängt davon ab, wo Sie sind, und vom Verkehr. Beim Anruf sagen wir Ihnen ungefähr, wann der Fahrer ankommt.",
+      },
+      forSomeoneElse: {
+        question: "Kann ich für jemand anderen anrufen?",
+        answer:
+          "Ja. Sagen Sie uns genau, wo das Fahrzeug steht, und nennen Sie uns die Telefonnummer der Person, die dort wartet.",
+      },
+      waitingQuestion: "Was soll ich tun, während ich warte?",
+      areaQuestion: "Sind Sie in meiner Gegend im Einsatz?",
     },
   },
   footer: {

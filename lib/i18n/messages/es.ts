@@ -10,11 +10,14 @@ const es: Dictionary = {
     services: "Servicios",
     howItWorks: "Cómo funciona",
     coverage: "Zona de cobertura",
+    help: "Ayuda",
   },
   header: {
     call: "Llamar",
     languageLabel: "Elige el idioma",
     mainNavLabel: "Navegación principal",
+    menuLabel: "Menú",
+    closeLabel: "Cerrar",
   },
   hero: {
     badge: "Abiertos las 24 horas",
@@ -118,6 +121,47 @@ const es: Dictionary = {
         { title: "Momento", text: "Cuándo necesitas ayuda: de día, de noche o en festivo." },
         { title: "Equipo", text: "Si hace falta un cabrestante u otro equipo especial." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Ayuda – Surać Towing",
+      description:
+        "Qué decirnos cuando llames, respuestas a preguntas frecuentes y cómo contactarnos a cualquier hora.",
+    },
+    title: "Ayuda y contacto",
+    intro:
+      "La forma más rápida de recibir ayuda es llamarnos. Estas respuestas cubren las preguntas más comunes.",
+    checklist: {
+      title: "Qué decirnos cuando llames",
+      intro: "Tenerlo preparado ahorra tiempo.",
+      items: [
+        "Dónde estás: dirección, nombre de la carretera, punto kilométrico o una referencia cercana.",
+        "Tu vehículo: marca, modelo, color y matrícula.",
+        "Qué ha pasado: no arranca, accidente, pinchazo, sin combustible, llaves dentro o atascado.",
+        "Adónde llevar el vehículo: a un taller, a tu casa o a otra dirección.",
+        "Un número de teléfono en el que podamos localizarte.",
+      ],
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      cost: {
+        question: "¿Cuánto costará?",
+        answer:
+          "El precio depende de la distancia, el vehículo, el momento y el equipo especial necesario. Llámanos y te diremos el precio para tu caso.",
+      },
+      arrival: {
+        question: "¿Cuánto tardáis en llegar?",
+        answer:
+          "Depende de dónde estés y del tráfico. Cuando llames, te diremos aproximadamente cuándo llegará el conductor.",
+      },
+      forSomeoneElse: {
+        question: "¿Puedo llamar por otra persona?",
+        answer:
+          "Sí. Dinos exactamente dónde está el vehículo y danos el teléfono de la persona que espera junto a él.",
+      },
+      waitingQuestion: "¿Qué hago mientras espero?",
+      areaQuestion: "¿Trabajáis en mi zona?",
     },
   },
   footer: {

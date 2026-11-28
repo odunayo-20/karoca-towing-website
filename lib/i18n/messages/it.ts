@@ -10,11 +10,14 @@ const it: Dictionary = {
     services: "Servizi",
     howItWorks: "Come funziona",
     coverage: "Zona di copertura",
+    help: "Aiuto",
   },
   header: {
     call: "Chiama",
     languageLabel: "Scegli la lingua",
     mainNavLabel: "Navigazione principale",
+    menuLabel: "Menu",
+    closeLabel: "Chiudi",
   },
   hero: {
     badge: "Attivi 24 ore su 24",
@@ -118,6 +121,47 @@ const it: Dictionary = {
         { title: "Orario", text: "Quando ti serve aiuto: di giorno, di notte o in un giorno festivo." },
         { title: "Attrezzatura", text: "Se serve un verricello o altra attrezzatura speciale." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Aiuto – Surać Towing",
+      description:
+        "Cosa dirci quando chiami, risposte alle domande frequenti e come contattarci a qualsiasi ora.",
+    },
+    title: "Aiuto e contatti",
+    intro:
+      "Il modo più rapido per ricevere aiuto è chiamarci. Queste risposte coprono le domande più comuni.",
+    checklist: {
+      title: "Cosa dirci quando chiami",
+      intro: "Averlo pronto ci fa risparmiare tempo.",
+      items: [
+        "Dove sei: indirizzo, nome della strada, chilometro o un punto di riferimento vicino.",
+        "Il tuo veicolo: marca, modello, colore e targa.",
+        "Cosa è successo: non parte, incidente, gomma a terra, senza carburante, chiavi dentro o bloccato.",
+        "Dove portare il veicolo: in officina, a casa o a un altro indirizzo.",
+        "Un numero di telefono a cui possiamo raggiungerti.",
+      ],
+    },
+    faq: {
+      title: "Domande frequenti",
+      cost: {
+        question: "Quanto costa?",
+        answer:
+          "Il prezzo dipende dalla distanza, dal veicolo, dall’orario e dall’eventuale attrezzatura speciale. Chiamaci e ti diremo il prezzo per il tuo caso.",
+      },
+      arrival: {
+        question: "Quanto ci mettete ad arrivare?",
+        answer:
+          "Dipende da dove ti trovi e dal traffico. Quando chiami, ti diciamo più o meno quando arriverà l’autista.",
+      },
+      forSomeoneElse: {
+        question: "Posso chiamare per un’altra persona?",
+        answer:
+          "Sì. Dicci esattamente dove si trova il veicolo e dacci il numero di telefono di chi aspetta lì.",
+      },
+      waitingQuestion: "Cosa devo fare mentre aspetto?",
+      areaQuestion: "Lavorate nella mia zona?",
     },
   },
   footer: {

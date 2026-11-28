@@ -10,11 +10,14 @@ const en: Dictionary = {
     services: "Services",
     howItWorks: "How it works",
     coverage: "Coverage",
+    help: "Help",
   },
   header: {
     call: "Call",
     languageLabel: "Choose language",
     mainNavLabel: "Main navigation",
+    menuLabel: "Menu",
+    closeLabel: "Close",
   },
   hero: {
     badge: "Open 24/7",
@@ -118,6 +121,47 @@ const en: Dictionary = {
         { title: "Time", text: "When you need help: day, night or a holiday." },
         { title: "Equipment", text: "Whether a winch or other special equipment is needed." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Help – Surać Towing",
+      description:
+        "What to tell us when you call, answers to common questions, and how to reach us any time.",
+    },
+    title: "Help and contact",
+    intro:
+      "The fastest way to get help is to call us. These answers cover the most common questions.",
+    checklist: {
+      title: "What to tell us when you call",
+      intro: "Having this ready saves time.",
+      items: [
+        "Where you are: address, road name, kilometre marker or a nearby landmark.",
+        "Your vehicle: make, model, colour and number plate.",
+        "What happened: won’t start, accident, flat tyre, out of fuel, locked out or stuck.",
+        "Where the vehicle should go: a garage, your home or another address.",
+        "A phone number we can reach you on.",
+      ],
+    },
+    faq: {
+      title: "Common questions",
+      cost: {
+        question: "How much will it cost?",
+        answer:
+          "The price depends on the distance, the vehicle, the time and any special equipment needed. Call us and we will tell you the price for your case.",
+      },
+      arrival: {
+        question: "How quickly can you get to me?",
+        answer:
+          "It depends on where you are and on traffic. When you call, we tell you roughly when the driver will arrive.",
+      },
+      forSomeoneElse: {
+        question: "Can I call for someone else?",
+        answer:
+          "Yes. Tell us exactly where the vehicle is and give us the phone number of the person waiting with it.",
+      },
+      waitingQuestion: "What should I do while I wait?",
+      areaQuestion: "Do you work in my area?",
     },
   },
   footer: {

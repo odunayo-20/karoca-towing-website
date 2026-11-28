@@ -10,11 +10,14 @@ const sl: Dictionary = {
     services: "Storitve",
     howItWorks: "Kako deluje",
     coverage: "Območje delovanja",
+    help: "Pomoč",
   },
   header: {
     call: "Pokliči",
     languageLabel: "Izberite jezik",
     mainNavLabel: "Glavna navigacija",
+    menuLabel: "Meni",
+    closeLabel: "Zapri",
   },
   hero: {
     badge: "Na voljo 24/7",
@@ -118,6 +121,47 @@ const sl: Dictionary = {
         { title: "Čas", text: "Kdaj potrebujete pomoč: podnevi, ponoči ali na praznik." },
         { title: "Oprema", text: "Ali je potreben vitel ali druga posebna oprema." },
       ],
+    },
+  },
+  helpPage: {
+    meta: {
+      title: "Pomoč – Surać Towing",
+      description:
+        "Kaj nam povedati ob klicu, odgovori na pogosta vprašanja in kako nas doseči kadarkoli.",
+    },
+    title: "Pomoč in kontakt",
+    intro:
+      "Najhitreje do pomoči pridete s klicem. Ti odgovori pokrivajo najpogostejša vprašanja.",
+    checklist: {
+      title: "Kaj nam povedati ob klicu",
+      intro: "Če imate to pripravljeno, prihranimo čas.",
+      items: [
+        "Kje ste: naslov, ime ceste, kilometrska oznaka ali bližnja orientacijska točka.",
+        "Vaše vozilo: znamka, model, barva in registrska številka.",
+        "Kaj se je zgodilo: ne vžge, nesreča, prazna pnevmatika, zmanjkalo goriva, zaklenjeno ali obtičalo.",
+        "Kam naj gre vozilo: v servis, domov ali na drug naslov.",
+        "Telefonska številka, na kateri vas dosežemo.",
+      ],
+    },
+    faq: {
+      title: "Pogosta vprašanja",
+      cost: {
+        question: "Koliko bo stalo?",
+        answer:
+          "Cena je odvisna od razdalje, vozila, časa in morebitne posebne opreme. Pokličite nas in povedali vam bomo ceno za vaš primer.",
+      },
+      arrival: {
+        question: "Kako hitro lahko pridete?",
+        answer:
+          "Odvisno je od tega, kje ste, in od prometa. Ob klicu vam povemo, kdaj približno bo voznik prispel.",
+      },
+      forSomeoneElse: {
+        question: "Ali lahko pokličem za nekoga drugega?",
+        answer:
+          "Da. Povejte nam natančno, kje je vozilo, in nam dajte telefonsko številko osebe, ki čaka ob njem.",
+      },
+      waitingQuestion: "Kaj naj naredim, medtem ko čakam?",
+      areaQuestion: "Ali delujete na mojem območju?",
     },
   },
   footer: {
