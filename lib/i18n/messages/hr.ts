@@ -26,6 +26,11 @@ const hr: Dictionary = {
     text: "Šlep služba i pomoć na cesti u svako doba. Nazovite, recite nam gdje ste i što se dogodilo – mi šaljemo vozača.",
     callCta: "Nazovite odmah",
     servicesCta: "Naše usluge",
+    ready: {
+      title: "Pripremite prije poziva",
+      items: ["Gdje se nalazite", "Vozilo i registracija", "Što se dogodilo"],
+      helpLink: "Više savjeta za poziv",
+    },
   },
   services: {
     title: "Što radimo",
@@ -84,6 +89,7 @@ const hr: Dictionary = {
     text: "Pokrivamo {city} i okolicu. Ako ste izvan tog područja, nazovite nas pa ćemo vidjeti što možemo učiniti.",
     hoursTitle: "Radno vrijeme",
     hoursText: "Svaki dan, 24 sata.",
+    phoneTitle: "Telefon",
   },
   cta: {
     title: "Trebate pomoć na cesti?",

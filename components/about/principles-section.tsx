@@ -1,29 +1,8 @@
-import {
-  Clock,
-  HandCoins,
-  MessageSquareText,
-  ShieldCheck,
-  type LucideIcon,
-} from "lucide-react";
-
-import { business } from "@/lib/business";
+import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-
-type PrincipleKey = keyof Dictionary["aboutPage"]["principles"]["items"];
-
-const principleIcons: Record<PrincipleKey, LucideIcon> = {
-  available: Clock,
-  price: HandCoins,
-  care: ShieldCheck,
-  communication: MessageSquareText,
-};
 
 export function PrinciplesSection({ dictionary }: { dictionary: Dictionary }) {
   const { principles } = dictionary.aboutPage;
-  // Only promise round-the-clock availability when the business offers it.
-  const keys: PrincipleKey[] = (
-    ["available", "price", "care", "communication"] as const
-  ).filter((key) => key !== "available" || business.openAllHours);
 
   return (
     <section className="bg-ink text-ink-foreground">
@@ -34,7 +13,7 @@ export function PrinciplesSection({ dictionary }: { dictionary: Dictionary }) {
         <p className="mt-3 text-lg text-ink-muted">{principles.intro}</p>
 
         <ul className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
-          {keys.map((key) => {
+          {visiblePrincipleKeys.map((key) => {
             const Icon = principleIcons[key];
             const item = principles.items[key];
             return (

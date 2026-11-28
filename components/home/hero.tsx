@@ -1,15 +1,24 @@
 import { CallButton } from "@/components/call-button";
-import { LogoPanel } from "@/components/logo-panel";
+import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
-export function Hero({ dictionary }: { dictionary: Dictionary }) {
+import { CallCard } from "./call-card";
+
+interface HeroProps {
+  locale: Locale;
+  dictionary: Dictionary;
+}
+
+export function Hero({ locale, dictionary }: HeroProps) {
   const { hero } = dictionary;
+  const principles = dictionary.aboutPage.principles.items;
 
   return (
     <section className="bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:py-20">
         <div className="flex flex-col items-start gap-6">
           {business.openAllHours ? (
             <p className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
@@ -46,7 +55,29 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
           </div>
         </div>
 
-        <LogoPanel className="hidden lg:block" />
+        <CallCard locale={locale} dictionary={dictionary} />
+      </div>
+
+      {/* Trust strip: the same commitments as the About page, in short form. */}
+      <div className="border-t border-ink-foreground/10">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 sm:px-6 lg:grid-cols-4">
+          {visiblePrincipleKeys.map((key) => {
+            const Icon = principleIcons[key];
+            return (
+              <li key={key} className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-raised text-primary"
+                >
+                  <Icon className="size-5" />
+                </span>
+                <span className="text-sm font-semibold leading-snug sm:text-base">
+                  {principles[key].title}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

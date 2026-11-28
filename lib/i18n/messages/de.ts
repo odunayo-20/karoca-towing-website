@@ -26,6 +26,11 @@ const de: Dictionary = {
     text: "Abschleppdienst und Pannenhilfe zu jeder Tageszeit. Rufen Sie an, sagen Sie uns, wo Sie sind und was passiert ist – wir schicken einen Fahrer.",
     callCta: "Jetzt anrufen",
     servicesCta: "Unsere Leistungen",
+    ready: {
+      title: "Halten Sie das beim Anruf bereit",
+      items: ["Wo Sie sind", "Fahrzeug und Kennzeichen", "Was passiert ist"],
+      helpLink: "Weitere Tipps für den Anruf",
+    },
   },
   services: {
     title: "Was wir tun",
@@ -84,6 +89,7 @@ const de: Dictionary = {
     text: "Wir sind in {city} und Umgebung für Sie da. Wenn Sie außerhalb sind, rufen Sie uns an – wir prüfen, was möglich ist.",
     hoursTitle: "Öffnungszeiten",
     hoursText: "Täglich, rund um die Uhr.",
+    phoneTitle: "Telefon",
   },
   cta: {
     title: "Brauchen Sie Pannenhilfe?",

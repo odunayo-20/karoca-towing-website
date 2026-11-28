@@ -26,6 +26,11 @@ const en: Dictionary = {
     text: "Towing and roadside help at any hour. Call, tell us where you are and what happened, and we send a driver.",
     callCta: "Call now",
     servicesCta: "Our services",
+    ready: {
+      title: "Have this ready when you call",
+      items: ["Where you are", "Your vehicle and plate", "What happened"],
+      helpLink: "More tips for the call",
+    },
   },
   services: {
     title: "What we do",
@@ -84,6 +89,7 @@ const en: Dictionary = {
     text: "We cover {city} and the surrounding area. If you are outside it, call us and we will see what we can do.",
     hoursTitle: "Opening hours",
     hoursText: "Every day, around the clock.",
+    phoneTitle: "Phone",
   },
   cta: {
     title: "Need roadside help?",

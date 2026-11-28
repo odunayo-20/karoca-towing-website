@@ -34,6 +34,7 @@ export interface Dictionary {
     text: string;
     callCta: string;
     servicesCta: string;
+    ready: { title: string; items: string[]; helpLink: string };
   };
   services: {
     title: string;
@@ -52,6 +53,7 @@ export interface Dictionary {
     text: string;
     hoursTitle: string;
     hoursText: string;
+    phoneTitle: string;
   };
   cta: { title: string; text: string };
   servicesPage: {

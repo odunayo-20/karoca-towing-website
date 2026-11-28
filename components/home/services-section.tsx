@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 import { serviceIcons } from "@/components/service-icons";
@@ -38,17 +38,26 @@ export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
             const Icon = serviceIcons[key];
             const item = services.items[key];
             return (
-              <li key={key} className="flex items-start gap-4 py-5">
-                <span
-                  aria-hidden="true"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ink text-primary"
+              <li key={key}>
+                <Link
+                  href={`/${locale}/services#${key}`}
+                  className="group flex items-start gap-4 py-5 transition-colors hover:bg-muted sm:-mx-3 sm:rounded-xl sm:px-3"
                 >
-                  <Icon className="size-6" />
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{item.text}</p>
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ink text-primary"
+                  >
+                    <Icon className="size-6" />
+                  </span>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-1 text-muted-foreground">{item.text}</p>
+                  </div>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="mt-3 size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </Link>
               </li>
             );
           })}

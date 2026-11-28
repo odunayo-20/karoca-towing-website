@@ -26,6 +26,11 @@ const es: Dictionary = {
     text: "Grúa y asistencia en carretera a cualquier hora. Llama, dinos dónde estás y qué ha pasado, y enviamos a un conductor.",
     callCta: "Llamar ahora",
     servicesCta: "Nuestros servicios",
+    ready: {
+      title: "Ten esto a mano al llamar",
+      items: ["Dónde estás", "Vehículo y matrícula", "Qué ha pasado"],
+      helpLink: "Más consejos para la llamada",
+    },
   },
   services: {
     title: "Qué hacemos",
@@ -84,6 +89,7 @@ const es: Dictionary = {
     text: "Cubrimos {city} y alrededores. Si estás fuera de esta zona, llámanos y veremos qué podemos hacer.",
     hoursTitle: "Horario",
     hoursText: "Todos los días, las 24 horas.",
+    phoneTitle: "Teléfono",
   },
   cta: {
     title: "¿Necesitas asistencia en carretera?",

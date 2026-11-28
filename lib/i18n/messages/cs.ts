@@ -26,6 +26,11 @@ const cs: Dictionary = {
     text: "Odtahová služba a pomoc na silnici v každou denní i noční dobu. Zavolejte, řekněte nám, kde jste a co se stalo, a my vyšleme řidiče.",
     callCta: "Zavolat hned",
     servicesCta: "Naše služby",
+    ready: {
+      title: "Připravte si před telefonátem",
+      items: ["Kde jste", "Vozidlo a SPZ", "Co se stalo"],
+      helpLink: "Další tipy k telefonátu",
+    },
   },
   services: {
     title: "Co děláme",
@@ -84,6 +89,7 @@ const cs: Dictionary = {
     text: "Působíme v oblasti {city} a okolí. Pokud jste mimo ni, zavolejte nám a podíváme se, co můžeme udělat.",
     hoursTitle: "Provozní doba",
     hoursText: "Každý den, nonstop.",
+    phoneTitle: "Telefon",
   },
   cta: {
     title: "Potřebujete pomoc na silnici?",
