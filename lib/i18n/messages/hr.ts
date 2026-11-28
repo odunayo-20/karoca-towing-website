@@ -101,6 +101,8 @@ const hr: Dictionary = {
       "Što god je zaustavilo vaše vozilo, nazovite nas. Evo s čime vam možemo pomoći.",
     indexLabel: "Usluge",
     allLink: "Sve usluge detaljno",
+    towingLinkLabel: "Više o šlepanju vozila",
+    towingInfoTitle: "Detalji šlepanja vozila",
     details: {
       towing:
         "Utovarimo vaš automobil, kombi ili motocikl i odvezemo ga u servis, kući ili na drugu adresu po vašem izboru. Odredište nam recite kad nazovete.",

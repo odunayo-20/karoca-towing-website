@@ -101,6 +101,8 @@ const it: Dictionary = {
       "Qualunque cosa abbia fermato il tuo veicolo, chiamaci. Ecco in cosa possiamo aiutarti.",
     indexLabel: "Servizi",
     allLink: "Tutti i servizi nel dettaglio",
+    towingLinkLabel: "Scopri di più sul traino dei veicoli",
+    towingInfoTitle: "Dettagli sul traino del veicolo",
     details: {
       towing:
         "Carichiamo la tua auto, il furgone o la moto e la portiamo in officina, a casa o a un altro indirizzo a tua scelta. Dicci la destinazione quando chiami.",

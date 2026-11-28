@@ -63,6 +63,8 @@ export interface Dictionary {
     indexLabel: string;
     /** Link text on the home page pointing to this page. */
     allLink: string;
+    towingLinkLabel: string;
+    towingInfoTitle: string;
     details: Record<ServiceKey, string>;
     pricing: {
       title: string;

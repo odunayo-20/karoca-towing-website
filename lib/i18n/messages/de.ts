@@ -101,6 +101,8 @@ const de: Dictionary = {
       "Egal, was Ihr Fahrzeug gestoppt hat – rufen Sie uns an. Dabei können wir helfen.",
     indexLabel: "Leistungen",
     allLink: "Alle Leistungen im Detail",
+    towingLinkLabel: "Mehr zum Fahrzeugabschleppen",
+    towingInfoTitle: "Details zum Abschleppen",
     details: {
       towing:
         "Wir laden Ihr Auto, Ihren Transporter oder Ihr Motorrad auf und bringen es in eine Werkstatt, nach Hause oder an eine andere Adresse Ihrer Wahl. Nennen Sie uns das Ziel beim Anruf.",

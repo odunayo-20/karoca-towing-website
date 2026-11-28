@@ -101,6 +101,8 @@ const en: Dictionary = {
       "Whatever stopped your vehicle, call us. Here is what we can help with.",
     indexLabel: "Services",
     allLink: "All services in detail",
+    towingLinkLabel: "More about vehicle towing",
+    towingInfoTitle: "Vehicle towing details",
     details: {
       towing:
         "We load your car, van or motorbike and take it to a garage, your home or another address you choose. Tell us the destination when you call.",

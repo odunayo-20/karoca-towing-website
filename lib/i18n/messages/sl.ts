@@ -101,6 +101,8 @@ const sl: Dictionary = {
       "Karkoli je ustavilo vaše vozilo, pokličite nas. Pri tem vam lahko pomagamo.",
     indexLabel: "Storitve",
     allLink: "Vse storitve podrobno",
+    towingLinkLabel: "Več o vleki vozil",
+    towingInfoTitle: "Podrobnosti vleke vozila",
     details: {
       towing:
         "Naložimo vaš avto, kombi ali motor in ga odpeljemo v servis, domov ali na drug naslov po vaši izbiri. Cilj nam povejte ob klicu.",

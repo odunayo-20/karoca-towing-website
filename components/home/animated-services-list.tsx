@@ -25,6 +25,10 @@ export function AnimatedServicesList({
       {serviceKeys.map((key, index) => {
         const Icon = serviceIcons[key];
         const item = items[key];
+        const href =
+          key === "towing"
+            ? `/${locale}/services/towing`
+            : `/${locale}/services#${key}`;
 
         return (
           <motion.li
@@ -47,7 +51,7 @@ export function AnimatedServicesList({
             }}
           >
             <Link
-              href={`/${locale}/services#${key}`}
+              href={href}
               className="group flex items-start gap-4 py-5 transition-colors hover:bg-muted sm:-mx-3 sm:rounded-xl sm:px-3"
             >
               <span

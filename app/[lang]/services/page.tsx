@@ -34,7 +34,7 @@ export default async function ServicesPage({
         intro={dictionary.servicesPage.intro}
         callLabel={dictionary.hero.callCta}
       />
-      <ServiceDetailList dictionary={dictionary} />
+      <ServiceDetailList locale={lang} dictionary={dictionary} />
       <PricingFactors dictionary={dictionary} />
       <CtaSection dictionary={dictionary} />
     </>

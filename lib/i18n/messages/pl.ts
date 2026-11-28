@@ -101,6 +101,8 @@ const pl: Dictionary = {
       "Cokolwiek zatrzymało Twój pojazd, zadzwoń do nas. Oto w czym możemy pomóc.",
     indexLabel: "Usługi",
     allLink: "Wszystkie usługi w szczegółach",
+    towingLinkLabel: "Więcej o holowaniu pojazdów",
+    towingInfoTitle: "Szczegóły holowania pojazdu",
     details: {
       towing:
         "Ładujemy Twój samochód, busa lub motocykl i zawozimy do warsztatu, do domu lub pod inny wskazany adres. Podaj nam cel, gdy zadzwonisz.",

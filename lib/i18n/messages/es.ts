@@ -101,6 +101,8 @@ const es: Dictionary = {
       "Sea lo que sea lo que ha detenido tu vehículo, llámanos. Esto es en lo que podemos ayudarte.",
     indexLabel: "Servicios",
     allLink: "Todos los servicios en detalle",
+    towingLinkLabel: "Más información sobre el remolque de vehículos",
+    towingInfoTitle: "Detalles del remolque del vehículo",
     details: {
       towing:
         "Cargamos tu coche, furgoneta o moto y lo llevamos a un taller, a tu casa o a otra dirección que elijas. Dinos el destino cuando llames.",

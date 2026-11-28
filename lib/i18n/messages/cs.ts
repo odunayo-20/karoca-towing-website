@@ -101,6 +101,8 @@ const cs: Dictionary = {
       "Ať vaše vozidlo zastavilo cokoli, zavolejte nám. S tímto vám můžeme pomoci.",
     indexLabel: "Služby",
     allLink: "Všechny služby podrobně",
+    towingLinkLabel: "Více o odtahu vozidel",
+    towingInfoTitle: "Podrobnosti odtahu vozidla",
     details: {
       towing:
         "Naložíme vaše auto, dodávku nebo motorku a odvezeme je do servisu, domů nebo na jinou adresu podle vašeho výběru. Cíl nám řekněte při telefonátu.",
