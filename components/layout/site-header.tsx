@@ -7,7 +7,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
 import { LanguageSwitcher } from "./language-switcher";
-import { MobileNav, type NavLink } from "./mobile-nav";
+import { MobileNav } from "./mobile-nav";
+import { getNavLinks } from "./nav-links";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -16,13 +17,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
   const { nav, header, footer } = dictionary;
-  const links: NavLink[] = [
-    { href: `/${locale}/services`, label: nav.services },
-    { href: `/${locale}#how-it-works`, label: nav.howItWorks },
-    { href: `/${locale}/about`, label: nav.about },
-    { href: `/${locale}/help`, label: nav.help },
-    { href: `/${locale}/contact`, label: nav.contact },
-  ];
+  const links = getNavLinks(locale, nav);
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink-foreground/10 bg-ink text-ink-foreground">

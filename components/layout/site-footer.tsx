@@ -1,11 +1,15 @@
-import { Phone } from "lucide-react";
+import { BadgeCheck, Clock, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
-import { business } from "@/lib/business";
+import { business, serviceKeys } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
 import { LanguageLinks } from "./language-links";
+import type { NavLink } from "./mobile-nav";
+import { getNavLinks } from "./nav-links";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -13,36 +17,150 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
-  const { footer } = dictionary;
+  const { footer, nav, hero, coverage, cta, services } = dictionary;
+
+  const serviceLinks: NavLink[] = serviceKeys.map((key) => ({
+    href: `/${locale}/services#${key}`,
+    label: services.items[key].title,
+  }));
 
   return (
     <footer className="bg-ink text-ink-foreground">
       <div className="hazard-stripe h-2" aria-hidden="true" />
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto] md:items-end">
-        <div className="flex flex-col items-start gap-4">
-          <Image
-            src="/logo.png"
-            alt={business.name}
-            width={2172}
-            height={724}
-            sizes="160px"
-            className="h-14 w-auto"
-          />
-          <a
-            href={business.phone.href}
-            className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold"
-          >
-            <Phone aria-hidden="true" className="size-5 text-primary" />
-            {business.phone.display}
-          </a>
+
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr] lg:gap-12 lg:py-16">
+        <div className="flex flex-col items-start gap-5">
+          <Link href={`/${locale}`} className="rounded-md">
+            <Image
+              src="/logo.png"
+              alt={business.name}
+              width={2172}
+              height={724}
+              sizes="168px"
+              className="h-14 w-auto"
+            />
+          </Link>
+          <p className="max-w-xs leading-relaxed text-ink-muted">{cta.text}</p>
+          {business.openAllHours || business.hakPartner ? (
+            <ul className="flex flex-wrap gap-2">
+              {business.openAllHours ? (
+                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-primary"
+                  />
+                  {hero.badge}
+                </li>
+              ) : null}
+              {business.hakPartner ? (
+                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
+                  <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
+                  {hero.hakBadge}
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
         </div>
 
-        <LanguageLinks locale={locale} label={footer.languages} />
+        <FooterColumn title={nav.contact}>
+          <a
+            href={business.phone.href}
+            className="inline-flex min-h-11 items-center font-heading text-3xl font-bold tracking-tight text-primary hover:underline hover:underline-offset-4"
+          >
+            {business.phone.display}
+          </a>
+          <ul className="mt-3 flex flex-col gap-3 text-ink-muted">
+            {business.email ? (
+              <FooterInfo icon={<Mail />}>
+                <a
+                  href={`mailto:${business.email}`}
+                  className="break-all text-ink-foreground underline underline-offset-4"
+                >
+                  {business.email}
+                </a>
+              </FooterInfo>
+            ) : null}
+            {business.address ? (
+              <FooterInfo icon={<MapPin />}>
+                <address className="not-italic">
+                  {business.address.street}, {business.address.postalCode}{" "}
+                  {business.address.city}
+                </address>
+              </FooterInfo>
+            ) : (
+              <FooterInfo icon={<MapPin />}>{business.city}</FooterInfo>
+            )}
+            {business.openAllHours ? (
+              <FooterInfo icon={<Clock />}>{coverage.hoursText}</FooterInfo>
+            ) : null}
+          </ul>
+        </FooterColumn>
+
+        <FooterColumn title={nav.services} asNav>
+          <FooterLinks links={serviceLinks} />
+        </FooterColumn>
+
+        <FooterColumn title={footer.pagesTitle} asNav>
+          <FooterLinks links={getNavLinks(locale, nav)} />
+        </FooterColumn>
       </div>
-      {/* Extra bottom space on phones so the call bar never covers this line. */}
-      <p className="border-t border-ink-foreground/10 px-4 pt-4 pb-24 text-center text-sm text-ink-muted lg:pb-4">
-        © {business.name}. {footer.rights}
-      </p>
+
+      {/* Extra bottom space on phones so the call bar never covers this row. */}
+      <div className="border-t border-ink-foreground/10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-5 pb-28 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:pb-5">
+          <LanguageLinks locale={locale} label={footer.languages} inline />
+          <p className="text-sm text-ink-muted">
+            © {business.name}. {footer.rights}
+          </p>
+        </div>
+      </div>
     </footer>
+  );
+}
+
+interface FooterColumnProps {
+  title: string;
+  /** Link lists are navigation landmarks; contact details are not. */
+  asNav?: boolean;
+  children: ReactNode;
+}
+
+function FooterColumn({ title, asNav = false, children }: FooterColumnProps) {
+  const Wrapper = asNav ? "nav" : "div";
+  return (
+    <Wrapper {...(asNav ? { "aria-label": title } : {})}>
+      <h2 className="mb-4 text-sm font-semibold tracking-wide text-ink-muted uppercase">
+        {title}
+      </h2>
+      {children}
+    </Wrapper>
+  );
+}
+
+function FooterLinks({ links }: { links: NavLink[] }) {
+  return (
+    <ul className="flex flex-col">
+      {links.map((link) => (
+        <li key={link.href}>
+          <Link
+            href={link.href}
+            className="inline-flex min-h-10 items-center text-ink-foreground/90 transition-colors hover:text-primary"
+          >
+            {link.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FooterInfo({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-3">
+      <span aria-hidden="true" className="mt-0.5 text-primary [&_svg]:size-5">
+        {icon}
+      </span>
+      <span>{children}</span>
+    </li>
   );
 }

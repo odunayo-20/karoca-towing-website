@@ -1,17 +1,25 @@
 import Link from "next/link";
 
 import { localeNames, locales, type Locale } from "@/lib/i18n/config";
+import { cn } from "@/lib/utils";
 
 interface LanguageLinksProps {
   locale: Locale;
   label: string;
+  /** Puts the label on the same row as the links (footer bottom bar). */
+  inline?: boolean;
 }
 
 /** Plain list of language links for dark surfaces (footer, mobile menu). */
-export function LanguageLinks({ locale, label }: LanguageLinksProps) {
+export function LanguageLinks({ locale, label, inline = false }: LanguageLinksProps) {
   return (
-    <nav aria-label={label}>
-      <p className="mb-2 text-sm font-medium text-ink-muted">{label}</p>
+    <nav
+      aria-label={label}
+      className={cn(inline && "flex flex-wrap items-center gap-x-2")}
+    >
+      <p className={cn("text-sm font-medium text-ink-muted", !inline && "mb-2")}>
+        {label}
+      </p>
       <ul className="flex flex-wrap gap-x-1 gap-y-0.5">
         {locales.map((target) => (
           <li key={target}>

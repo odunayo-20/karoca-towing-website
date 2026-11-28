@@ -210,20 +210,13 @@ const de: Dictionary = {
     meta: {
       title: "Kontakt – Surać Towing",
       description:
-        "Rufen Sie an, schreiben Sie eine Nachricht oder eine E-Mail: Telefon, WhatsApp, Viber und ein Kontaktformular für nicht dringende Fragen.",
+        "Rufen Sie Surać Towing an oder schreiben Sie uns über das Formular für nicht dringende Fragen.",
     },
     title: "Kontakt",
     intro: "Bei einer Panne rufen Sie an. Für alles andere schreiben Sie uns.",
     channels: {
-      title: "So erreichen Sie uns",
-      mobile: "Mobil",
-      landline: "Festnetz",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Telefon",
       email: "E-Mail",
-      callAction: "Anrufen",
-      messageAction: "Nachricht senden",
-      emailAction: "E-Mail schreiben",
     },
     base: {
       title: "Unser Standort",
@@ -251,7 +244,7 @@ const de: Dictionary = {
         messageShort: "Bitte schreiben Sie mindestens 10 Zeichen.",
         messageLong: "Bitte halten Sie Ihre Nachricht unter 2.000 Zeichen.",
         rateLimited: "Zu viele Nachrichten von Ihrer Verbindung. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
-        unavailable: "Das Formular ist gerade nicht verfügbar. Bitte rufen Sie an oder schreiben Sie uns eine Nachricht.",
+        unavailable: "Das Formular ist gerade nicht verfügbar. Bitte rufen Sie uns an.",
         failed: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
       },
     },
@@ -259,6 +252,7 @@ const de: Dictionary = {
   footer: {
     rights: "Alle Rechte vorbehalten.",
     languages: "Sprache",
+    pagesTitle: "Seiten",
   },
 };
 

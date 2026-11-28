@@ -104,17 +104,7 @@ export interface Dictionary {
     meta: { title: string; description: string };
     title: string;
     intro: string;
-    channels: {
-      title: string;
-      mobile: string;
-      landline: string;
-      whatsapp: string;
-      viber: string;
-      email: string;
-      callAction: string;
-      messageAction: string;
-      emailAction: string;
-    };
+    channels: { phone: string; email: string };
     base: { title: string; mapLink: string };
     form: {
       title: string;
@@ -138,7 +128,7 @@ export interface Dictionary {
       };
     };
   };
-  footer: { rights: string; languages: string };
+  footer: { rights: string; languages: string; pagesTitle: string };
 }
 
 const loaders: Record<Locale, () => Promise<{ default: Dictionary }>> = {

@@ -1,9 +1,9 @@
 /**
  * Single source of truth for business facts shown on the website.
  *
- * Confirmed by the business: city (Zadar), the HAK partnership, the landline,
- * and WhatsApp/Viber on the mobile number.
- * Taken from the company truck, pending explicit confirmation: the mobile number.
+ * Confirmed by the business: city (Zadar) and the HAK partnership.
+ * The business wants exactly one public phone number and one public email.
+ * Taken from the company truck, pending explicit confirmation: the phone number.
  * STILL TO CONFIRM before publishing: round-the-clock availability
  * (see PROJECT_RULES.md §5).
  * STILL TO PROVIDE: `email` and `address`. They stay hidden while null.
@@ -23,11 +23,8 @@ interface Address {
 interface Business {
   name: string;
   city: string;
-  /** Main number: used by every call button. */
+  /** The one public number: used by every call button. */
   phone: PhoneNumber;
-  landline: PhoneNumber;
-  whatsappUrl: string;
-  viberUrl: string;
   /** Public email address; hidden on the site while null. */
   email: string | null;
   /** Base address (yard/office); hidden on the site while null. */
@@ -43,9 +40,6 @@ export const business: Business = {
   city: "Zadar",
   // International format so visitors from abroad can dial it as shown.
   phone: { display: "+385 98 212 599", href: "tel:+38598212599" },
-  landline: { display: "+385 23 206 191", href: "tel:+38523206191" },
-  whatsappUrl: "https://wa.me/38598212599",
-  viberUrl: "viber://chat?number=%2B38598212599",
   email: null,
   address: null,
   openAllHours: true,

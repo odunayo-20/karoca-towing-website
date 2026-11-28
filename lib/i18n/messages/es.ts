@@ -210,20 +210,13 @@ const es: Dictionary = {
     meta: {
       title: "Contacto – Surać Towing",
       description:
-        "Llámanos, envíanos un mensaje o escríbenos: teléfono, WhatsApp, Viber y un formulario para consultas no urgentes.",
+        "Llama a Surać Towing o escríbenos con el formulario para consultas no urgentes.",
     },
     title: "Contacto",
-    intro: "Si necesitas ayuda en carretera, llama. Para todo lo demás, envíanos un mensaje o escríbenos.",
+    intro: "Si necesitas ayuda en carretera, llama. Para todo lo demás, escríbenos.",
     channels: {
-      title: "Cómo contactarnos",
-      mobile: "Móvil",
-      landline: "Teléfono fijo",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Teléfono",
       email: "Correo electrónico",
-      callAction: "Llamar",
-      messageAction: "Enviar un mensaje",
-      emailAction: "Escribir un correo",
     },
     base: {
       title: "Nuestra base",
@@ -251,7 +244,7 @@ const es: Dictionary = {
         messageShort: "Escribe al menos 10 caracteres.",
         messageLong: "El mensaje debe tener menos de 2000 caracteres.",
         rateLimited: "Demasiados mensajes desde tu conexión. Inténtalo de nuevo en unos minutos o llámanos.",
-        unavailable: "El formulario no está disponible ahora. Llámanos o envíanos un mensaje.",
+        unavailable: "El formulario no está disponible ahora. Llámanos, por favor.",
         failed: "No se pudo enviar tu mensaje. Inténtalo de nuevo o llámanos.",
       },
     },
@@ -259,6 +252,7 @@ const es: Dictionary = {
   footer: {
     rights: "Todos los derechos reservados.",
     languages: "Idioma",
+    pagesTitle: "Páginas",
   },
 };
 

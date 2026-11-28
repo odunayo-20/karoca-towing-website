@@ -210,20 +210,13 @@ const cs: Dictionary = {
     meta: {
       title: "Kontakt – Surać Towing",
       description:
-        "Zavolejte, pošlete zprávu nebo nám napište: telefon, WhatsApp, Viber a formulář pro nespěchající dotazy.",
+        "Zavolejte Surać Towing nebo nám napište přes formulář pro nespěchající dotazy.",
     },
     title: "Kontakt",
-    intro: "Při potížích na silnici volejte. Se vším ostatním nám pošlete zprávu nebo napište.",
+    intro: "Při potížích na silnici volejte. Se vším ostatním nám napište.",
     channels: {
-      title: "Jak nás zastihnout",
-      mobile: "Mobil",
-      landline: "Pevná linka",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Telefon",
       email: "E-mail",
-      callAction: "Zavolat",
-      messageAction: "Poslat zprávu",
-      emailAction: "Napsat e-mail",
     },
     base: {
       title: "Naše základna",
@@ -251,7 +244,7 @@ const cs: Dictionary = {
         messageShort: "Napište alespoň 10 znaků.",
         messageLong: "Zpráva může mít nejvýše 2 000 znaků.",
         rateLimited: "Z vašeho připojení přišlo příliš mnoho zpráv. Zkuste to za pár minut znovu, nebo nám zavolejte.",
-        unavailable: "Formulář teď není k dispozici. Zavolejte nám nebo pošlete zprávu.",
+        unavailable: "Formulář teď není k dispozici. Zavolejte nám, prosím.",
         failed: "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám zavolejte.",
       },
     },
@@ -259,6 +252,7 @@ const cs: Dictionary = {
   footer: {
     rights: "Všechna práva vyhrazena.",
     languages: "Jazyk",
+    pagesTitle: "Stránky",
   },
 };
 

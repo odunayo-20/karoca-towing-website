@@ -210,20 +210,13 @@ const it: Dictionary = {
     meta: {
       title: "Contatti – Surać Towing",
       description:
-        "Chiamaci, mandaci un messaggio o scrivici: telefono, WhatsApp, Viber e un modulo per le domande non urgenti.",
+        "Chiama Surać Towing o scrivici con il modulo per le domande non urgenti.",
     },
     title: "Contatti",
-    intro: "Per il soccorso stradale chiama. Per tutto il resto mandaci un messaggio o scrivici.",
+    intro: "Per il soccorso stradale chiama. Per tutto il resto scrivici.",
     channels: {
-      title: "Come contattarci",
-      mobile: "Cellulare",
-      landline: "Telefono fisso",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Telefono",
       email: "Email",
-      callAction: "Chiama",
-      messageAction: "Invia un messaggio",
-      emailAction: "Scrivi un’email",
     },
     base: {
       title: "La nostra sede",
@@ -251,7 +244,7 @@ const it: Dictionary = {
         messageShort: "Scrivi almeno 10 caratteri.",
         messageLong: "Il messaggio deve avere meno di 2.000 caratteri.",
         rateLimited: "Troppi messaggi dalla tua connessione. Riprova tra qualche minuto o chiamaci.",
-        unavailable: "Il modulo non è disponibile al momento. Chiamaci o mandaci un messaggio.",
+        unavailable: "Il modulo non è disponibile al momento. Chiamaci, per favore.",
         failed: "Non è stato possibile inviare il messaggio. Riprova o chiamaci.",
       },
     },
@@ -259,6 +252,7 @@ const it: Dictionary = {
   footer: {
     rights: "Tutti i diritti riservati.",
     languages: "Lingua",
+    pagesTitle: "Pagine",
   },
 };
 

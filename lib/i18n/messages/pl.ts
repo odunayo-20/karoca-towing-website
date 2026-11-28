@@ -210,20 +210,13 @@ const pl: Dictionary = {
     meta: {
       title: "Kontakt – Surać Towing",
       description:
-        "Zadzwoń, wyślij wiadomość lub napisz do nas: telefon, WhatsApp, Viber i formularz do pytań, które nie są pilne.",
+        "Zadzwoń do Surać Towing lub napisz przez formularz w sprawach, które nie są pilne.",
     },
     title: "Kontakt",
-    intro: "Gdy potrzebujesz pomocy na drodze, zadzwoń. W pozostałych sprawach wyślij wiadomość lub napisz.",
+    intro: "Gdy potrzebujesz pomocy na drodze, zadzwoń. W pozostałych sprawach napisz do nas.",
     channels: {
-      title: "Jak się z nami skontaktować",
-      mobile: "Komórka",
-      landline: "Telefon stacjonarny",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Telefon",
       email: "E-mail",
-      callAction: "Zadzwoń",
-      messageAction: "Wyślij wiadomość",
-      emailAction: "Napisz e-mail",
     },
     base: {
       title: "Nasza baza",
@@ -251,7 +244,7 @@ const pl: Dictionary = {
         messageShort: "Napisz co najmniej 10 znaków.",
         messageLong: "Wiadomość może mieć maksymalnie 2000 znaków.",
         rateLimited: "Zbyt wiele wiadomości z Twojego połączenia. Spróbuj ponownie za kilka minut lub zadzwoń.",
-        unavailable: "Formularz jest teraz niedostępny. Zadzwoń lub wyślij wiadomość.",
+        unavailable: "Formularz jest teraz niedostępny. Prosimy o telefon.",
         failed: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń.",
       },
     },
@@ -259,6 +252,7 @@ const pl: Dictionary = {
   footer: {
     rights: "Wszelkie prawa zastrzeżone.",
     languages: "Język",
+    pagesTitle: "Strony",
   },
 };
 

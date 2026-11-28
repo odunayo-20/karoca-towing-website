@@ -210,20 +210,13 @@ const sl: Dictionary = {
     meta: {
       title: "Kontakt – Surać Towing",
       description:
-        "Pokličite, pošljite sporočilo ali nam pišite: telefon, WhatsApp, Viber in obrazec za vprašanja, ki niso nujna.",
+        "Pokličite Surać Towing ali nam pišite prek obrazca za vprašanja, ki niso nujna.",
     },
     title: "Kontakt",
-    intro: "Za pomoč na cesti pokličite. Za vse drugo nam pošljite sporočilo ali pišite.",
+    intro: "Za pomoč na cesti pokličite. Za vse drugo nam pišite.",
     channels: {
-      title: "Kako nas dosežete",
-      mobile: "Mobilni telefon",
-      landline: "Stacionarni telefon",
-      whatsapp: "WhatsApp",
-      viber: "Viber",
+      phone: "Telefon",
       email: "E-pošta",
-      callAction: "Pokliči",
-      messageAction: "Pošlji sporočilo",
-      emailAction: "Pošlji e-pošto",
     },
     base: {
       title: "Naša lokacija",
@@ -251,7 +244,7 @@ const sl: Dictionary = {
         messageShort: "Napišite vsaj 10 znakov.",
         messageLong: "Sporočilo ima lahko največ 2.000 znakov.",
         rateLimited: "Preveč sporočil z vaše povezave. Poskusite znova čez nekaj minut ali nas pokličite.",
-        unavailable: "Obrazec trenutno ni na voljo. Pokličite nas ali pošljite sporočilo.",
+        unavailable: "Obrazec trenutno ni na voljo. Pokličite nas.",
         failed: "Sporočila ni bilo mogoče poslati. Poskusite znova ali nas pokličite.",
       },
     },
@@ -259,6 +252,7 @@ const sl: Dictionary = {
   footer: {
     rights: "Vse pravice pridržane.",
     languages: "Jezik",
+    pagesTitle: "Strani",
   },
 };
 
