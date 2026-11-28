@@ -85,6 +85,41 @@ const it: Dictionary = {
     title: "Hai bisogno di soccorso stradale?",
     text: "Chiamaci e mandiamo un autista.",
   },
+  servicesPage: {
+    meta: {
+      title: "Servizi – Surać Towing",
+      description:
+        "Traino, avviamento con batteria, cambio gomma, consegna carburante, apertura del veicolo e recupero. Scopri cosa facciamo e chiamaci.",
+    },
+    title: "I nostri servizi",
+    intro:
+      "Qualunque cosa abbia fermato il tuo veicolo, chiamaci. Ecco in cosa possiamo aiutarti.",
+    indexLabel: "Servizi",
+    allLink: "Tutti i servizi nel dettaglio",
+    details: {
+      towing:
+        "Carichiamo la tua auto, il furgone o la moto e la portiamo in officina, a casa o a un altro indirizzo a tua scelta. Dicci la destinazione quando chiami.",
+      jumpStart:
+        "Se il motore non parte perché la batteria è scarica, veniamo da te e proviamo ad avviarlo sul posto. Se non riparte, possiamo trainare il veicolo.",
+      tyreChange:
+        "Montiamo la ruota di scorta a bordo strada. Se non ce l’hai o è danneggiata, portiamo il veicolo da un gommista.",
+      fuel: "Rimasto senza carburante? Portiamo abbastanza carburante per raggiungere il distributore più vicino. Dicci se il veicolo va a benzina o a gasolio.",
+      lockout:
+        "Chiavi chiuse dentro o perse? Apriamo il veicolo con cura. Potremmo chiederti di dimostrare che il veicolo è tuo.",
+      recovery:
+        "Bloccato nel fango, nella neve, in un fosso o fuori strada? Riportiamo il veicolo su un terreno solido e, se serve, lo trainiamo via.",
+    },
+    pricing: {
+      title: "Come si calcola il prezzo",
+      text: "Ogni intervento è diverso, quindi il prezzo dipende dalla situazione. Chiamaci e ti diremo il prezzo per il tuo caso.",
+      factors: [
+        { title: "Distanza", text: "Dalla tua posizione alla destinazione." },
+        { title: "Tipo di veicolo", text: "Auto, furgone, moto o camion." },
+        { title: "Orario", text: "Quando ti serve aiuto: di giorno, di notte o in un giorno festivo." },
+        { title: "Attrezzatura", text: "Se serve un verricello o altra attrezzatura speciale." },
+      ],
+    },
+  },
   footer: {
     rights: "Tutti i diritti riservati.",
     languages: "Lingua",

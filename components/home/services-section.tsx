@@ -1,27 +1,18 @@
-import {
-  Anchor,
-  BatteryCharging,
-  CircleDot,
-  Fuel,
-  KeyRound,
-  Truck,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-import { serviceKeys, type ServiceKey } from "@/lib/business";
+import { serviceIcons } from "@/components/service-icons";
+import { serviceKeys } from "@/lib/business";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
-const serviceIcons: Record<ServiceKey, LucideIcon> = {
-  towing: Truck,
-  jumpStart: BatteryCharging,
-  tyreChange: CircleDot,
-  fuel: Fuel,
-  lockout: KeyRound,
-  recovery: Anchor,
-};
+interface ServicesSectionProps {
+  locale: Locale;
+  dictionary: Dictionary;
+}
 
-export function ServicesSection({ dictionary }: { dictionary: Dictionary }) {
-  const { services } = dictionary;
+export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
+  const { services, servicesPage } = dictionary;
 
   return (
     <section id="services" className="scroll-mt-16 bg-background">
@@ -33,6 +24,13 @@ export function ServicesSection({ dictionary }: { dictionary: Dictionary }) {
           <p className="mt-3 max-w-sm text-lg text-muted-foreground">
             {services.intro}
           </p>
+          <Link
+            href={`/${locale}/services`}
+            className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
+          >
+            {servicesPage.allLink}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
 
         <ul className="divide-y divide-border border-y border-border">

@@ -85,6 +85,41 @@ const pl: Dictionary = {
     title: "Potrzebujesz pomocy drogowej?",
     text: "Zadzwoń, a wyślemy kierowcę.",
   },
+  servicesPage: {
+    meta: {
+      title: "Usługi – Surać Towing",
+      description:
+        "Holowanie, uruchamianie na kable, wymiana opony, dostawa paliwa, otwieranie pojazdu i wydobywanie. Zobacz, czym się zajmujemy, i zadzwoń.",
+    },
+    title: "Nasze usługi",
+    intro:
+      "Cokolwiek zatrzymało Twój pojazd, zadzwoń do nas. Oto w czym możemy pomóc.",
+    indexLabel: "Usługi",
+    allLink: "Wszystkie usługi w szczegółach",
+    details: {
+      towing:
+        "Ładujemy Twój samochód, busa lub motocykl i zawozimy do warsztatu, do domu lub pod inny wskazany adres. Podaj nam cel, gdy zadzwonisz.",
+      jumpStart:
+        "Jeśli silnik nie odpala z powodu rozładowanego akumulatora, przyjeżdżamy i próbujemy go uruchomić na miejscu. Jeśli to nie pomoże, możemy odholować pojazd.",
+      tyreChange:
+        "Zakładamy koło zapasowe przy drodze. Jeśli nie masz zapasu lub jest uszkodzony, zawieziemy pojazd do wulkanizatora.",
+      fuel: "Skończyło się paliwo? Przywozimy tyle, by dojechać do najbliższej stacji. Powiedz nam, czy pojazd jeździ na benzynę, czy na olej napędowy.",
+      lockout:
+        "Klucze zostały w środku lub zginęły? Otwieramy pojazd ostrożnie. Możemy poprosić o potwierdzenie, że pojazd należy do Ciebie.",
+      recovery:
+        "Utknąłeś w błocie, śniegu, rowie lub poza drogą? Wyciągamy pojazd na twarde podłoże i w razie potrzeby odholowujemy.",
+    },
+    pricing: {
+      title: "Jak ustalamy cenę",
+      text: "Każda interwencja jest inna, więc cena zależy od sytuacji. Zadzwoń, a podamy cenę dla Twojego przypadku.",
+      factors: [
+        { title: "Odległość", text: "Od Twojej lokalizacji do celu." },
+        { title: "Rodzaj pojazdu", text: "Samochód osobowy, bus, motocykl lub ciężarówka." },
+        { title: "Pora", text: "Kiedy potrzebujesz pomocy: w dzień, w nocy lub w święto." },
+        { title: "Sprzęt", text: "Czy potrzebna jest wyciągarka lub inny specjalny sprzęt." },
+      ],
+    },
+  },
   footer: {
     rights: "Wszelkie prawa zastrzeżone.",
     languages: "Język",

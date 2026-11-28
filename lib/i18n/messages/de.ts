@@ -85,6 +85,41 @@ const de: Dictionary = {
     title: "Brauchen Sie Pannenhilfe?",
     text: "Rufen Sie uns an, wir schicken einen Fahrer.",
   },
+  servicesPage: {
+    meta: {
+      title: "Leistungen – Surać Towing",
+      description:
+        "Abschleppen, Starthilfe, Reifenwechsel, Kraftstofflieferung, Türöffnung und Fahrzeugbergung. Sehen Sie, was wir tun, und rufen Sie uns an.",
+    },
+    title: "Unsere Leistungen",
+    intro:
+      "Egal, was Ihr Fahrzeug gestoppt hat – rufen Sie uns an. Dabei können wir helfen.",
+    indexLabel: "Leistungen",
+    allLink: "Alle Leistungen im Detail",
+    details: {
+      towing:
+        "Wir laden Ihr Auto, Ihren Transporter oder Ihr Motorrad auf und bringen es in eine Werkstatt, nach Hause oder an eine andere Adresse Ihrer Wahl. Nennen Sie uns das Ziel beim Anruf.",
+      jumpStart:
+        "Springt der Motor wegen leerer Batterie nicht an, kommen wir zu Ihnen und versuchen, ihn vor Ort zu starten. Klappt das nicht, können wir das Fahrzeug abschleppen.",
+      tyreChange:
+        "Wir montieren Ihr Reserverad am Straßenrand. Haben Sie keines oder ist es beschädigt, bringen wir das Fahrzeug zu einem Reifenhändler.",
+      fuel: "Kein Kraftstoff mehr? Wir bringen genug, um die nächste Tankstelle zu erreichen. Sagen Sie uns, ob Ihr Fahrzeug Benzin oder Diesel tankt.",
+      lockout:
+        "Schlüssel eingeschlossen oder verloren? Wir öffnen das Fahrzeug mit Sorgfalt. Wir bitten Sie eventuell, nachzuweisen, dass es Ihr Fahrzeug ist.",
+      recovery:
+        "Im Schlamm, Schnee, Graben oder abseits der Straße festgefahren? Wir ziehen das Fahrzeug auf festen Untergrund und schleppen es bei Bedarf ab.",
+    },
+    pricing: {
+      title: "So entsteht der Preis",
+      text: "Jeder Einsatz ist anders, deshalb hängt der Preis von der Situation ab. Rufen Sie uns an, wir nennen Ihnen den Preis für Ihren Fall.",
+      factors: [
+        { title: "Entfernung", text: "Von Ihrem Standort bis zum Ziel." },
+        { title: "Fahrzeugtyp", text: "Auto, Transporter, Motorrad oder Lkw." },
+        { title: "Zeitpunkt", text: "Wann Sie Hilfe brauchen: tagsüber, nachts oder an Feiertagen." },
+        { title: "Ausrüstung", text: "Ob eine Seilwinde oder andere Spezialausrüstung nötig ist." },
+      ],
+    },
+  },
   footer: {
     rights: "Alle Rechte vorbehalten.",
     languages: "Sprache",

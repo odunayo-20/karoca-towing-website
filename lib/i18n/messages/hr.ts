@@ -85,6 +85,41 @@ const hr: Dictionary = {
     title: "Trebate pomoć na cesti?",
     text: "Nazovite nas i pošaljemo vozača.",
   },
+  servicesPage: {
+    meta: {
+      title: "Usluge – Surać Towing",
+      description:
+        "Šlepanje, pokretanje akumulatora, zamjena gume, dostava goriva, otključavanje i izvlačenje vozila. Pogledajte što radimo i nazovite nas.",
+    },
+    title: "Naše usluge",
+    intro:
+      "Što god je zaustavilo vaše vozilo, nazovite nas. Evo s čime vam možemo pomoći.",
+    indexLabel: "Usluge",
+    allLink: "Sve usluge detaljno",
+    details: {
+      towing:
+        "Utovarimo vaš automobil, kombi ili motocikl i odvezemo ga u servis, kući ili na drugu adresu po vašem izboru. Odredište nam recite kad nazovete.",
+      jumpStart:
+        "Ako se motor ne pali zbog praznog akumulatora, dolazimo do vas i pokušavamo ga pokrenuti na licu mjesta. Ako se ni tada ne upali, vozilo možemo odšlepati.",
+      tyreChange:
+        "Rezervni kotač postavljamo uz cestu. Ako nemate rezervni ili je oštećen, vozilo možemo odvesti u vulkanizersku radionicu.",
+      fuel: "Ostali ste bez goriva? Donosimo dovoljno goriva da stignete do najbliže benzinske postaje. Recite nam vozi li vaše vozilo na benzin ili dizel.",
+      lockout:
+        "Ključevi su ostali unutra ili ste ih izgubili? Vozilo otvaramo pažljivo. Možemo vas zamoliti da pokažete da je vozilo vaše.",
+      recovery:
+        "Zaglavili ste u blatu, snijegu, jarku ili izvan ceste? Izvlačimo vozilo na čvrstu podlogu i po potrebi ga odvozimo.",
+    },
+    pricing: {
+      title: "Kako se određuje cijena",
+      text: "Svaka intervencija je drugačija pa cijena ovisi o situaciji. Nazovite nas i reći ćemo vam cijenu za vaš slučaj.",
+      factors: [
+        { title: "Udaljenost", text: "Od vaše lokacije do odredišta." },
+        { title: "Vrsta vozila", text: "Automobil, kombi, motocikl ili kamion." },
+        { title: "Vrijeme", text: "Kada trebate pomoć: danju, noću ili blagdanom." },
+        { title: "Oprema", text: "Je li potrebno vitlo ili druga posebna oprema." },
+      ],
+    },
+  },
   footer: {
     rights: "Sva prava pridržana.",
     languages: "Jezik",

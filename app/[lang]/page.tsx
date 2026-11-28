@@ -16,7 +16,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero dictionary={dictionary} />
-      <ServicesSection dictionary={dictionary} />
+      <ServicesSection locale={lang} dictionary={dictionary} />
       <StepsSection dictionary={dictionary} />
       <CoverageSection dictionary={dictionary} />
       <CtaSection dictionary={dictionary} />

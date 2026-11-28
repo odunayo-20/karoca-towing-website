@@ -85,6 +85,41 @@ const cs: Dictionary = {
     title: "Potřebujete pomoc na silnici?",
     text: "Zavolejte nám a vyšleme řidiče.",
   },
+  servicesPage: {
+    meta: {
+      title: "Služby – Surać Towing",
+      description:
+        "Odtah, nastartování z baterie, výměna pneumatiky, dovoz paliva, otevření vozidla a vyproštění. Podívejte se, co děláme, a zavolejte nám.",
+    },
+    title: "Naše služby",
+    intro:
+      "Ať vaše vozidlo zastavilo cokoli, zavolejte nám. S tímto vám můžeme pomoci.",
+    indexLabel: "Služby",
+    allLink: "Všechny služby podrobně",
+    details: {
+      towing:
+        "Naložíme vaše auto, dodávku nebo motorku a odvezeme je do servisu, domů nebo na jinou adresu podle vašeho výběru. Cíl nám řekněte při telefonátu.",
+      jumpStart:
+        "Pokud motor nenaskočí kvůli vybité baterii, přijedeme za vámi a zkusíme ho nastartovat na místě. Když to nepůjde, můžeme vozidlo odtáhnout.",
+      tyreChange:
+        "Rezervní kolo namontujeme u silnice. Pokud rezervu nemáte nebo je poškozená, odvezeme vozidlo do pneuservisu.",
+      fuel: "Došlo vám palivo? Přivezeme ho dost na to, abyste dojeli k nejbližší čerpací stanici. Řekněte nám, zda vaše vozidlo jezdí na benzin, nebo naftu.",
+      lockout:
+        "Klíče zůstaly uvnitř nebo jste je ztratili? Vozidlo otevřeme opatrně. Můžeme vás požádat o doložení, že je vozidlo vaše.",
+      recovery:
+        "Uvízli jste v blátě, sněhu, příkopu nebo mimo silnici? Vytáhneme vozidlo na pevný povrch a v případě potřeby ho odtáhneme.",
+    },
+    pricing: {
+      title: "Jak se určuje cena",
+      text: "Každý zásah je jiný, proto cena závisí na situaci. Zavolejte nám a řekneme vám cenu pro váš případ.",
+      factors: [
+        { title: "Vzdálenost", text: "Z vašeho místa do cíle." },
+        { title: "Typ vozidla", text: "Osobní auto, dodávka, motorka nebo nákladní vůz." },
+        { title: "Čas", text: "Kdy pomoc potřebujete: ve dne, v noci nebo o svátku." },
+        { title: "Vybavení", text: "Zda je potřeba naviják nebo jiné speciální vybavení." },
+      ],
+    },
+  },
   footer: {
     rights: "Všechna práva vyhrazena.",
     languages: "Jazyk",

@@ -85,6 +85,41 @@ const sl: Dictionary = {
     title: "Potrebujete pomoč na cesti?",
     text: "Pokličite nas in pošljemo voznika.",
   },
+  servicesPage: {
+    meta: {
+      title: "Storitve – Surać Towing",
+      description:
+        "Vleka, zagon z akumulatorjem, menjava pnevmatike, dostava goriva, odpiranje vozila in reševanje. Poglejte, kaj počnemo, in nas pokličite.",
+    },
+    title: "Naše storitve",
+    intro:
+      "Karkoli je ustavilo vaše vozilo, pokličite nas. Pri tem vam lahko pomagamo.",
+    indexLabel: "Storitve",
+    allLink: "Vse storitve podrobno",
+    details: {
+      towing:
+        "Naložimo vaš avto, kombi ali motor in ga odpeljemo v servis, domov ali na drug naslov po vaši izbiri. Cilj nam povejte ob klicu.",
+      jumpStart:
+        "Če motor ne vžge zaradi praznega akumulatorja, pridemo k vam in ga poskusimo zagnati na kraju samem. Če ne vžge, lahko vozilo odvlečemo.",
+      tyreChange:
+        "Rezervno kolo namestimo ob cesti. Če rezervnega nimate ali je poškodovano, vozilo odpeljemo k vulkanizerju.",
+      fuel: "Vam je zmanjkalo goriva? Pripeljemo ga dovolj, da pridete do najbližje črpalke. Povejte nam, ali vaše vozilo uporablja bencin ali dizel.",
+      lockout:
+        "So ključi ostali v vozilu ali ste jih izgubili? Vozilo odpremo previdno. Morda vas bomo prosili, da dokažete, da je vozilo vaše.",
+      recovery:
+        "Ste obtičali v blatu, snegu, jarku ali zunaj ceste? Vozilo izvlečemo na trdna tla in ga po potrebi odpeljemo.",
+    },
+    pricing: {
+      title: "Kako določimo ceno",
+      text: "Vsako posredovanje je drugačno, zato je cena odvisna od situacije. Pokličite nas in povedali vam bomo ceno za vaš primer.",
+      factors: [
+        { title: "Razdalja", text: "Od vaše lokacije do cilja." },
+        { title: "Vrsta vozila", text: "Avto, kombi, motor ali tovornjak." },
+        { title: "Čas", text: "Kdaj potrebujete pomoč: podnevi, ponoči ali na praznik." },
+        { title: "Oprema", text: "Ali je potreben vitel ali druga posebna oprema." },
+      ],
+    },
+  },
   footer: {
     rights: "Vse pravice pridržane.",
     languages: "Jezik",

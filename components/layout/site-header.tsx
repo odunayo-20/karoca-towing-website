@@ -16,9 +16,9 @@ interface SiteHeaderProps {
 export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
   const { nav, header } = dictionary;
   const links = [
-    { href: "#services", label: nav.services },
-    { href: "#how-it-works", label: nav.howItWorks },
-    { href: "#coverage", label: nav.coverage },
+    { href: `/${locale}/services`, label: nav.services },
+    { href: `/${locale}#how-it-works`, label: nav.howItWorks },
+    { href: `/${locale}#coverage`, label: nav.coverage },
   ];
 
   return (
@@ -41,13 +41,13 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
           className="ml-6 hidden items-center gap-1 md:flex"
         >
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

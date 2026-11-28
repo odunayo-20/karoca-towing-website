@@ -37,6 +37,20 @@ export interface Dictionary {
     hoursText: string;
   };
   cta: { title: string; text: string };
+  servicesPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    indexLabel: string;
+    /** Link text on the home page pointing to this page. */
+    allLink: string;
+    details: Record<ServiceKey, string>;
+    pricing: {
+      title: string;
+      text: string;
+      factors: [TitledText, TitledText, TitledText, TitledText];
+    };
+  };
   footer: { rights: string; languages: string };
 }
 

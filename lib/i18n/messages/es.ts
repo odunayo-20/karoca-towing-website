@@ -85,6 +85,41 @@ const es: Dictionary = {
     title: "¿Necesitas asistencia en carretera?",
     text: "Llámanos y enviamos a un conductor.",
   },
+  servicesPage: {
+    meta: {
+      title: "Servicios – Surać Towing",
+      description:
+        "Remolque, arranque con batería, cambio de rueda, entrega de combustible, apertura de vehículos y rescate. Mira lo que hacemos y llámanos.",
+    },
+    title: "Nuestros servicios",
+    intro:
+      "Sea lo que sea lo que ha detenido tu vehículo, llámanos. Esto es en lo que podemos ayudarte.",
+    indexLabel: "Servicios",
+    allLink: "Todos los servicios en detalle",
+    details: {
+      towing:
+        "Cargamos tu coche, furgoneta o moto y lo llevamos a un taller, a tu casa o a otra dirección que elijas. Dinos el destino cuando llames.",
+      jumpStart:
+        "Si el motor no arranca porque la batería está descargada, vamos hasta ti e intentamos arrancarlo en el sitio. Si no arranca, podemos remolcar el vehículo.",
+      tyreChange:
+        "Montamos tu rueda de repuesto en el arcén. Si no tienes o está dañada, llevamos el vehículo a un taller de neumáticos.",
+      fuel: "¿Te has quedado sin combustible? Llevamos suficiente para llegar a la gasolinera más cercana. Dinos si tu vehículo usa gasolina o diésel.",
+      lockout:
+        "¿Llaves dentro o perdidas? Abrimos el vehículo con cuidado. Puede que te pidamos demostrar que el vehículo es tuyo.",
+      recovery:
+        "¿Atascado en barro, nieve, una cuneta o fuera de la carretera? Devolvemos el vehículo a terreno firme y, si hace falta, lo remolcamos.",
+    },
+    pricing: {
+      title: "Cómo se calcula el precio",
+      text: "Cada servicio es diferente, así que el precio depende de la situación. Llámanos y te diremos el precio para tu caso.",
+      factors: [
+        { title: "Distancia", text: "Desde tu ubicación hasta el destino." },
+        { title: "Tipo de vehículo", text: "Coche, furgoneta, moto o camión." },
+        { title: "Momento", text: "Cuándo necesitas ayuda: de día, de noche o en festivo." },
+        { title: "Equipo", text: "Si hace falta un cabrestante u otro equipo especial." },
+      ],
+    },
+  },
   footer: {
     rights: "Todos los derechos reservados.",
     languages: "Idioma",

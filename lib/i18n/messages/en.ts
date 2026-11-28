@@ -85,6 +85,41 @@ const en: Dictionary = {
     title: "Need roadside help?",
     text: "Call us and we will send a driver.",
   },
+  servicesPage: {
+    meta: {
+      title: "Services – Surać Towing",
+      description:
+        "Towing, battery jump-start, tyre change, fuel delivery, lockout help and vehicle recovery. See what we do and call us.",
+    },
+    title: "Our services",
+    intro:
+      "Whatever stopped your vehicle, call us. Here is what we can help with.",
+    indexLabel: "Services",
+    allLink: "All services in detail",
+    details: {
+      towing:
+        "We load your car, van or motorbike and take it to a garage, your home or another address you choose. Tell us the destination when you call.",
+      jumpStart:
+        "If your engine won’t start because the battery is flat, we come to you and try to start it on the spot. If it still won’t start, we can tow the vehicle.",
+      tyreChange:
+        "We fit your spare wheel at the roadside. If you have no spare or it is damaged, we can take the vehicle to a tyre shop.",
+      fuel: "Ran out of fuel? We bring enough to get you to the nearest station. Tell us whether your vehicle runs on petrol or diesel.",
+      lockout:
+        "Keys locked inside or lost? We open the vehicle with care. We may ask you to show that the vehicle is yours.",
+      recovery:
+        "Stuck in mud, snow, a ditch or off the road? We pull the vehicle back onto solid ground and, if needed, tow it away.",
+    },
+    pricing: {
+      title: "How the price is set",
+      text: "Every job is different, so the price depends on the situation. Call us and we will tell you the price for your case.",
+      factors: [
+        { title: "Distance", text: "From your location to the destination." },
+        { title: "Vehicle type", text: "Car, van, motorbike or truck." },
+        { title: "Time", text: "When you need help: day, night or a holiday." },
+        { title: "Equipment", text: "Whether a winch or other special equipment is needed." },
+      ],
+    },
+  },
   footer: {
     rights: "All rights reserved.",
     languages: "Language",
