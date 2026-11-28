@@ -13,6 +13,21 @@ const sl: Dictionary = {
     help: "Pomoč",
     about: "O nas",
   },
+  howItWorksPage: {
+    meta: {
+      title: "Kako deluje pomoč na cesti — {city} | Surać Towing",
+      description:
+        "Preberite, kako naročiti vleko in pomoč na cesti, katere podatke pripraviti, kako poskrbeti za varnost med čakanjem in kje preveriti prometne informacije HAK.",
+    },
+    title: "Kako delujeta vleka in pomoč na cesti — {city}",
+    intro:
+      "Potrebujete pomoč na cesti? Preberite, kaj lahko pričakujete ob klicu Surać Towing, katere podatke pripraviti in kaj storiti med čakanjem.",
+    trafficInfo: {
+      title: "Preverite prometne razmere na Hrvaškem",
+      text: "HAK objavlja uradne prometne informacije in podatke o razmerah na cestah na Hrvaškem. Pred nadaljevanjem poti preverite najnovejše poročilo.",
+      linkLabel: "Oglejte si prometno poročilo HAK",
+    },
+  },
   header: {
     call: "Pokliči",
     languageLabel: "Izberite jezik",

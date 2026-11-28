@@ -13,6 +13,21 @@ const cs: Dictionary = {
     help: "Pomoc",
     about: "O nás",
   },
+  howItWorksPage: {
+    meta: {
+      title: "Jak funguje silniční asistence — {city} | Surać Towing",
+      description:
+        "Zjistěte, jak požádat o odtah a pomoc na silnici, jaké údaje si připravit, jak zůstat v bezpečí během čekání a kde sledovat dopravní informace HAK.",
+    },
+    title: "Jak funguje odtah a pomoc na silnici — {city}",
+    intro:
+      "Potřebujete pomoc na silnici? Podívejte se, co očekávat při telefonátu do Surać Towing, jaké údaje si připravit a co dělat během čekání.",
+    trafficInfo: {
+      title: "Aktuální dopravní situace v Chorvatsku",
+      text: "HAK zveřejňuje oficiální dopravní informace a aktuální stav silnic v Chorvatsku. Před pokračováním v cestě si ověřte nejnovější zprávy.",
+      linkLabel: "Zobrazit dopravní zprávy HAK",
+    },
+  },
   header: {
     call: "Zavolat",
     languageLabel: "Vyberte jazyk",

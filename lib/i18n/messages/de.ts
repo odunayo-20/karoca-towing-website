@@ -13,6 +13,21 @@ const de: Dictionary = {
     help: "Hilfe",
     about: "Über uns",
   },
+  howItWorksPage: {
+    meta: {
+      title: "So funktioniert Pannenhilfe in {city} | Surać Towing",
+      description:
+        "Erfahren Sie, wie Sie in {city} Abschlepp- und Pannenhilfe anfordern, welche Angaben Sie bereithalten sollten, wie Sie beim Warten sicher bleiben und wo Sie HAK-Verkehrsmeldungen finden.",
+    },
+    title: "So funktioniert Abschlepp- und Pannenhilfe in {city}",
+    intro:
+      "Sie brauchen Pannenhilfe in {city}? Hier erfahren Sie, was Sie bei einem Anruf bei Surać Towing erwartet, welche Angaben hilfreich sind und was Sie während der Wartezeit tun sollten.",
+    trafficInfo: {
+      title: "Aktuelle Straßen- und Verkehrslage in Kroatien",
+      text: "Der HAK veröffentlicht offizielle Verkehrsmeldungen und Informationen zur Straßenlage in Kroatien. Prüfen Sie den aktuellen Bericht, bevor Sie Ihre Fahrt fortsetzen.",
+      linkLabel: "HAK-Verkehrsbericht ansehen",
+    },
+  },
   header: {
     call: "Anrufen",
     languageLabel: "Sprache wählen",

@@ -22,6 +22,12 @@ export interface Dictionary {
     about: string;
     contact: string;
   };
+  howItWorksPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    trafficInfo: TitledText & { linkLabel: string };
+  };
   header: {
     call: string;
     languageLabel: string;

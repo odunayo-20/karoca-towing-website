@@ -13,6 +13,21 @@ const it: Dictionary = {
     help: "Aiuto",
     about: "Chi siamo",
   },
+  howItWorksPage: {
+    meta: {
+      title: "Come funziona il soccorso stradale a {city} | Surać Towing",
+      description:
+        "Scopri come richiedere il soccorso stradale e il traino a {city}, quali informazioni preparare, come restare al sicuro durante l’attesa e dove consultare gli aggiornamenti HAK sul traffico.",
+    },
+    title: "Come funziona il soccorso stradale a {city}",
+    intro:
+      "Hai bisogno di assistenza stradale a {city}? Scopri cosa succede quando chiami Surać Towing, quali informazioni preparare e cosa fare mentre aspetti.",
+    trafficInfo: {
+      title: "Controlla la viabilità in Croazia",
+      text: "HAK pubblica aggiornamenti ufficiali sul traffico e sulle condizioni delle strade in Croazia. Consulta l’ultimo bollettino prima di riprendere il viaggio.",
+      linkLabel: "Consulta il bollettino HAK",
+    },
+  },
   header: {
     call: "Chiama",
     languageLabel: "Scegli la lingua",

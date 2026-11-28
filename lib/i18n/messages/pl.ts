@@ -13,6 +13,21 @@ const pl: Dictionary = {
     help: "Pomoc",
     about: "O nas",
   },
+  howItWorksPage: {
+    meta: {
+      title: "Jak działa pomoc drogowa — {city} | Surać Towing",
+      description:
+        "Dowiedz się, jak zamówić holowanie i pomoc drogową, jakie informacje przygotować, jak zadbać o bezpieczeństwo podczas oczekiwania i gdzie sprawdzić komunikaty HAK.",
+    },
+    title: "Jak działa holowanie i pomoc drogowa — {city}",
+    intro:
+      "Potrzebujesz pomocy drogowej? Sprawdź, czego się spodziewać po telefonie do Surać Towing, jakie informacje przygotować i co robić podczas oczekiwania.",
+    trafficInfo: {
+      title: "Sprawdź aktualną sytuację na drogach w Chorwacji",
+      text: "HAK publikuje oficjalne komunikaty drogowe i informacje o warunkach na drogach w Chorwacji. Przed dalszą podróżą sprawdź najnowszy raport.",
+      linkLabel: "Zobacz komunikat drogowy HAK",
+    },
+  },
   header: {
     call: "Zadzwoń",
     languageLabel: "Wybierz język",

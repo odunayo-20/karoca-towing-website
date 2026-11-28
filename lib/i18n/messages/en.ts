@@ -13,6 +13,21 @@ const en: Dictionary = {
     help: "Help",
     about: "About us",
   },
+  howItWorksPage: {
+    meta: {
+      title: "How roadside assistance works in {city} | Surać Towing",
+      description:
+        "Learn how to request towing and roadside assistance in {city}, what information to have ready, how to stay safe while waiting, and where to check HAK traffic updates.",
+    },
+    title: "How towing and roadside assistance work in {city}",
+    intro:
+      "Need roadside help in {city}? See what to expect when you call Surać Towing, what details to prepare, and what to do while you wait.",
+    trafficInfo: {
+      title: "Check current road conditions in Croatia",
+      text: "HAK publishes official traffic updates and road conditions across Croatia. Check the latest report before continuing your journey.",
+      linkLabel: "View HAK traffic report",
+    },
+  },
   header: {
     call: "Call",
     languageLabel: "Choose language",

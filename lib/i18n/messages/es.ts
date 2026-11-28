@@ -13,6 +13,21 @@ const es: Dictionary = {
     help: "Ayuda",
     about: "Sobre nosotros",
   },
+  howItWorksPage: {
+    meta: {
+      title: "Cómo funciona la asistencia en carretera en {city} | Surać Towing",
+      description:
+        "Descubre cómo solicitar una grúa y asistencia en carretera en {city}, qué información preparar, cómo mantenerte a salvo mientras esperas y dónde consultar el tráfico de HAK.",
+    },
+    title: "Cómo funciona la grúa y la asistencia en carretera en {city}",
+    intro:
+      "¿Necesitas asistencia en carretera en {city}? Descubre qué ocurre cuando llamas a Surać Towing, qué información conviene preparar y qué hacer mientras esperas.",
+    trafficInfo: {
+      title: "Consulta el estado actual de las carreteras de Croacia",
+      text: "HAK publica información oficial sobre el tráfico y el estado de las carreteras en Croacia. Consulta el último informe antes de continuar tu viaje.",
+      linkLabel: "Ver el informe de tráfico de HAK",
+    },
+  },
   header: {
     call: "Llamar",
     languageLabel: "Elige el idioma",
