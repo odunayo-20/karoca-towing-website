@@ -2,6 +2,7 @@ import { Clock, MapPin, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CallButton } from "@/components/call-button";
+import { LiveDot } from "@/components/live-dot";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -75,10 +76,7 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
             </a>
             {business.openAllHours ? (
               <p className="mt-3 flex items-center gap-2 text-sm font-semibold">
-                <span
-                  aria-hidden="true"
-                  className="size-2 rounded-full bg-primary"
-                />
+                <LiveDot />
                 {hero.badge}
               </p>
             ) : null}

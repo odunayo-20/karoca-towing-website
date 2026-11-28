@@ -30,7 +30,7 @@ export function CoverageSection({ dictionary }: { dictionary: Dictionary }) {
         {items.map(({ icon: Icon, title, text }) => (
           <div
             key={title}
-            className="flex items-start gap-5 rounded-2xl bg-background p-6 sm:p-8"
+            className="reveal flex items-start gap-5 rounded-2xl bg-background p-6 sm:p-8"
           >
             <span
               aria-hidden="true"

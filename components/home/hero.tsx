@@ -2,6 +2,7 @@ import { BadgeCheck } from "lucide-react";
 import Image from "next/image";
 
 import { CallButton } from "@/components/call-button";
+import { LiveDot } from "@/components/live-dot";
 import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
@@ -35,10 +36,7 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
               <ul className="flex flex-wrap gap-2">
                 {business.openAllHours ? (
                   <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                    <span
-                      aria-hidden="true"
-                      className="size-2 rounded-full bg-primary"
-                    />
+                    <LiveDot />
                     {hero.badge}
                   </li>
                 ) : null}

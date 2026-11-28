@@ -21,7 +21,7 @@ export function CallChecklist({ dictionary }: { dictionary: Dictionary }) {
           {checklist.items.map((item) => (
             <li
               key={item}
-              className="flex items-start gap-3 rounded-2xl bg-background p-4 text-lg"
+              className="reveal flex items-start gap-3 rounded-2xl bg-background p-4 text-lg"
             >
               <CircleCheck
                 aria-hidden="true"

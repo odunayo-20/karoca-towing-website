@@ -19,7 +19,7 @@ export function PrinciplesSection({ dictionary }: { dictionary: Dictionary }) {
             return (
               <li
                 key={key}
-                className="flex items-start gap-4 border-l-4 border-primary pl-5"
+                className="reveal flex items-start gap-4 border-l-4 border-primary pl-5"
               >
                 <Icon
                   aria-hidden="true"

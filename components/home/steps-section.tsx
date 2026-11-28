@@ -15,7 +15,7 @@ export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
 
         <ol className="mt-10 grid gap-8 md:grid-cols-3">
           {steps.items.map((item, index) => (
-            <li key={item.title} className="border-t-4 border-ink pt-4">
+            <li key={item.title} className="reveal border-t-4 border-ink pt-4">
               <span
                 aria-hidden="true"
                 className="font-heading text-5xl leading-none font-bold"
@@ -28,7 +28,7 @@ export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
           ))}
         </ol>
 
-        <aside className="mt-12 flex items-start gap-4 rounded-2xl border-l-8 border-ink bg-background p-5 sm:p-6">
+        <aside className="reveal mt-12 flex items-start gap-4 rounded-2xl border-l-8 border-ink bg-background p-5 sm:p-6">
           <TriangleAlert
             aria-hidden="true"
             className="mt-0.5 size-6 shrink-0"

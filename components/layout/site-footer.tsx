@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LiveDot } from "@/components/live-dot";
 import { business, serviceKeys } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -45,10 +46,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             <ul className="flex flex-wrap gap-2">
               {business.openAllHours ? (
                 <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                  <span
-                    aria-hidden="true"
-                    className="size-2 rounded-full bg-primary"
-                  />
+                  <LiveDot />
                   {hero.badge}
                 </li>
               ) : null}

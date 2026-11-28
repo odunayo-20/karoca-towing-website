@@ -80,7 +80,7 @@ export function ContactForm({ locale, labels }: ContactFormProps) {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-start gap-4 py-6">
+      <div className="flex flex-col items-start gap-4 py-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
         <CircleCheck aria-hidden="true" className="size-10 text-primary" />
         <h3
           ref={successHeading}

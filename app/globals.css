@@ -151,6 +151,24 @@
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
+  /*
+   * Scroll reveal, CSS only. Content is fully visible by default and stays in
+   * the server HTML; the effect is only layered on where the browser supports
+   * scroll-driven animations and the visitor has not asked for reduced motion.
+   * Anything already on screen at load (including what crawlers render) is
+   * past its range, so it shows in its final state with no flash.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal ease-out both;
+        animation-duration: auto;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
   /* Road-marking stripe: amber and graphite, echoing the logo's hazard bar. */
   .hazard-stripe {
     background-image: repeating-linear-gradient(
@@ -158,5 +176,24 @@
       var(--primary) 0 14px,
       var(--ink) 14px 28px
     );
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+}
+
+/* Slow ring around the "open now" dot: says "live", nothing more. */
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
   }
 }

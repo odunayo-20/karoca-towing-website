@@ -36,7 +36,7 @@ export function ServiceDetailList({ dictionary }: { dictionary: Dictionary }) {
             <article
               key={key}
               id={key}
-              className="flex scroll-mt-20 flex-col gap-4 py-8 first:pt-0 last:pb-0 sm:flex-row sm:gap-6"
+              className="reveal flex scroll-mt-20 flex-col gap-4 py-8 first:pt-0 last:pb-0 sm:flex-row sm:gap-6"
             >
               <span
                 aria-hidden="true"
