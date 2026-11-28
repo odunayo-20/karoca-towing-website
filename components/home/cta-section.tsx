@@ -14,7 +14,12 @@ export function CtaSection({ dictionary }: { dictionary: Dictionary }) {
           </h2>
           <p className="mt-2 text-lg">{cta.text}</p>
         </div>
-        <CallButton variant="ink" size="xl" className="w-full md:w-auto">
+        <CallButton
+          prominent
+          variant="ink"
+          size="xl"
+          className="w-full md:w-auto"
+        >
           {hero.callCta}
           <span className="font-bold">{business.phone.display}</span>
         </CallButton>

@@ -18,7 +18,7 @@ export function PageIntro({ title, intro, callLabel }: PageIntroProps) {
         <p className="max-w-xl text-lg leading-relaxed text-ink-muted">
           {intro}
         </p>
-        <CallButton size="xl" className="w-full sm:w-auto">
+        <CallButton prominent size="xl" className="w-full sm:w-auto">
           {callLabel}
           <span className="font-bold">{business.phone.display}</span>
         </CallButton>

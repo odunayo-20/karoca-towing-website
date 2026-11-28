@@ -22,15 +22,12 @@ const pl: Dictionary = {
   },
   hero: {
     badge: "Czynni całą dobę",
+    hakBadge: "Partner pomocy drogowej HAK",
     title: "Awaria na drodze? Zadzwoń do nas.",
     text: "Holowanie i pomoc drogowa o każdej porze. Zadzwoń, powiedz, gdzie jesteś i co się stało, a my wyślemy kierowcę.",
     callCta: "Zadzwoń teraz",
     servicesCta: "Nasze usługi",
-    ready: {
-      title: "Przygotuj przed rozmową",
-      items: ["Gdzie jesteś", "Pojazd i numer rejestracyjny", "Co się stało"],
-      helpLink: "Więcej wskazówek do rozmowy",
-    },
+    imageAlt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
   },
   services: {
     title: "Czym się zajmujemy",
@@ -89,7 +86,6 @@ const pl: Dictionary = {
     text: "Obsługujemy {city} i okolice. Jeśli jesteś poza tym obszarem, zadzwoń – sprawdzimy, co możemy zrobić.",
     hoursTitle: "Godziny pracy",
     hoursText: "Codziennie, całą dobę.",
-    phoneTitle: "Telefon",
   },
   cta: {
     title: "Potrzebujesz pomocy drogowej?",

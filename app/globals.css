@@ -146,6 +146,11 @@
 }
 
 @layer components {
+  /* Keeps fixed bottom bars clear of the iPhone home indicator. */
+  .pb-safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
   /* Road-marking stripe: amber and graphite, echoing the logo's hazard bar. */
   .hazard-stripe {
     background-image: repeating-linear-gradient(

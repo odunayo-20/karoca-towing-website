@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import "../globals.css";
 
+import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { isLocale, locales } from "@/lib/i18n/config";
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
         <SiteHeader locale={lang} dictionary={dictionary} />
         <main className="flex-1">{children}</main>
         <SiteFooter locale={lang} dictionary={dictionary} />
+        <MobileCallBar label={dictionary.hero.callCta} />
       </body>
     </html>
   );

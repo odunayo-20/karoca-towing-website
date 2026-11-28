@@ -22,15 +22,12 @@ const cs: Dictionary = {
   },
   hero: {
     badge: "Nonstop 24/7",
+    hakBadge: "Partner silniční pomoci HAK",
     title: "Porucha na cestě? Zavolejte nám.",
     text: "Odtahová služba a pomoc na silnici v každou denní i noční dobu. Zavolejte, řekněte nám, kde jste a co se stalo, a my vyšleme řidiče.",
     callCta: "Zavolat hned",
     servicesCta: "Naše služby",
-    ready: {
-      title: "Připravte si před telefonátem",
-      items: ["Kde jste", "Vozidlo a SPZ", "Co se stalo"],
-      helpLink: "Další tipy k telefonátu",
-    },
+    imageAlt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
   },
   services: {
     title: "Co děláme",
@@ -89,7 +86,6 @@ const cs: Dictionary = {
     text: "Působíme v oblasti {city} a okolí. Pokud jste mimo ni, zavolejte nám a podíváme se, co můžeme udělat.",
     hoursTitle: "Provozní doba",
     hoursText: "Každý den, nonstop.",
-    phoneTitle: "Telefon",
   },
   cta: {
     title: "Potřebujete pomoc na silnici?",

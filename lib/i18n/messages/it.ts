@@ -22,15 +22,12 @@ const it: Dictionary = {
   },
   hero: {
     badge: "Attivi 24 ore su 24",
+    hakBadge: "Partner del soccorso stradale HAK",
     title: "Rimasto in panne? Chiamaci.",
     text: "Soccorso stradale e carro attrezzi a qualsiasi ora. Chiama, dicci dove sei e cosa è successo, e mandiamo un autista.",
     callCta: "Chiama ora",
     servicesCta: "I nostri servizi",
-    ready: {
-      title: "Tieni pronto quando chiami",
-      items: ["Dove ti trovi", "Veicolo e targa", "Cosa è successo"],
-      helpLink: "Altri consigli per la chiamata",
-    },
+    imageAlt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
   },
   services: {
     title: "Cosa facciamo",
@@ -89,7 +86,6 @@ const it: Dictionary = {
     text: "Copriamo {city} e dintorni. Se sei fuori zona, chiamaci e vediamo cosa possiamo fare.",
     hoursTitle: "Orari",
     hoursText: "Tutti i giorni, 24 ore su 24.",
-    phoneTitle: "Telefono",
   },
   cta: {
     title: "Hai bisogno di soccorso stradale?",

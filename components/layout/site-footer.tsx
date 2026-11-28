@@ -39,7 +39,8 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
 
         <LanguageLinks locale={locale} label={footer.languages} />
       </div>
-      <p className="border-t border-ink-foreground/10 px-4 py-4 text-center text-sm text-ink-muted">
+      {/* Extra bottom space on phones so the call bar never covers this line. */}
+      <p className="border-t border-ink-foreground/10 px-4 pt-4 pb-24 text-center text-sm text-ink-muted lg:pb-4">
         © {business.name}. {footer.rights}
       </p>
     </footer>

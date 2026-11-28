@@ -22,15 +22,12 @@ const sl: Dictionary = {
   },
   hero: {
     badge: "Na voljo 24/7",
+    hakBadge: "Partner HAK pomoči na cesti",
     title: "Okvara na cesti? Pokličite nas.",
     text: "Vleka in pomoč na cesti ob vsakem času. Pokličite, povejte nam, kje ste in kaj se je zgodilo, mi pa pošljemo voznika.",
     callCta: "Pokličite zdaj",
     servicesCta: "Naše storitve",
-    ready: {
-      title: "Pripravite pred klicem",
-      items: ["Kje ste", "Vozilo in registrska številka", "Kaj se je zgodilo"],
-      helpLink: "Več nasvetov za klic",
-    },
+    imageAlt: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
   },
   services: {
     title: "Kaj počnemo",
@@ -89,7 +86,6 @@ const sl: Dictionary = {
     text: "Pokrivamo {city} z okolico. Če ste zunaj tega območja, pokličite nas in preverili bomo, kaj lahko storimo.",
     hoursTitle: "Delovni čas",
     hoursText: "Vsak dan, ves dan in vso noč.",
-    phoneTitle: "Telefon",
   },
   cta: {
     title: "Potrebujete pomoč na cesti?",
