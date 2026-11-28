@@ -29,7 +29,7 @@ interface Business {
   email: string | null;
   /** Base address (yard/office); hidden on the site while null. */
   address: Address | null;
-  /** Set to false if the business is not reachable around the clock. */
+  /** Set to true only after round-the-clock availability is confirmed. */
   openAllHours: boolean;
   /** Partner of HAK (Croatian Auto Club) roadside assistance. */
   hakPartner: boolean;
@@ -42,7 +42,7 @@ export const business: Business = {
   phone: { display: "+385 98 212 599", href: "tel:+38598212599" },
   email: null,
   address: null,
-  openAllHours: true,
+  openAllHours: false,
   hakPartner: true,
 };
 

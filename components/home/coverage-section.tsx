@@ -12,16 +12,17 @@ interface InfoItem {
 export function CoverageSection({ dictionary }: { dictionary: Dictionary }) {
   const { coverage } = dictionary;
 
-  // The phone number is deliberately absent: the call band directly below shows it.
   const items: InfoItem[] = [
     {
       icon: MapPin,
       title: coverage.title,
       text: coverage.text.replace("{city}", business.city),
     },
-    ...(business.openAllHours
-      ? [{ icon: Clock, title: coverage.hoursTitle, text: coverage.hoursText }]
-      : []),
+    {
+      icon: Clock,
+      title: coverage.availabilityTitle,
+      text: coverage.availabilityText,
+    },
   ];
 
   return (

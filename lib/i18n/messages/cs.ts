@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const cs: Dictionary = {
   meta: {
-    title: "Surać Towing – odtahová služba a pomoc na silnici",
+    title: "Odtahová služba a pomoc na silnici — {city} | Surać Towing",
     description:
-      "Odtahová služba a pomoc na silnici: odtah vozidla, nastartování z baterie, výměna pneumatiky, dovoz paliva, otevření vozidla a vyproštění. Zavolejte nám.",
+      "Odtah a pomoc na silnici — {city}: odtah vozidla, startování, výměna pneumatiky, palivo, otevření a vyproštění. Partner HAK. Zavolejte Surać Towing.",
   },
   nav: {
     services: "Služby",
@@ -21,10 +21,9 @@ const cs: Dictionary = {
     closeLabel: "Zavřít",
   },
   hero: {
-    badge: "Nonstop 24/7",
     hakBadge: "Partner silniční pomoci HAK",
-    title: "Porucha na cestě? Zavolejte nám.",
-    text: "Odtahová služba a pomoc na silnici v každou denní i noční dobu. Zavolejte, řekněte nám, kde jste a co se stalo, a my vyšleme řidiče.",
+    title: "Odtahová služba a pomoc na silnici — {city}",
+    text: "Potřebujete odtah nebo pomoc na silnici? Zavolejte, sdělte nám svou polohu a co se stalo; ověříme, jak můžeme pomoci.",
     callCta: "Zavolat hned",
     servicesCta: "Naše služby",
     imageAlt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
@@ -83,9 +82,9 @@ const cs: Dictionary = {
   },
   coverage: {
     title: "Kde působíme",
-    text: "Působíme v oblasti {city} a okolí. Pokud jste mimo ni, zavolejte nám a podíváme se, co můžeme udělat.",
-    hoursTitle: "Provozní doba",
-    hoursText: "Každý den, nonstop.",
+    text: "Surać Towing — {city}. Sdělte nám svou polohu; ověříme, zda vám tam můžeme pomoci.",
+    availabilityTitle: "Ověřit dostupnost",
+    availabilityText: "Zavolejte a ověřte, zda vám můžeme právě teď pomoci.",
   },
   cta: {
     title: "Potřebujete pomoc na silnici?",

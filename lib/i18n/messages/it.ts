@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const it: Dictionary = {
   meta: {
-    title: "Surać Towing – carro attrezzi e soccorso stradale",
+    title: "Carro attrezzi e soccorso stradale a {city} | Surać Towing",
     description:
-      "Carro attrezzi e soccorso stradale: traino, avviamento con batteria, cambio gomma, consegna carburante, apertura del veicolo e recupero. Chiamaci.",
+      "Carro attrezzi e soccorso stradale a {city}: traino, avviamento, cambio gomma, carburante, apertura e recupero. Partner HAK. Chiama Surać Towing.",
   },
   nav: {
     services: "Servizi",
@@ -21,10 +21,9 @@ const it: Dictionary = {
     closeLabel: "Chiudi",
   },
   hero: {
-    badge: "Attivi 24 ore su 24",
     hakBadge: "Partner del soccorso stradale HAK",
-    title: "Rimasto in panne? Chiamaci.",
-    text: "Soccorso stradale e carro attrezzi a qualsiasi ora. Chiama, dicci dove sei e cosa è successo, e mandiamo un autista.",
+    title: "Carro attrezzi e soccorso stradale a {city}",
+    text: "Ti serve un carro attrezzi o assistenza stradale? Chiamaci e dicci dove sei e cosa è successo; verificheremo come aiutarti.",
     callCta: "Chiama ora",
     servicesCta: "I nostri servizi",
     imageAlt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
@@ -83,9 +82,9 @@ const it: Dictionary = {
   },
   coverage: {
     title: "Dove operiamo",
-    text: "Copriamo {city} e dintorni. Se sei fuori zona, chiamaci e vediamo cosa possiamo fare.",
-    hoursTitle: "Orari",
-    hoursText: "Tutti i giorni, 24 ore su 24.",
+    text: "Surać Towing — {city}. Dicci dove ti trovi; verificheremo se possiamo aiutarti sul posto.",
+    availabilityTitle: "Verifica la disponibilità",
+    availabilityText: "Chiamaci per verificare se possiamo aiutarti in questo momento.",
   },
   cta: {
     title: "Hai bisogno di soccorso stradale?",

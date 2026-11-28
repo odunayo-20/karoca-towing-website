@@ -7,6 +7,7 @@ import "../globals.css";
 import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { business } from "@/lib/business";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
@@ -34,7 +35,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { meta } = await getDictionary(lang);
-  return { title: meta.title, description: meta.description };
+  return {
+    title: meta.title.replace("{city}", business.city),
+    description: meta.description.replace("{city}", business.city),
+  };
 }
 
 export default async function LocaleLayout({

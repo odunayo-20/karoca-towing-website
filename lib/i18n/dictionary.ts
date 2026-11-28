@@ -30,7 +30,6 @@ export interface Dictionary {
     closeLabel: string;
   };
   hero: {
-    badge: string;
     hakBadge: string;
     title: string;
     text: string;
@@ -53,8 +52,8 @@ export interface Dictionary {
     title: string;
     /** Contains a `{city}` placeholder replaced with the business city. */
     text: string;
-    hoursTitle: string;
-    hoursText: string;
+    availabilityTitle: string;
+    availabilityText: string;
   };
   cta: { title: string; text: string };
   servicesPage: {

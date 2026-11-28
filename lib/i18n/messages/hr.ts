@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const hr: Dictionary = {
   meta: {
-    title: "Surać Towing – šlep služba i pomoć na cesti",
+    title: "Šlep služba i pomoć na cesti — {city} | Surać Towing",
     description:
-      "Šlep služba i pomoć na cesti: šlepanje, pokretanje akumulatora, zamjena gume, dostava goriva, otključavanje i izvlačenje vozila. Nazovite nas.",
+      "Šlepanje i pomoć na cesti — {city}: akumulator, zamjena gume, gorivo, otključavanje i izvlačenje vozila. Partner HAK-a. Nazovite Surać Towing.",
   },
   nav: {
     services: "Usluge",
@@ -21,10 +21,9 @@ const hr: Dictionary = {
     closeLabel: "Zatvori",
   },
   hero: {
-    badge: "Dostupni 24/7",
     hakBadge: "Partner HAK pomoći na cesti",
-    title: "Zapeli ste na cesti? Nazovite nas.",
-    text: "Šlep služba i pomoć na cesti u svako doba. Nazovite, recite nam gdje ste i što se dogodilo – mi šaljemo vozača.",
+    title: "Šlep služba i pomoć na cesti — {city}",
+    text: "Trebate šlepanje ili pomoć na cesti? Nazovite, recite nam gdje ste i što se dogodilo pa ćemo potvrditi kako možemo pomoći.",
     callCta: "Nazovite odmah",
     servicesCta: "Naše usluge",
     imageAlt: "Surać šlep vozilo prevozi oštećeni kombi uz obalnu cestu",
@@ -83,9 +82,9 @@ const hr: Dictionary = {
   },
   coverage: {
     title: "Gdje djelujemo",
-    text: "Pokrivamo {city} i okolicu. Ako ste izvan tog područja, nazovite nas pa ćemo vidjeti što možemo učiniti.",
-    hoursTitle: "Radno vrijeme",
-    hoursText: "Svaki dan, 24 sata.",
+    text: "Surać Towing — {city}. Nazovite i recite nam gdje se nalazite pa ćemo potvrditi možemo li pomoći na vašoj lokaciji.",
+    availabilityTitle: "Provjerite dostupnost",
+    availabilityText: "Nazovite kako bismo potvrdili možemo li vam trenutačno pomoći.",
   },
   cta: {
     title: "Trebate pomoć na cesti?",

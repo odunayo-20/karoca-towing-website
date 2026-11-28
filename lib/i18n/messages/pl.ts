@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const pl: Dictionary = {
   meta: {
-    title: "Surać Towing – holowanie i pomoc drogowa",
+    title: "Holowanie i pomoc drogowa — {city} | Surać Towing",
     description:
-      "Holowanie i pomoc drogowa: holowanie pojazdu, uruchamianie na kable, wymiana opony, dostawa paliwa, otwieranie pojazdu i wydobywanie. Zadzwoń do nas.",
+      "Holowanie i pomoc drogowa — {city}: rozruch akumulatora, wymiana opony, paliwo, otwieranie i wydobywanie pojazdów. Partner HAK. Zadzwoń do Surać Towing.",
   },
   nav: {
     services: "Usługi",
@@ -21,10 +21,9 @@ const pl: Dictionary = {
     closeLabel: "Zamknij",
   },
   hero: {
-    badge: "Czynni całą dobę",
     hakBadge: "Partner pomocy drogowej HAK",
-    title: "Awaria na drodze? Zadzwoń do nas.",
-    text: "Holowanie i pomoc drogowa o każdej porze. Zadzwoń, powiedz, gdzie jesteś i co się stało, a my wyślemy kierowcę.",
+    title: "Holowanie i pomoc drogowa — {city}",
+    text: "Potrzebujesz holowania lub pomocy drogowej? Zadzwoń, podaj swoją lokalizację i opisz sytuację — sprawdzimy, jak możemy pomóc.",
     callCta: "Zadzwoń teraz",
     servicesCta: "Nasze usługi",
     imageAlt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
@@ -83,9 +82,9 @@ const pl: Dictionary = {
   },
   coverage: {
     title: "Gdzie działamy",
-    text: "Obsługujemy {city} i okolice. Jeśli jesteś poza tym obszarem, zadzwoń – sprawdzimy, co możemy zrobić.",
-    hoursTitle: "Godziny pracy",
-    hoursText: "Codziennie, całą dobę.",
+    text: "Surać Towing — {city}. Podaj nam swoją lokalizację; sprawdzimy, czy możemy tam pomóc.",
+    availabilityTitle: "Sprawdź dostępność",
+    availabilityText: "Zadzwoń, aby potwierdzić, czy możemy pomóc w tej chwili.",
   },
   cta: {
     title: "Potrzebujesz pomocy drogowej?",

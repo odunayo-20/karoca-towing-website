@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const de: Dictionary = {
   meta: {
-    title: "Surać Towing – Abschleppdienst und Pannenhilfe",
+    title: "Abschleppdienst & Pannenhilfe in {city} | Surać Towing",
     description:
-      "Abschleppdienst und Pannenhilfe: Fahrzeug abschleppen, Starthilfe, Reifenwechsel, Kraftstofflieferung, Türöffnung und Fahrzeugbergung. Rufen Sie uns an.",
+      "Abschleppdienst und Pannenhilfe in {city}: Abschleppen, Starthilfe, Reifenwechsel, Kraftstoff, Türöffnung und Bergung. HAK-Partner. Rufen Sie Surać Towing an.",
   },
   nav: {
     services: "Leistungen",
@@ -21,10 +21,9 @@ const de: Dictionary = {
     closeLabel: "Schließen",
   },
   hero: {
-    badge: "24/7 erreichbar",
     hakBadge: "Partner der HAK-Pannenhilfe",
-    title: "Panne? Rufen Sie uns an.",
-    text: "Abschleppdienst und Pannenhilfe zu jeder Tageszeit. Rufen Sie an, sagen Sie uns, wo Sie sind und was passiert ist – wir schicken einen Fahrer.",
+    title: "Abschleppdienst und Pannenhilfe in {city}",
+    text: "Benötigen Sie einen Abschleppdienst oder Pannenhilfe? Nennen Sie uns Ihren Standort und die Situation; wir klären, wie wir helfen können.",
     callCta: "Jetzt anrufen",
     servicesCta: "Unsere Leistungen",
     imageAlt: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
@@ -83,9 +82,9 @@ const de: Dictionary = {
   },
   coverage: {
     title: "Wo wir im Einsatz sind",
-    text: "Wir sind in {city} und Umgebung für Sie da. Wenn Sie außerhalb sind, rufen Sie uns an – wir prüfen, was möglich ist.",
-    hoursTitle: "Öffnungszeiten",
-    hoursText: "Täglich, rund um die Uhr.",
+    text: "Surać Towing — {city}. Nennen Sie uns Ihren Standort; wir klären, ob wir dort helfen können.",
+    availabilityTitle: "Verfügbarkeit prüfen",
+    availabilityText: "Rufen Sie an, um zu erfahren, ob wir Ihnen gerade helfen können.",
   },
   cta: {
     title: "Brauchen Sie Pannenhilfe?",

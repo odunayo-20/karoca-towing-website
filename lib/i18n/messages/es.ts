@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const es: Dictionary = {
   meta: {
-    title: "Surać Towing – grúa y asistencia en carretera",
+    title: "Grúa y asistencia en carretera en {city} | Surać Towing",
     description:
-      "Grúa y asistencia en carretera: remolque, arranque con batería, cambio de rueda, entrega de combustible, apertura de vehículos y rescate. Llámanos.",
+      "Grúa y asistencia en carretera en {city}: remolque, arranque, cambio de rueda, combustible, apertura y rescate. Socio de HAK. Llama a Surać Towing.",
   },
   nav: {
     services: "Servicios",
@@ -21,10 +21,9 @@ const es: Dictionary = {
     closeLabel: "Cerrar",
   },
   hero: {
-    badge: "Abiertos las 24 horas",
     hakBadge: "Socio de asistencia en carretera HAK",
-    title: "¿Avería en carretera? Llámanos.",
-    text: "Grúa y asistencia en carretera a cualquier hora. Llama, dinos dónde estás y qué ha pasado, y enviamos a un conductor.",
+    title: "Grúa y asistencia en carretera en {city}",
+    text: "¿Necesitas una grúa o asistencia en carretera? Llámanos, dinos dónde estás y qué ha ocurrido; confirmaremos cómo podemos ayudarte.",
     callCta: "Llamar ahora",
     servicesCta: "Nuestros servicios",
     imageAlt: "Grúa de Surać transportando una furgoneta dañada por una carretera costera",
@@ -83,9 +82,9 @@ const es: Dictionary = {
   },
   coverage: {
     title: "Dónde trabajamos",
-    text: "Cubrimos {city} y alrededores. Si estás fuera de esta zona, llámanos y veremos qué podemos hacer.",
-    hoursTitle: "Horario",
-    hoursText: "Todos los días, las 24 horas.",
+    text: "Surać Towing — {city}. Dinos dónde estás y confirmaremos si podemos ayudarte allí.",
+    availabilityTitle: "Consulta la disponibilidad",
+    availabilityText: "Llámanos para confirmar si podemos ayudarte ahora.",
   },
   cta: {
     title: "¿Necesitas asistencia en carretera?",

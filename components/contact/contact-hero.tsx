@@ -2,7 +2,6 @@ import { Clock, MapPin, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CallButton } from "@/components/call-button";
-import { LiveDot } from "@/components/live-dot";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -48,9 +47,11 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
       title: coverage.title,
       body: coverage.text.replace("{city}", business.city),
     },
-    ...(business.openAllHours
-      ? [{ icon: Clock, title: coverage.hoursTitle, body: coverage.hoursText }]
-      : []),
+    {
+      icon: Clock,
+      title: coverage.availabilityTitle,
+      body: coverage.availabilityText,
+    },
   ];
 
   return (
@@ -74,12 +75,6 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
             >
               {business.phone.display}
             </a>
-            {business.openAllHours ? (
-              <p className="mt-3 flex items-center gap-2 text-sm font-semibold">
-                <LiveDot />
-                {hero.badge}
-              </p>
-            ) : null}
             <div className="mt-6">
               <CallButton prominent size="xl" className="w-full sm:w-auto">
                 {hero.callCta}

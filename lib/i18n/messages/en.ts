@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const en: Dictionary = {
   meta: {
-    title: "Surać Towing – towing and roadside help",
+    title: "Towing & Roadside Assistance in {city} | Surać Towing",
     description:
-      "Towing and roadside help: vehicle towing, battery jump-start, tyre change, fuel delivery, lockout help and vehicle recovery. Call us.",
+      "Towing and roadside assistance in {city}: towing, jump-starts, tyre changes, fuel delivery, lockout help and recovery. HAK partner. Call Surać Towing.",
   },
   nav: {
     services: "Services",
@@ -21,10 +21,9 @@ const en: Dictionary = {
     closeLabel: "Close",
   },
   hero: {
-    badge: "Open 24/7",
     hakBadge: "HAK roadside assistance partner",
-    title: "Broken down? Call us.",
-    text: "Towing and roadside help at any hour. Call, tell us where you are and what happened, and we send a driver.",
+    title: "Towing and roadside assistance in {city}",
+    text: "Need a tow or roadside help? Call with your location and what happened, and we will confirm how we can help.",
     callCta: "Call now",
     servicesCta: "Our services",
     imageAlt: "Surać tow truck carrying a damaged van along a coastal road",
@@ -83,9 +82,9 @@ const en: Dictionary = {
   },
   coverage: {
     title: "Where we work",
-    text: "We cover {city} and the surrounding area. If you are outside it, call us and we will see what we can do.",
-    hoursTitle: "Opening hours",
-    hoursText: "Every day, around the clock.",
+    text: "Surać Towing — {city}. Call and tell us your location; we will confirm whether we can assist there.",
+    availabilityTitle: "Check availability",
+    availabilityText: "Call to confirm whether we can assist right now.",
   },
   cta: {
     title: "Need roadside help?",

@@ -1,9 +1,8 @@
-import { BadgeCheck, Clock, Mail, MapPin } from "lucide-react";
+import { BadgeCheck, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { LiveDot } from "@/components/live-dot";
 import { business, serviceKeys } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -18,7 +17,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
-  const { footer, nav, hero, coverage, cta, services } = dictionary;
+  const { footer, nav, hero, cta, services } = dictionary;
 
   const serviceLinks: NavLink[] = serviceKeys.map((key) => ({
     href: `/${locale}/services#${key}`,
@@ -42,20 +41,12 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             />
           </Link>
           <p className="max-w-xs leading-relaxed text-ink-muted">{cta.text}</p>
-          {business.openAllHours || business.hakPartner ? (
+          {business.hakPartner ? (
             <ul className="flex flex-wrap gap-2">
-              {business.openAllHours ? (
-                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                  <LiveDot />
-                  {hero.badge}
-                </li>
-              ) : null}
-              {business.hakPartner ? (
-                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                  <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
-                  {hero.hakBadge}
-                </li>
-              ) : null}
+              <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
+                <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
+                {hero.hakBadge}
+              </li>
             </ul>
           ) : null}
         </div>
@@ -88,9 +79,6 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             ) : (
               <FooterInfo icon={<MapPin />}>{business.city}</FooterInfo>
             )}
-            {business.openAllHours ? (
-              <FooterInfo icon={<Clock />}>{coverage.hoursText}</FooterInfo>
-            ) : null}
           </ul>
         </FooterColumn>
 

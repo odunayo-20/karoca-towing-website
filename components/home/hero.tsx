@@ -1,8 +1,7 @@
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, MapPin } from "lucide-react";
 import Image from "next/image";
 
 import { CallButton } from "@/components/call-button";
-import { LiveDot } from "@/components/live-dot";
 import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
@@ -12,6 +11,8 @@ import truckPhoto from "@/public/images/tow-truck-coast.webp";
 export function Hero({ dictionary }: { dictionary: Dictionary }) {
   const { hero } = dictionary;
   const principles = dictionary.aboutPage.principles.items;
+  const title = hero.title.replace("{city}", business.city);
+  const text = hero.text.replace("{city}", business.city);
 
   return (
     <section className="bg-ink text-ink-foreground">
@@ -32,31 +33,27 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
 
         <div className="mx-auto grid max-w-6xl px-4 sm:px-6 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-6 py-10 sm:py-14 lg:py-24 lg:pr-12">
-            {business.openAllHours || business.hakPartner ? (
-              <ul className="flex flex-wrap gap-2">
-                {business.openAllHours ? (
-                  <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                    <LiveDot />
-                    {hero.badge}
-                  </li>
-                ) : null}
-                {business.hakPartner ? (
-                  <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                    <BadgeCheck
-                      aria-hidden="true"
-                      className="size-4 text-primary"
-                    />
-                    {hero.hakBadge}
-                  </li>
-                ) : null}
-              </ul>
-            ) : null}
+            <ul className="flex flex-wrap gap-2">
+              <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
+                <MapPin aria-hidden="true" className="size-4 text-primary" />
+                {business.city}
+              </li>
+              {business.hakPartner ? (
+                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
+                  <BadgeCheck
+                    aria-hidden="true"
+                    className="size-4 text-primary"
+                  />
+                  {hero.hakBadge}
+                </li>
+              ) : null}
+            </ul>
 
             <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              {hero.title}
+              {title}
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-ink-muted">
-              {hero.text}
+              {text}
             </p>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">
