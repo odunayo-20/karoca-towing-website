@@ -1,0 +1,94 @@
+import type { Dictionary } from "../dictionary";
+
+const pl: Dictionary = {
+  meta: {
+    title: "Surać Towing – holowanie i pomoc drogowa",
+    description:
+      "Holowanie i pomoc drogowa: holowanie pojazdu, uruchamianie na kable, wymiana opony, dostawa paliwa, otwieranie pojazdu i wydobywanie. Zadzwoń do nas.",
+  },
+  nav: {
+    services: "Usługi",
+    howItWorks: "Jak to działa",
+    coverage: "Obszar działania",
+  },
+  header: {
+    call: "Zadzwoń",
+    languageLabel: "Wybierz język",
+    mainNavLabel: "Nawigacja główna",
+  },
+  hero: {
+    badge: "Czynni całą dobę",
+    title: "Awaria na drodze? Zadzwoń do nas.",
+    text: "Holowanie i pomoc drogowa o każdej porze. Zadzwoń, powiedz, gdzie jesteś i co się stało, a my wyślemy kierowcę.",
+    callCta: "Zadzwoń teraz",
+    servicesCta: "Nasze usługi",
+  },
+  services: {
+    title: "Czym się zajmujemy",
+    intro: "Od zwykłej awarii po pojazd utknięty poza drogą.",
+    items: {
+      towing: {
+        title: "Holowanie pojazdu",
+        text: "Transport do warsztatu lub pod wskazany adres.",
+      },
+      jumpStart: {
+        title: "Uruchamianie na kable",
+        text: "Uruchamiamy silnik, gdy akumulator jest rozładowany.",
+      },
+      tyreChange: {
+        title: "Wymiana opony",
+        text: "Zakładamy koło zapasowe, abyś mógł jechać dalej.",
+      },
+      fuel: {
+        title: "Dostawa paliwa",
+        text: "Dowozimy tyle paliwa, by dojechać do najbliższej stacji.",
+      },
+      lockout: {
+        title: "Otwieranie pojazdu",
+        text: "Otwieramy samochód, gdy klucze zostały w środku.",
+      },
+      recovery: {
+        title: "Wydobywanie pojazdu",
+        text: "Pojazdy utknięte w błocie, śniegu lub poza drogą.",
+      },
+    },
+  },
+  steps: {
+    title: "Jak to działa",
+    intro: "Trzy kroki, jeden telefon.",
+    items: [
+      {
+        title: "Zadzwoń do nas",
+        text: "Powiedz, gdzie jesteś i co się stało.",
+      },
+      {
+        title: "Ustalamy szczegóły",
+        text: "Potwierdzamy usługę i wysyłamy kierowcę na miejsce.",
+      },
+      {
+        title: "Kierowca przyjeżdża",
+        text: "Zabieramy pojazd i wieziemy go we wskazane miejsce.",
+      },
+    ],
+    safety: {
+      title: "W oczekiwaniu na pomoc",
+      text: "Zostań w bezpiecznym miejscu, włącz światła awaryjne i ustaw trójkąt ostrzegawczy. Jeśli ktoś jest ranny, najpierw zadzwoń pod numer 112.",
+    },
+  },
+  coverage: {
+    title: "Gdzie działamy",
+    text: "Obsługujemy {city} i okolice. Jeśli jesteś poza tym obszarem, zadzwoń – sprawdzimy, co możemy zrobić.",
+    hoursTitle: "Godziny pracy",
+    hoursText: "Codziennie, całą dobę.",
+  },
+  cta: {
+    title: "Potrzebujesz pomocy drogowej?",
+    text: "Zadzwoń, a wyślemy kierowcę.",
+  },
+  footer: {
+    rights: "Wszelkie prawa zastrzeżone.",
+    languages: "Język",
+  },
+};
+
+export default pl;
