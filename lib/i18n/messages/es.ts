@@ -9,7 +9,7 @@ const es: Dictionary = {
   nav: {
     services: "Servicios",
     howItWorks: "Cómo funciona",
-    coverage: "Zona de cobertura",
+    contact: "Contacto",
     help: "Ayuda",
     about: "Sobre nosotros",
   },
@@ -132,7 +132,7 @@ const es: Dictionary = {
       description:
         "Qué decirnos cuando llames, respuestas a preguntas frecuentes y cómo contactarnos a cualquier hora.",
     },
-    title: "Ayuda y contacto",
+    title: "Ayuda",
     intro:
       "La forma más rápida de recibir ayuda es llamarnos. Estas respuestas cubren las preguntas más comunes.",
     checklist: {
@@ -205,6 +205,56 @@ const es: Dictionary = {
       },
     },
     servicesLink: "Ver todos los servicios",
+  },
+  contactPage: {
+    meta: {
+      title: "Contacto – Surać Towing",
+      description:
+        "Llámanos, envíanos un mensaje o escríbenos: teléfono, WhatsApp, Viber y un formulario para consultas no urgentes.",
+    },
+    title: "Contacto",
+    intro: "Si necesitas ayuda en carretera, llama. Para todo lo demás, envíanos un mensaje o escríbenos.",
+    channels: {
+      title: "Cómo contactarnos",
+      mobile: "Móvil",
+      landline: "Teléfono fijo",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "Correo electrónico",
+      callAction: "Llamar",
+      messageAction: "Enviar un mensaje",
+      emailAction: "Escribir un correo",
+    },
+    base: {
+      title: "Nuestra base",
+      mapLink: "Abrir en Google Maps",
+    },
+    form: {
+      title: "Envíanos un mensaje",
+      intro: "Para presupuestos, consultas de empresas o preguntas sobre un servicio ya realizado. Respondemos por correo o por teléfono.",
+      urgentNote: "Los mensajes no son para emergencias. Si necesitas ayuda en carretera ahora, llámanos.",
+      name: "Nombre",
+      email: "Correo electrónico",
+      phone: "Teléfono",
+      optional: "opcional",
+      message: "Mensaje",
+      privacy: "Usamos tus datos solo para responder a tu mensaje.",
+      submit: "Enviar mensaje",
+      submitting: "Enviando…",
+      successTitle: "Mensaje enviado",
+      successText: "Gracias. Te responderemos lo antes posible.",
+      sendAnother: "Enviar otro mensaje",
+      errors: {
+        nameRequired: "Escribe tu nombre.",
+        emailInvalid: "Escribe un correo electrónico válido.",
+        phoneInvalid: "Escribe un número de teléfono válido o deja el campo vacío.",
+        messageShort: "Escribe al menos 10 caracteres.",
+        messageLong: "El mensaje debe tener menos de 2000 caracteres.",
+        rateLimited: "Demasiados mensajes desde tu conexión. Inténtalo de nuevo en unos minutos o llámanos.",
+        unavailable: "El formulario no está disponible ahora. Llámanos o envíanos un mensaje.",
+        failed: "No se pudo enviar tu mensaje. Inténtalo de nuevo o llámanos.",
+      },
+    },
   },
   footer: {
     rights: "Todos los derechos reservados.",

@@ -9,7 +9,7 @@ const it: Dictionary = {
   nav: {
     services: "Servizi",
     howItWorks: "Come funziona",
-    coverage: "Zona di copertura",
+    contact: "Contatti",
     help: "Aiuto",
     about: "Chi siamo",
   },
@@ -132,7 +132,7 @@ const it: Dictionary = {
       description:
         "Cosa dirci quando chiami, risposte alle domande frequenti e come contattarci a qualsiasi ora.",
     },
-    title: "Aiuto e contatti",
+    title: "Aiuto",
     intro:
       "Il modo più rapido per ricevere aiuto è chiamarci. Queste risposte coprono le domande più comuni.",
     checklist: {
@@ -205,6 +205,56 @@ const it: Dictionary = {
       },
     },
     servicesLink: "Vedi tutti i servizi",
+  },
+  contactPage: {
+    meta: {
+      title: "Contatti – Surać Towing",
+      description:
+        "Chiamaci, mandaci un messaggio o scrivici: telefono, WhatsApp, Viber e un modulo per le domande non urgenti.",
+    },
+    title: "Contatti",
+    intro: "Per il soccorso stradale chiama. Per tutto il resto mandaci un messaggio o scrivici.",
+    channels: {
+      title: "Come contattarci",
+      mobile: "Cellulare",
+      landline: "Telefono fisso",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "Email",
+      callAction: "Chiama",
+      messageAction: "Invia un messaggio",
+      emailAction: "Scrivi un’email",
+    },
+    base: {
+      title: "La nostra sede",
+      mapLink: "Apri in Google Maps",
+    },
+    form: {
+      title: "Scrivici un messaggio",
+      intro: "Per preventivi, richieste aziendali o domande su un intervento già svolto. Rispondiamo via email o telefono.",
+      urgentNote: "I messaggi non sono per le emergenze. Se hai bisogno di soccorso stradale adesso, chiamaci.",
+      name: "Nome",
+      email: "Email",
+      phone: "Telefono",
+      optional: "facoltativo",
+      message: "Messaggio",
+      privacy: "Usiamo i tuoi dati solo per rispondere al tuo messaggio.",
+      submit: "Invia messaggio",
+      submitting: "Invio in corso…",
+      successTitle: "Messaggio inviato",
+      successText: "Grazie. Ti risponderemo il prima possibile.",
+      sendAnother: "Invia un altro messaggio",
+      errors: {
+        nameRequired: "Inserisci il tuo nome.",
+        emailInvalid: "Inserisci un indirizzo email valido.",
+        phoneInvalid: "Inserisci un numero di telefono valido o lascia il campo vuoto.",
+        messageShort: "Scrivi almeno 10 caratteri.",
+        messageLong: "Il messaggio deve avere meno di 2.000 caratteri.",
+        rateLimited: "Troppi messaggi dalla tua connessione. Riprova tra qualche minuto o chiamaci.",
+        unavailable: "Il modulo non è disponibile al momento. Chiamaci o mandaci un messaggio.",
+        failed: "Non è stato possibile inviare il messaggio. Riprova o chiamaci.",
+      },
+    },
   },
   footer: {
     rights: "Tutti i diritti riservati.",

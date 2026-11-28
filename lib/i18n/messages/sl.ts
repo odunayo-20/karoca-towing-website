@@ -9,7 +9,7 @@ const sl: Dictionary = {
   nav: {
     services: "Storitve",
     howItWorks: "Kako deluje",
-    coverage: "Območje delovanja",
+    contact: "Kontakt",
     help: "Pomoč",
     about: "O nas",
   },
@@ -132,7 +132,7 @@ const sl: Dictionary = {
       description:
         "Kaj nam povedati ob klicu, odgovori na pogosta vprašanja in kako nas doseči kadarkoli.",
     },
-    title: "Pomoč in kontakt",
+    title: "Pomoč",
     intro:
       "Najhitreje do pomoči pridete s klicem. Ti odgovori pokrivajo najpogostejša vprašanja.",
     checklist: {
@@ -205,6 +205,56 @@ const sl: Dictionary = {
       },
     },
     servicesLink: "Oglejte si vse storitve",
+  },
+  contactPage: {
+    meta: {
+      title: "Kontakt – Surać Towing",
+      description:
+        "Pokličite, pošljite sporočilo ali nam pišite: telefon, WhatsApp, Viber in obrazec za vprašanja, ki niso nujna.",
+    },
+    title: "Kontakt",
+    intro: "Za pomoč na cesti pokličite. Za vse drugo nam pošljite sporočilo ali pišite.",
+    channels: {
+      title: "Kako nas dosežete",
+      mobile: "Mobilni telefon",
+      landline: "Stacionarni telefon",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "E-pošta",
+      callAction: "Pokliči",
+      messageAction: "Pošlji sporočilo",
+      emailAction: "Pošlji e-pošto",
+    },
+    base: {
+      title: "Naša lokacija",
+      mapLink: "Odpri v Google Zemljevidih",
+    },
+    form: {
+      title: "Pošljite nam sporočilo",
+      intro: "Za ponudbe, poslovna povpraševanja ali vprašanja o opravljeni storitvi. Odgovorimo po e-pošti ali telefonu.",
+      urgentNote: "Sporočila niso namenjena nujnim primerom. Če pomoč na cesti potrebujete zdaj, nas pokličite.",
+      name: "Ime in priimek",
+      email: "E-pošta",
+      phone: "Telefon",
+      optional: "neobvezno",
+      message: "Sporočilo",
+      privacy: "Vaše podatke uporabimo samo za odgovor na sporočilo.",
+      submit: "Pošlji sporočilo",
+      submitting: "Pošiljanje …",
+      successTitle: "Sporočilo je poslano",
+      successText: "Hvala. Odgovorili vam bomo čim prej.",
+      sendAnother: "Pošlji novo sporočilo",
+      errors: {
+        nameRequired: "Vpišite svoje ime.",
+        emailInvalid: "Vpišite veljaven e-poštni naslov.",
+        phoneInvalid: "Vpišite veljavno telefonsko številko ali pustite polje prazno.",
+        messageShort: "Napišite vsaj 10 znakov.",
+        messageLong: "Sporočilo ima lahko največ 2.000 znakov.",
+        rateLimited: "Preveč sporočil z vaše povezave. Poskusite znova čez nekaj minut ali nas pokličite.",
+        unavailable: "Obrazec trenutno ni na voljo. Pokličite nas ali pošljite sporočilo.",
+        failed: "Sporočila ni bilo mogoče poslati. Poskusite znova ali nas pokličite.",
+      },
+    },
   },
   footer: {
     rights: "Vse pravice pridržane.",

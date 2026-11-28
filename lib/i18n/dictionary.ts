@@ -1,4 +1,5 @@
 import type { ServiceKey } from "@/lib/business";
+import type { ContactFieldError } from "@/lib/contact/schema";
 
 import type { Locale } from "./config";
 
@@ -17,9 +18,9 @@ export interface Dictionary {
   nav: {
     services: string;
     howItWorks: string;
-    coverage: string;
     help: string;
     about: string;
+    contact: string;
   };
   header: {
     call: string;
@@ -98,6 +99,44 @@ export interface Dictionary {
       items: Record<"available" | "price" | "care" | "communication", TitledText>;
     };
     servicesLink: string;
+  };
+  contactPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    channels: {
+      title: string;
+      mobile: string;
+      landline: string;
+      whatsapp: string;
+      viber: string;
+      email: string;
+      callAction: string;
+      messageAction: string;
+      emailAction: string;
+    };
+    base: { title: string; mapLink: string };
+    form: {
+      title: string;
+      intro: string;
+      urgentNote: string;
+      name: string;
+      email: string;
+      phone: string;
+      optional: string;
+      message: string;
+      privacy: string;
+      submit: string;
+      submitting: string;
+      successTitle: string;
+      successText: string;
+      sendAnother: string;
+      errors: Record<ContactFieldError, string> & {
+        rateLimited: string;
+        unavailable: string;
+        failed: string;
+      };
+    };
   };
   footer: { rights: string; languages: string };
 }

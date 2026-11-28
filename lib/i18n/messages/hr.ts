@@ -9,7 +9,7 @@ const hr: Dictionary = {
   nav: {
     services: "Usluge",
     howItWorks: "Kako radimo",
-    coverage: "Područje rada",
+    contact: "Kontakt",
     help: "Pomoć",
     about: "O nama",
   },
@@ -132,7 +132,7 @@ const hr: Dictionary = {
       description:
         "Što nam reći kad nazovete, odgovori na česta pitanja i kako nas dobiti u bilo koje doba.",
     },
-    title: "Pomoć i kontakt",
+    title: "Pomoć",
     intro:
       "Najbrži put do pomoći je poziv. Ovi odgovori pokrivaju najčešća pitanja.",
     checklist: {
@@ -205,6 +205,56 @@ const hr: Dictionary = {
       },
     },
     servicesLink: "Pogledajte sve usluge",
+  },
+  contactPage: {
+    meta: {
+      title: "Kontakt – Surać Towing",
+      description:
+        "Nazovite, pošaljite poruku ili nam pišite: telefon, WhatsApp, Viber i obrazac za pitanja koja nisu hitna.",
+    },
+    title: "Kontakt",
+    intro: "Za pomoć na cesti nazovite. Za sve ostalo pošaljite poruku ili nam pišite.",
+    channels: {
+      title: "Kako do nas",
+      mobile: "Mobitel",
+      landline: "Fiksni telefon",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "E-pošta",
+      callAction: "Nazovi",
+      messageAction: "Pošalji poruku",
+      emailAction: "Pošalji e-poštu",
+    },
+    base: {
+      title: "Naša lokacija",
+      mapLink: "Otvori u Google kartama",
+    },
+    form: {
+      title: "Pošaljite nam poruku",
+      intro: "Za ponude, poslovne upite ili pitanja o obavljenoj usluzi. Odgovaramo e-poštom ili telefonom.",
+      urgentNote: "Poruke nisu za hitne slučajeve. Ako vam pomoć na cesti treba odmah, nazovite nas.",
+      name: "Ime i prezime",
+      email: "E-pošta",
+      phone: "Telefon",
+      optional: "neobavezno",
+      message: "Poruka",
+      privacy: "Vaše podatke koristimo samo kako bismo odgovorili na poruku.",
+      submit: "Pošalji poruku",
+      submitting: "Šaljemo…",
+      successTitle: "Poruka je poslana",
+      successText: "Hvala vam. Javit ćemo vam se što prije.",
+      sendAnother: "Pošalji novu poruku",
+      errors: {
+        nameRequired: "Upišite svoje ime.",
+        emailInvalid: "Upišite ispravnu adresu e-pošte.",
+        phoneInvalid: "Upišite ispravan broj telefona ili ostavite polje prazno.",
+        messageShort: "Napišite barem 10 znakova.",
+        messageLong: "Poruka može imati najviše 2.000 znakova.",
+        rateLimited: "Previše poruka s vaše veze. Pokušajte ponovno za nekoliko minuta ili nas nazovite.",
+        unavailable: "Obrazac trenutačno nije dostupan. Nazovite nas ili pošaljite poruku.",
+        failed: "Poruka nije poslana. Pokušajte ponovno ili nas nazovite.",
+      },
+    },
   },
   footer: {
     rights: "Sva prava pridržana.",

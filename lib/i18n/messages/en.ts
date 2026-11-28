@@ -9,7 +9,7 @@ const en: Dictionary = {
   nav: {
     services: "Services",
     howItWorks: "How it works",
-    coverage: "Coverage",
+    contact: "Contact",
     help: "Help",
     about: "About us",
   },
@@ -132,7 +132,7 @@ const en: Dictionary = {
       description:
         "What to tell us when you call, answers to common questions, and how to reach us any time.",
     },
-    title: "Help and contact",
+    title: "Help",
     intro:
       "The fastest way to get help is to call us. These answers cover the most common questions.",
     checklist: {
@@ -205,6 +205,56 @@ const en: Dictionary = {
       },
     },
     servicesLink: "See all our services",
+  },
+  contactPage: {
+    meta: {
+      title: "Contact – Surać Towing",
+      description:
+        "Call, message or write to Surać Towing: phone, WhatsApp, Viber and a contact form for non-urgent questions.",
+    },
+    title: "Contact",
+    intro: "For help on the road, call. For anything else, message or write to us.",
+    channels: {
+      title: "Ways to reach us",
+      mobile: "Mobile",
+      landline: "Landline",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "Email",
+      callAction: "Call",
+      messageAction: "Send a message",
+      emailAction: "Write an email",
+    },
+    base: {
+      title: "Our base",
+      mapLink: "Open in Google Maps",
+    },
+    form: {
+      title: "Send us a message",
+      intro: "For quotes, business enquiries or questions about a past job. We reply by email or phone.",
+      urgentNote: "Messages are not for emergencies. If you need help on the road now, please call.",
+      name: "Name",
+      email: "Email",
+      phone: "Phone",
+      optional: "optional",
+      message: "Message",
+      privacy: "We use your details only to reply to your message.",
+      submit: "Send message",
+      submitting: "Sending…",
+      successTitle: "Message sent",
+      successText: "Thank you. We will get back to you as soon as we can.",
+      sendAnother: "Send another message",
+      errors: {
+        nameRequired: "Please enter your name.",
+        emailInvalid: "Please enter a valid email address.",
+        phoneInvalid: "Please enter a valid phone number, or leave it empty.",
+        messageShort: "Please write at least 10 characters.",
+        messageLong: "Please keep your message under 2,000 characters.",
+        rateLimited: "Too many messages from your connection. Please try again in a few minutes, or call us.",
+        unavailable: "The form is not available right now. Please call or message us instead.",
+        failed: "Your message could not be sent. Please try again, or call us.",
+      },
+    },
   },
   footer: {
     rights: "All rights reserved.",

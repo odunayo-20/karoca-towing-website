@@ -19,9 +19,9 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
   const links: NavLink[] = [
     { href: `/${locale}/services`, label: nav.services },
     { href: `/${locale}#how-it-works`, label: nav.howItWorks },
-    { href: `/${locale}#coverage`, label: nav.coverage },
     { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/help`, label: nav.help },
+    { href: `/${locale}/contact`, label: nav.contact },
   ];
 
   return (

@@ -9,7 +9,7 @@ const pl: Dictionary = {
   nav: {
     services: "Usługi",
     howItWorks: "Jak to działa",
-    coverage: "Obszar działania",
+    contact: "Kontakt",
     help: "Pomoc",
     about: "O nas",
   },
@@ -132,7 +132,7 @@ const pl: Dictionary = {
       description:
         "Co nam powiedzieć, gdy dzwonisz, odpowiedzi na częste pytania i jak się z nami skontaktować o każdej porze.",
     },
-    title: "Pomoc i kontakt",
+    title: "Pomoc",
     intro:
       "Najszybciej uzyskasz pomoc, dzwoniąc do nas. Te odpowiedzi dotyczą najczęstszych pytań.",
     checklist: {
@@ -205,6 +205,56 @@ const pl: Dictionary = {
       },
     },
     servicesLink: "Zobacz wszystkie usługi",
+  },
+  contactPage: {
+    meta: {
+      title: "Kontakt – Surać Towing",
+      description:
+        "Zadzwoń, wyślij wiadomość lub napisz do nas: telefon, WhatsApp, Viber i formularz do pytań, które nie są pilne.",
+    },
+    title: "Kontakt",
+    intro: "Gdy potrzebujesz pomocy na drodze, zadzwoń. W pozostałych sprawach wyślij wiadomość lub napisz.",
+    channels: {
+      title: "Jak się z nami skontaktować",
+      mobile: "Komórka",
+      landline: "Telefon stacjonarny",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "E-mail",
+      callAction: "Zadzwoń",
+      messageAction: "Wyślij wiadomość",
+      emailAction: "Napisz e-mail",
+    },
+    base: {
+      title: "Nasza baza",
+      mapLink: "Otwórz w Mapach Google",
+    },
+    form: {
+      title: "Napisz do nas",
+      intro: "W sprawie wycen, zapytań biznesowych lub pytań o wykonaną usługę. Odpowiadamy e-mailem lub telefonicznie.",
+      urgentNote: "Wiadomości nie służą do zgłaszania nagłych przypadków. Jeśli potrzebujesz pomocy na drodze teraz, zadzwoń.",
+      name: "Imię i nazwisko",
+      email: "E-mail",
+      phone: "Telefon",
+      optional: "opcjonalnie",
+      message: "Wiadomość",
+      privacy: "Twoich danych używamy wyłącznie, aby odpowiedzieć na wiadomość.",
+      submit: "Wyślij wiadomość",
+      submitting: "Wysyłanie…",
+      successTitle: "Wiadomość wysłana",
+      successText: "Dziękujemy. Odpowiemy najszybciej, jak to możliwe.",
+      sendAnother: "Wyślij kolejną wiadomość",
+      errors: {
+        nameRequired: "Wpisz swoje imię.",
+        emailInvalid: "Wpisz poprawny adres e-mail.",
+        phoneInvalid: "Wpisz poprawny numer telefonu lub zostaw pole puste.",
+        messageShort: "Napisz co najmniej 10 znaków.",
+        messageLong: "Wiadomość może mieć maksymalnie 2000 znaków.",
+        rateLimited: "Zbyt wiele wiadomości z Twojego połączenia. Spróbuj ponownie za kilka minut lub zadzwoń.",
+        unavailable: "Formularz jest teraz niedostępny. Zadzwoń lub wyślij wiadomość.",
+        failed: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń.",
+      },
+    },
   },
   footer: {
     rights: "Wszelkie prawa zastrzeżone.",

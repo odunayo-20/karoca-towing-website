@@ -9,7 +9,7 @@ const de: Dictionary = {
   nav: {
     services: "Leistungen",
     howItWorks: "So funktioniert’s",
-    coverage: "Einsatzgebiet",
+    contact: "Kontakt",
     help: "Hilfe",
     about: "Über uns",
   },
@@ -132,7 +132,7 @@ const de: Dictionary = {
       description:
         "Was Sie uns beim Anruf sagen sollten, Antworten auf häufige Fragen und wie Sie uns jederzeit erreichen.",
     },
-    title: "Hilfe und Kontakt",
+    title: "Hilfe",
     intro:
       "Am schnellsten bekommen Sie Hilfe per Anruf. Hier finden Sie Antworten auf die häufigsten Fragen.",
     checklist: {
@@ -205,6 +205,56 @@ const de: Dictionary = {
       },
     },
     servicesLink: "Alle Leistungen ansehen",
+  },
+  contactPage: {
+    meta: {
+      title: "Kontakt – Surać Towing",
+      description:
+        "Rufen Sie an, schreiben Sie eine Nachricht oder eine E-Mail: Telefon, WhatsApp, Viber und ein Kontaktformular für nicht dringende Fragen.",
+    },
+    title: "Kontakt",
+    intro: "Bei einer Panne rufen Sie an. Für alles andere schreiben Sie uns.",
+    channels: {
+      title: "So erreichen Sie uns",
+      mobile: "Mobil",
+      landline: "Festnetz",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "E-Mail",
+      callAction: "Anrufen",
+      messageAction: "Nachricht senden",
+      emailAction: "E-Mail schreiben",
+    },
+    base: {
+      title: "Unser Standort",
+      mapLink: "In Google Maps öffnen",
+    },
+    form: {
+      title: "Schreiben Sie uns",
+      intro: "Für Angebote, geschäftliche Anfragen oder Fragen zu einem früheren Einsatz. Wir antworten per E-Mail oder Telefon.",
+      urgentNote: "Nachrichten sind nicht für Notfälle. Wenn Sie jetzt Pannenhilfe brauchen, rufen Sie bitte an.",
+      name: "Name",
+      email: "E-Mail",
+      phone: "Telefon",
+      optional: "optional",
+      message: "Nachricht",
+      privacy: "Wir verwenden Ihre Angaben nur, um auf Ihre Nachricht zu antworten.",
+      submit: "Nachricht senden",
+      submitting: "Wird gesendet…",
+      successTitle: "Nachricht gesendet",
+      successText: "Vielen Dank. Wir melden uns so schnell wie möglich.",
+      sendAnother: "Weitere Nachricht senden",
+      errors: {
+        nameRequired: "Bitte geben Sie Ihren Namen ein.",
+        emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        phoneInvalid: "Bitte geben Sie eine gültige Telefonnummer ein oder lassen Sie das Feld leer.",
+        messageShort: "Bitte schreiben Sie mindestens 10 Zeichen.",
+        messageLong: "Bitte halten Sie Ihre Nachricht unter 2.000 Zeichen.",
+        rateLimited: "Zu viele Nachrichten von Ihrer Verbindung. Bitte versuchen Sie es in einigen Minuten erneut oder rufen Sie uns an.",
+        unavailable: "Das Formular ist gerade nicht verfügbar. Bitte rufen Sie an oder schreiben Sie uns eine Nachricht.",
+        failed: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+      },
+    },
   },
   footer: {
     rights: "Alle Rechte vorbehalten.",

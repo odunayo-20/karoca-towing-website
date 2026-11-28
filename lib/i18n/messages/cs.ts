@@ -9,7 +9,7 @@ const cs: Dictionary = {
   nav: {
     services: "Služby",
     howItWorks: "Jak to funguje",
-    coverage: "Oblast působení",
+    contact: "Kontakt",
     help: "Pomoc",
     about: "O nás",
   },
@@ -132,7 +132,7 @@ const cs: Dictionary = {
       description:
         "Co nám říct při telefonátu, odpovědi na časté otázky a jak nás zastihnout kdykoli.",
     },
-    title: "Pomoc a kontakt",
+    title: "Pomoc",
     intro:
       "Nejrychleji pomoc získáte telefonátem. Tyto odpovědi pokrývají nejčastější otázky.",
     checklist: {
@@ -205,6 +205,56 @@ const cs: Dictionary = {
       },
     },
     servicesLink: "Zobrazit všechny služby",
+  },
+  contactPage: {
+    meta: {
+      title: "Kontakt – Surać Towing",
+      description:
+        "Zavolejte, pošlete zprávu nebo nám napište: telefon, WhatsApp, Viber a formulář pro nespěchající dotazy.",
+    },
+    title: "Kontakt",
+    intro: "Při potížích na silnici volejte. Se vším ostatním nám pošlete zprávu nebo napište.",
+    channels: {
+      title: "Jak nás zastihnout",
+      mobile: "Mobil",
+      landline: "Pevná linka",
+      whatsapp: "WhatsApp",
+      viber: "Viber",
+      email: "E-mail",
+      callAction: "Zavolat",
+      messageAction: "Poslat zprávu",
+      emailAction: "Napsat e-mail",
+    },
+    base: {
+      title: "Naše základna",
+      mapLink: "Otevřít v Mapách Google",
+    },
+    form: {
+      title: "Napište nám",
+      intro: "Pro cenové nabídky, obchodní dotazy nebo otázky k proběhlému zásahu. Odpovídáme e-mailem nebo telefonicky.",
+      urgentNote: "Zprávy nejsou určeny pro naléhavé případy. Pokud potřebujete pomoc na silnici hned, zavolejte nám.",
+      name: "Jméno",
+      email: "E-mail",
+      phone: "Telefon",
+      optional: "nepovinné",
+      message: "Zpráva",
+      privacy: "Vaše údaje použijeme jen k odpovědi na vaši zprávu.",
+      submit: "Odeslat zprávu",
+      submitting: "Odesíláme…",
+      successTitle: "Zpráva odeslána",
+      successText: "Děkujeme. Ozveme se vám co nejdříve.",
+      sendAnother: "Poslat další zprávu",
+      errors: {
+        nameRequired: "Zadejte své jméno.",
+        emailInvalid: "Zadejte platnou e-mailovou adresu.",
+        phoneInvalid: "Zadejte platné telefonní číslo, nebo pole nechte prázdné.",
+        messageShort: "Napište alespoň 10 znaků.",
+        messageLong: "Zpráva může mít nejvýše 2 000 znaků.",
+        rateLimited: "Z vašeho připojení přišlo příliš mnoho zpráv. Zkuste to za pár minut znovu, nebo nám zavolejte.",
+        unavailable: "Formulář teď není k dispozici. Zavolejte nám nebo pošlete zprávu.",
+        failed: "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám zavolejte.",
+      },
+    },
   },
   footer: {
     rights: "Všechna práva vyhrazena.",
