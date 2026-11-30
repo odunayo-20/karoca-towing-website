@@ -117,7 +117,8 @@ const en: Dictionary = {
     indexLabel: "Services",
     allLink: "All services in detail",
     towingLinkLabel: "More about vehicle towing",
-    towingInfoTitle: "Vehicle towing details",
+    serviceLinkLabel: "More about this service",
+    detailsTitle: "What to expect",
     details: {
       towing:
         "We load your car, van or motorbike and take it to a garage, your home or another address you choose. Tell us the destination when you call.",
@@ -233,6 +234,7 @@ const en: Dictionary = {
     channels: {
       phone: "Phone",
       email: "Email",
+      whatsapp: "Message us on WhatsApp",
     },
     base: {
       title: "Our base",
@@ -266,6 +268,60 @@ const en: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Share my location",
+    locating: "Finding your location…",
+    hint: "Send us your exact position by text message or WhatsApp.",
+    found: "Your location is ready to send",
+    accuracy: "Accurate to about {meters} m.",
+    viewMap: "Check on map",
+    sms: "Send by SMS",
+    whatsapp: "Send on WhatsApp",
+    message: "Hello, I need roadside help. My location: {link}",
+    denied: "Location access is blocked. Allow it in your browser settings, or call us and describe where you are.",
+    unavailable: "We could not find your location. Call us and tell us a nearby landmark, road name or kilometre marker.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Book a planned vehicle transport – Surać Towing",
+      description: "Request a planned vehicle transport from Surać Towing: tell us the vehicle, pickup, destination and date, and we will get back to you to confirm.",
+    },
+    title: "Book a planned transport",
+    intro: "Moving a vehicle that isn’t an emergency? Tell us what, where and when, and we will get back to you to confirm the details and price.",
+    note: "This form is for planned transport only. If you need help on the road now, call us.",
+    promo: {
+      title: "Planned transport?",
+      text: "Moving a vehicle to a garage or a new address? Book it online and we will get back to you to confirm.",
+      link: "Book a transport",
+    },
+    form: {
+      name: "Name",
+      phone: "Phone",
+      email: "Email",
+      vehicle: "Vehicle",
+      vehicleHint: "e.g. Volkswagen Golf, van or motorbike",
+      pickup: "Pickup address",
+      destination: "Destination address",
+      date: "Preferred date",
+      notes: "Notes",
+      notesHint: "Preferred time, whether the vehicle runs, anything else we should know",
+      privacy: "We use your details only to arrange this transport.",
+      submit: "Send booking request",
+      successTitle: "Request sent",
+      successText: "Thank you. We will get back to you to confirm the details and price.",
+      sendAnother: "Send another request",
+      errors: {
+        nameRequired: "Please enter your name.",
+        phoneRequired: "Please enter a phone number we can call you on.",
+        emailInvalid: "Please enter a valid email address, or leave it empty.",
+        vehicleRequired: "Please tell us which vehicle needs moving.",
+        pickupRequired: "Please enter the pickup address.",
+        destinationRequired: "Please enter the destination address.",
+        dateInvalid: "Please choose today or a later date.",
+        notesLong: "Please keep your notes under 1,000 characters.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Privacy policy – Surać Towing",
@@ -291,6 +347,24 @@ const en: Dictionary = {
         title: "Phone calls",
         paragraphs: [
           "When you call us, we see your phone number and use the details you give us, such as your location and vehicle, to help you.",
+        ],
+      },
+      {
+        title: "Transport booking form",
+        paragraphs: [
+          "When you book a planned transport, we receive your name, phone number, email address (if you give it), the vehicle, the pickup and destination addresses, your preferred date and any notes. It is sent and used in the same way as contact form messages: only to arrange the transport, and it is not saved in a database on this website.",
+        ],
+      },
+      {
+        title: "Sharing your location",
+        paragraphs: [
+          "If you tap “Share my location”, your browser asks for your permission and finds your position on your device. This website does not receive or store your location: it is only added to a text or WhatsApp message that you then choose to send us.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "If you message us on WhatsApp, WhatsApp processes the message under its own privacy policy. We see your phone number and what you send, and use it only to help you.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const en: Dictionary = {
     languages: "Language",
     pagesTitle: "Pages",
     privacy: "Privacy policy",
+    reviews: "Our reviews on Google",
   },
 };
 

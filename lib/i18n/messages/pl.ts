@@ -117,7 +117,8 @@ const pl: Dictionary = {
     indexLabel: "Usługi",
     allLink: "Wszystkie usługi w szczegółach",
     towingLinkLabel: "Więcej o holowaniu pojazdów",
-    towingInfoTitle: "Szczegóły holowania pojazdu",
+    serviceLinkLabel: "Więcej o tej usłudze",
+    detailsTitle: "Czego się spodziewać",
     details: {
       towing:
         "Ładujemy Twój samochód, busa lub motocykl i zawozimy do warsztatu, do domu lub pod inny wskazany adres. Podaj nam cel, gdy zadzwonisz.",
@@ -233,6 +234,7 @@ const pl: Dictionary = {
     channels: {
       phone: "Telefon",
       email: "E-mail",
+      whatsapp: "Napisz do nas na WhatsAppie",
     },
     base: {
       title: "Nasza baza",
@@ -266,6 +268,60 @@ const pl: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Udostępnij moją lokalizację",
+    locating: "Ustalamy Twoją lokalizację…",
+    hint: "Wyślij nam swoją dokładną pozycję SMS-em lub przez WhatsApp.",
+    found: "Twoja lokalizacja jest gotowa do wysłania",
+    accuracy: "Dokładność około {meters} m.",
+    viewMap: "Sprawdź na mapie",
+    sms: "Wyślij SMS-em",
+    whatsapp: "Wyślij przez WhatsApp",
+    message: "Dzień dobry, potrzebuję pomocy drogowej. Moja lokalizacja: {link}",
+    denied: "Dostęp do lokalizacji jest zablokowany. Zezwól na niego w ustawieniach przeglądarki albo zadzwoń do nas i opisz, gdzie jesteś.",
+    unavailable: "Nie udało się ustalić Twojej lokalizacji. Zadzwoń do nas i podaj pobliski punkt orientacyjny, nazwę drogi lub słupek kilometrowy.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Zarezerwuj planowany transport pojazdu – Surać Towing",
+      description: "Zamów w Surać Towing planowany transport pojazdu: podaj pojazd, miejsce odbioru, cel i datę, a odezwiemy się z potwierdzeniem.",
+    },
+    title: "Zarezerwuj planowany transport",
+    intro: "Musisz przewieźć pojazd, ale to nie jest nagła sytuacja? Napisz, co, skąd i kiedy, a odezwiemy się, aby potwierdzić szczegóły i cenę.",
+    note: "Ten formularz służy tylko do planowanego transportu. Jeśli potrzebujesz pomocy na drodze teraz, zadzwoń do nas.",
+    promo: {
+      title: "Planowany transport?",
+      text: "Chcesz przewieźć pojazd do warsztatu lub pod nowy adres? Zarezerwuj online, a odezwiemy się z potwierdzeniem.",
+      link: "Zarezerwuj transport",
+    },
+    form: {
+      name: "Imię",
+      phone: "Telefon",
+      email: "E-mail",
+      vehicle: "Pojazd",
+      vehicleHint: "np. Volkswagen Golf, bus lub motocykl",
+      pickup: "Adres odbioru",
+      destination: "Adres docelowy",
+      date: "Preferowana data",
+      notes: "Uwagi",
+      notesHint: "Preferowana godzina, czy pojazd jest sprawny, wszystko, co powinniśmy wiedzieć",
+      privacy: "Twoich danych używamy wyłącznie do zorganizowania tego transportu.",
+      submit: "Wyślij zgłoszenie",
+      successTitle: "Zgłoszenie wysłane",
+      successText: "Dziękujemy. Odezwiemy się, aby potwierdzić szczegóły i cenę.",
+      sendAnother: "Wyślij kolejne zgłoszenie",
+      errors: {
+        nameRequired: "Podaj swoje imię.",
+        phoneRequired: "Podaj numer telefonu, pod którym możemy się z Tobą skontaktować.",
+        emailInvalid: "Podaj prawidłowy adres e-mail lub zostaw to pole puste.",
+        vehicleRequired: "Napisz, który pojazd trzeba przewieźć.",
+        pickupRequired: "Podaj adres odbioru.",
+        destinationRequired: "Podaj adres docelowy.",
+        dateInvalid: "Wybierz dzisiejszą lub późniejszą datę.",
+        notesLong: "Uwagi nie mogą przekraczać 1000 znaków.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Polityka prywatności – Surać Towing",
@@ -291,6 +347,24 @@ const pl: Dictionary = {
         title: "Rozmowy telefoniczne",
         paragraphs: [
           "Gdy do nas dzwonisz, widzimy Twój numer telefonu i wykorzystujemy przekazane informacje, takie jak lokalizacja i pojazd, aby Ci pomóc.",
+        ],
+      },
+      {
+        title: "Formularz rezerwacji transportu",
+        paragraphs: [
+          "Gdy rezerwujesz planowany transport, otrzymujemy Twoje imię, numer telefonu, adres e-mail (jeśli go podasz), dane pojazdu, adres odbioru i adres docelowy, preferowaną datę oraz uwagi. Dane te są przesyłane i wykorzystywane tak samo jak wiadomości z formularza kontaktowego: wyłącznie do zorganizowania transportu i nie są zapisywane w bazie danych na tej stronie.",
+        ],
+      },
+      {
+        title: "Udostępnianie lokalizacji",
+        paragraphs: [
+          "Gdy dotkniesz „Udostępnij moją lokalizację”, przeglądarka poprosi Cię o zgodę i ustali Twoją pozycję na Twoim urządzeniu. Ta strona nie otrzymuje ani nie zapisuje Twojej lokalizacji: jest ona jedynie dodawana do SMS-a lub wiadomości WhatsApp, którą następnie sam decydujesz się do nas wysłać.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Gdy piszesz do nas przez WhatsApp, WhatsApp przetwarza wiadomość zgodnie z własną polityką prywatności. Widzimy Twój numer telefonu i treść wiadomości i wykorzystujemy je wyłącznie po to, aby Ci pomóc.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const pl: Dictionary = {
     languages: "Język",
     pagesTitle: "Strony",
     privacy: "Polityka prywatności",
+    reviews: "Nasze opinie w Google",
   },
 };
 

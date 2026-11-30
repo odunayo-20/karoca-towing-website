@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { serviceKeys, serviceSlugs, type ServiceSlug } from "@/lib/business";
 import { locales, type Locale } from "@/lib/i18n/config";
 
 /**
@@ -14,19 +15,29 @@ export const siteUrl = new URL(
       : "http://localhost:3000"),
 );
 
+export type SitePath =
+  | ""
+  | "/services"
+  | `/services/${ServiceSlug}`
+  | "/booking"
+  | "/how-it-works"
+  | "/about"
+  | "/help"
+  | "/contact"
+  | "/privacy";
+
 /** Every public page, as the path after the locale segment. */
-export const sitePaths = [
+export const sitePaths: SitePath[] = [
   "",
   "/services",
-  "/services/towing",
+  ...serviceKeys.map((key) => `/services/${serviceSlugs[key]}` as const),
+  "/booking",
   "/how-it-works",
   "/about",
   "/help",
   "/contact",
   "/privacy",
-] as const;
-
-export type SitePath = (typeof sitePaths)[number];
+];
 
 /** The same page in every language, keyed by locale. */
 export function languageUrls(path: SitePath): Record<Locale, string> {

@@ -117,7 +117,8 @@ const es: Dictionary = {
     indexLabel: "Servicios",
     allLink: "Todos los servicios en detalle",
     towingLinkLabel: "Más información sobre el remolque de vehículos",
-    towingInfoTitle: "Detalles del remolque del vehículo",
+    serviceLinkLabel: "Más sobre este servicio",
+    detailsTitle: "Qué puedes esperar",
     details: {
       towing:
         "Cargamos tu coche, furgoneta o moto y lo llevamos a un taller, a tu casa o a otra dirección que elijas. Dinos el destino cuando llames.",
@@ -233,6 +234,7 @@ const es: Dictionary = {
     channels: {
       phone: "Teléfono",
       email: "Correo electrónico",
+      whatsapp: "Escríbenos por WhatsApp",
     },
     base: {
       title: "Nuestra base",
@@ -266,6 +268,60 @@ const es: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Compartir mi ubicación",
+    locating: "Buscando tu ubicación…",
+    hint: "Envíanos tu posición exacta por SMS o WhatsApp.",
+    found: "Tu ubicación está lista para enviar",
+    accuracy: "Precisión de unos {meters} m.",
+    viewMap: "Comprobar en el mapa",
+    sms: "Enviar por SMS",
+    whatsapp: "Enviar por WhatsApp",
+    message: "Hola, necesito asistencia en carretera. Mi ubicación: {link}",
+    denied: "El acceso a la ubicación está bloqueado. Permítelo en los ajustes del navegador o llámanos y describe dónde estás.",
+    unavailable: "No pudimos encontrar tu ubicación. Llámanos e indícanos un punto de referencia cercano, el nombre de la carretera o un poste kilométrico.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Reserva un traslado programado de vehículo – Surać Towing",
+      description: "Solicita a Surać Towing un traslado programado de vehículo: indica el vehículo, el lugar de recogida, el destino y la fecha, y te responderemos para confirmar.",
+    },
+    title: "Reserva un traslado programado",
+    intro: "¿Necesitas trasladar un vehículo y no es una emergencia? Dinos qué, desde dónde y cuándo, y te contactaremos para confirmar los detalles y el precio.",
+    note: "Este formulario es solo para traslados programados. Si necesitas ayuda en carretera ahora, llámanos.",
+    promo: {
+      title: "¿Traslado programado?",
+      text: "¿Necesitas llevar un vehículo al taller o a una nueva dirección? Resérvalo en línea y te contactaremos para confirmar.",
+      link: "Reservar traslado",
+    },
+    form: {
+      name: "Nombre",
+      phone: "Teléfono",
+      email: "Correo electrónico",
+      vehicle: "Vehículo",
+      vehicleHint: "p. ej., Volkswagen Golf, furgoneta o moto",
+      pickup: "Dirección de recogida",
+      destination: "Dirección de destino",
+      date: "Fecha preferida",
+      notes: "Notas",
+      notesHint: "Hora preferida, si el vehículo arranca, cualquier otra cosa que debamos saber",
+      privacy: "Usamos tus datos solo para organizar este traslado.",
+      submit: "Enviar solicitud",
+      successTitle: "Solicitud enviada",
+      successText: "Gracias. Te contactaremos para confirmar los detalles y el precio.",
+      sendAnother: "Enviar otra solicitud",
+      errors: {
+        nameRequired: "Escribe tu nombre.",
+        phoneRequired: "Escribe un número de teléfono en el que podamos llamarte.",
+        emailInvalid: "Escribe un correo electrónico válido o deja el campo vacío.",
+        vehicleRequired: "Indica qué vehículo hay que trasladar.",
+        pickupRequired: "Escribe la dirección de recogida.",
+        destinationRequired: "Escribe la dirección de destino.",
+        dateInvalid: "Elige hoy o una fecha posterior.",
+        notesLong: "Las notas deben tener menos de 1000 caracteres.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Política de privacidad – Surać Towing",
@@ -291,6 +347,24 @@ const es: Dictionary = {
         title: "Llamadas telefónicas",
         paragraphs: [
           "Cuando nos llamas, vemos tu número de teléfono y usamos los datos que nos das, como tu ubicación y tu vehículo, para ayudarte.",
+        ],
+      },
+      {
+        title: "Formulario de reserva de traslado",
+        paragraphs: [
+          "Cuando reservas un traslado programado, recibimos tu nombre, número de teléfono, correo electrónico (si lo indicas), el vehículo, las direcciones de recogida y de destino, la fecha preferida y tus notas. Estos datos se envían y se usan igual que los mensajes del formulario de contacto: solo para organizar el traslado, y no se guardan en ninguna base de datos de este sitio web.",
+        ],
+      },
+      {
+        title: "Compartir tu ubicación",
+        paragraphs: [
+          "Si pulsas «Compartir mi ubicación», el navegador te pide permiso y determina tu posición en tu dispositivo. Este sitio web no recibe ni guarda tu ubicación: solo se añade a un SMS o a un mensaje de WhatsApp que luego decides enviarnos.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Si nos escribes por WhatsApp, WhatsApp trata el mensaje según su propia política de privacidad. Nosotros vemos tu número de teléfono y lo que envías, y lo usamos solo para ayudarte.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const es: Dictionary = {
     languages: "Idioma",
     pagesTitle: "Páginas",
     privacy: "Privacidad",
+    reviews: "Nuestras reseñas en Google",
   },
 };
 

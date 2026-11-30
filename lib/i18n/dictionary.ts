@@ -1,3 +1,4 @@
+import type { BookingFieldError } from "@/lib/booking/schema";
 import type { ServiceKey } from "@/lib/business";
 import type { ContactFieldError } from "@/lib/contact/schema";
 
@@ -69,8 +70,12 @@ export interface Dictionary {
     indexLabel: string;
     /** Link text on the home page pointing to this page. */
     allLink: string;
+    /** Link from the how-it-works page to the towing page. */
     towingLinkLabel: string;
-    towingInfoTitle: string;
+    /** Link from each service on the services page to its own page. */
+    serviceLinkLabel: string;
+    /** Heading above a service page's detail text. */
+    detailsTitle: string;
     details: Record<ServiceKey, string>;
     pricing: {
       title: string;
@@ -111,7 +116,8 @@ export interface Dictionary {
     meta: { title: string; description: string };
     title: string;
     intro: string;
-    channels: { phone: string; email: string };
+    /** `whatsapp` is the link text, shown only when `business.whatsapp` is true. */
+    channels: { phone: string; email: string; whatsapp: string };
     base: { title: string; mapLink: string };
     form: {
       title: string;
@@ -137,6 +143,47 @@ export interface Dictionary {
       };
     };
   };
+  shareLocation: {
+    button: string;
+    locating: string;
+    hint: string;
+    found: string;
+    /** Contains a `{meters}` placeholder. */
+    accuracy: string;
+    viewMap: string;
+    sms: string;
+    whatsapp: string;
+    /** The message sent to the business; contains a `{link}` placeholder. */
+    message: string;
+    denied: string;
+    unavailable: string;
+  };
+  bookingPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    note: string;
+    /** Pointer to the booking page from other pages. */
+    promo: { title: string; text: string; link: string };
+    form: {
+      name: string;
+      phone: string;
+      email: string;
+      vehicle: string;
+      vehicleHint: string;
+      pickup: string;
+      destination: string;
+      date: string;
+      notes: string;
+      notesHint: string;
+      privacy: string;
+      submit: string;
+      successTitle: string;
+      successText: string;
+      sendAnother: string;
+      errors: Record<BookingFieldError, string>;
+    };
+  };
   privacyPage: {
     meta: { title: string; description: string };
     title: string;
@@ -149,6 +196,8 @@ export interface Dictionary {
     languages: string;
     pagesTitle: string;
     privacy: string;
+    /** Link text to Google reviews, shown only when `business.googleReviewsUrl` is set. */
+    reviews: string;
   };
 }
 

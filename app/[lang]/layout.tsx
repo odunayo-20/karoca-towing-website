@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 import { brandColors } from "@/components/brand-mark";
-import { CallTracking } from "@/components/call-tracking";
+import { ContactTracking } from "@/components/contact-tracking";
 import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -74,7 +74,7 @@ export default async function LocaleLayout({
         <SiteFooter locale={lang} dictionary={dictionary} />
         <MobileCallBar label={dictionary.hero.callCta} />
         <LocalBusinessJsonLd locale={lang} dictionary={dictionary} />
-        <CallTracking />
+        <ContactTracking />
         <Analytics />
         <SpeedInsights />
       </body>

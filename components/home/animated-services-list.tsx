@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 
 import { serviceIcons } from "@/components/service-icons";
-import { serviceKeys } from "@/lib/business";
+import { serviceKeys, serviceSlugs } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -25,10 +25,7 @@ export function AnimatedServicesList({
       {serviceKeys.map((key, index) => {
         const Icon = serviceIcons[key];
         const item = items[key];
-        const href =
-          key === "towing"
-            ? `/${locale}/services/towing`
-            : `/${locale}/services#${key}`;
+        const href = `/${locale}/services/${serviceSlugs[key]}`;
 
         return (
           <motion.li

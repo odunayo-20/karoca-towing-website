@@ -1,9 +1,9 @@
-import { BadgeCheck, Mail, MapPin } from "lucide-react";
+import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { business, serviceKeys } from "@/lib/business";
+import { business, serviceKeys, serviceSlugs } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -20,7 +20,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
   const { footer, nav, hero, cta, services } = dictionary;
 
   const serviceLinks: NavLink[] = serviceKeys.map((key) => ({
-    href: `/${locale}/services#${key}`,
+    href: `/${locale}/services/${serviceSlugs[key]}`,
     label: services.items[key].title,
   }));
 
@@ -48,6 +48,17 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
                 {hero.hakBadge}
               </li>
             </ul>
+          ) : null}
+          {business.googleReviewsUrl ? (
+            <a
+              href={business.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-primary"
+            >
+              <Star aria-hidden="true" className="size-4 text-primary" />
+              {footer.reviews}
+            </a>
           ) : null}
         </div>
 

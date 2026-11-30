@@ -1,8 +1,9 @@
-import { Clock, MapPin, type LucideIcon } from "lucide-react";
+import { Clock, MapPin, MessageCircle, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CallButton } from "@/components/call-button";
-import { business } from "@/lib/business";
+import { ShareLocation } from "@/components/share-location";
+import { business, phoneDigits } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
 interface InfoItem {
@@ -75,10 +76,22 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
             >
               {business.phone.display}
             </a>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col items-start gap-4">
               <CallButton prominent size="xl" className="w-full sm:w-auto">
                 {hero.callCta}
               </CallButton>
+              {business.whatsapp ? (
+                <a
+                  href={`https://wa.me/${phoneDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink-foreground underline underline-offset-4"
+                >
+                  <MessageCircle aria-hidden="true" className="size-5 text-primary" />
+                  {contactPage.channels.whatsapp}
+                </a>
+              ) : null}
+              <ShareLocation labels={dictionary.shareLocation} />
             </div>
 
             {email ? (

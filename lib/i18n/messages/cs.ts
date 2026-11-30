@@ -117,7 +117,8 @@ const cs: Dictionary = {
     indexLabel: "Služby",
     allLink: "Všechny služby podrobně",
     towingLinkLabel: "Více o odtahu vozidel",
-    towingInfoTitle: "Podrobnosti odtahu vozidla",
+    serviceLinkLabel: "Více o této službě",
+    detailsTitle: "Co můžete očekávat",
     details: {
       towing:
         "Naložíme vaše auto, dodávku nebo motorku a odvezeme je do servisu, domů nebo na jinou adresu podle vašeho výběru. Cíl nám řekněte při telefonátu.",
@@ -233,6 +234,7 @@ const cs: Dictionary = {
     channels: {
       phone: "Telefon",
       email: "E-mail",
+      whatsapp: "Napište nám na WhatsApp",
     },
     base: {
       title: "Naše základna",
@@ -266,6 +268,60 @@ const cs: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Sdílet moji polohu",
+    locating: "Zjišťujeme vaši polohu…",
+    hint: "Pošlete nám svou přesnou polohu SMS nebo přes WhatsApp.",
+    found: "Vaše poloha je připravena k odeslání",
+    accuracy: "Přesnost asi {meters} m.",
+    viewMap: "Zkontrolovat na mapě",
+    sms: "Poslat SMS",
+    whatsapp: "Poslat přes WhatsApp",
+    message: "Dobrý den, potřebuji pomoc na silnici. Moje poloha: {link}",
+    denied: "Přístup k poloze je zablokován. Povolte ho v nastavení prohlížeče, nebo nám zavolejte a popište, kde jste.",
+    unavailable: "Vaši polohu se nepodařilo zjistit. Zavolejte nám a řekněte nám blízký orientační bod, název silnice nebo kilometrovník.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Objednat plánovanou přepravu vozidla – Surać Towing",
+      description: "Objednejte u Surać Towing plánovanou přepravu vozidla: uveďte vozidlo, místo vyzvednutí, cíl a datum a my se vám ozveme s potvrzením.",
+    },
+    title: "Objednat plánovanou přepravu",
+    intro: "Potřebujete převézt vozidlo, ale nespěchá to? Napište nám co, odkud a kdy a my se vám ozveme, abychom potvrdili podrobnosti a cenu.",
+    note: "Tento formulář slouží jen pro plánovanou přepravu. Pokud potřebujete pomoc na silnici hned, zavolejte nám.",
+    promo: {
+      title: "Plánovaná přeprava?",
+      text: "Potřebujete převézt vozidlo do servisu nebo na novou adresu? Objednejte online a my se vám ozveme s potvrzením.",
+      link: "Objednat přepravu",
+    },
+    form: {
+      name: "Jméno",
+      phone: "Telefon",
+      email: "E-mail",
+      vehicle: "Vozidlo",
+      vehicleHint: "např. Volkswagen Golf, dodávka nebo motocykl",
+      pickup: "Adresa vyzvednutí",
+      destination: "Cílová adresa",
+      date: "Preferované datum",
+      notes: "Poznámky",
+      notesHint: "Preferovaný čas, zda je vozidlo pojízdné, cokoli dalšího, co bychom měli vědět",
+      privacy: "Vaše údaje použijeme jen k zajištění této přepravy.",
+      submit: "Odeslat objednávku",
+      successTitle: "Žádost odeslána",
+      successText: "Děkujeme. Ozveme se vám, abychom potvrdili podrobnosti a cenu.",
+      sendAnother: "Odeslat další žádost",
+      errors: {
+        nameRequired: "Zadejte své jméno.",
+        phoneRequired: "Zadejte telefonní číslo, na kterém vás zastihneme.",
+        emailInvalid: "Zadejte platnou e-mailovou adresu, nebo pole nechte prázdné.",
+        vehicleRequired: "Uveďte, které vozidlo je potřeba převézt.",
+        pickupRequired: "Zadejte adresu vyzvednutí.",
+        destinationRequired: "Zadejte cílovou adresu.",
+        dateInvalid: "Vyberte dnešní nebo pozdější datum.",
+        notesLong: "Poznámky musí mít méně než 1 000 znaků.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Zásady ochrany osobních údajů – Surać Towing",
@@ -291,6 +347,24 @@ const cs: Dictionary = {
         title: "Telefonní hovory",
         paragraphs: [
           "Když nám zavoláte, vidíme vaše telefonní číslo a údaje, které nám sdělíte, například polohu a vozidlo, používáme k tomu, abychom vám pomohli.",
+        ],
+      },
+      {
+        title: "Formulář pro objednání přepravy",
+        paragraphs: [
+          "Když objednáte plánovanou přepravu, obdržíme vaše jméno, telefonní číslo, e-mailovou adresu (pokud ji uvedete), údaje o vozidle, adresu vyzvednutí a cílovou adresu, preferované datum a poznámky. Tyto údaje se odesílají a používají stejně jako zprávy z kontaktního formuláře: jen k zajištění přepravy a neukládají se do databáze na tomto webu.",
+        ],
+      },
+      {
+        title: "Sdílení polohy",
+        paragraphs: [
+          "Když klepnete na „Sdílet moji polohu“, prohlížeč vás požádá o svolení a zjistí vaši polohu ve vašem zařízení. Tento web vaši polohu nepřijímá ani neukládá: pouze se vloží do SMS nebo zprávy WhatsApp, kterou nám pak sami odešlete.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Když nám napíšete přes WhatsApp, WhatsApp zprávu zpracovává podle vlastních zásad ochrany osobních údajů. My vidíme vaše telefonní číslo a to, co pošlete, a používáme to jen k tomu, abychom vám pomohli.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const cs: Dictionary = {
     languages: "Jazyk",
     pagesTitle: "Stránky",
     privacy: "Ochrana osobních údajů",
+    reviews: "Naše recenze na Googlu",
   },
 };
 

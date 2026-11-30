@@ -117,7 +117,8 @@ const de: Dictionary = {
     indexLabel: "Leistungen",
     allLink: "Alle Leistungen im Detail",
     towingLinkLabel: "Mehr zum Fahrzeugabschleppen",
-    towingInfoTitle: "Details zum Abschleppen",
+    serviceLinkLabel: "Mehr zu dieser Leistung",
+    detailsTitle: "Was Sie erwartet",
     details: {
       towing:
         "Wir laden Ihr Auto, Ihren Transporter oder Ihr Motorrad auf und bringen es in eine Werkstatt, nach Hause oder an eine andere Adresse Ihrer Wahl. Nennen Sie uns das Ziel beim Anruf.",
@@ -233,6 +234,7 @@ const de: Dictionary = {
     channels: {
       phone: "Telefon",
       email: "E-Mail",
+      whatsapp: "Schreiben Sie uns auf WhatsApp",
     },
     base: {
       title: "Unser Standort",
@@ -266,6 +268,60 @@ const de: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Meinen Standort senden",
+    locating: "Standort wird ermittelt…",
+    hint: "Senden Sie uns Ihre genaue Position per SMS oder WhatsApp.",
+    found: "Ihr Standort ist bereit zum Senden",
+    accuracy: "Genau auf etwa {meters} m.",
+    viewMap: "Auf der Karte prüfen",
+    sms: "Per SMS senden",
+    whatsapp: "Per WhatsApp senden",
+    message: "Hallo, ich brauche Pannenhilfe. Mein Standort: {link}",
+    denied: "Der Standortzugriff ist blockiert. Erlauben Sie ihn in den Browsereinstellungen oder rufen Sie uns an und beschreiben Sie, wo Sie sind.",
+    unavailable: "Wir konnten Ihren Standort nicht ermitteln. Rufen Sie uns an und nennen Sie uns einen Orientierungspunkt, einen Straßennamen oder eine Kilometerangabe in der Nähe.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Geplanten Fahrzeugtransport buchen – Surać Towing",
+      description: "Fragen Sie bei Surać Towing einen geplanten Fahrzeugtransport an: Fahrzeug, Abholort, Ziel und Datum angeben, wir melden uns zur Bestätigung.",
+    },
+    title: "Geplanten Transport buchen",
+    intro: "Sie müssen ein Fahrzeug transportieren lassen, aber es ist kein Notfall? Sagen Sie uns, was, wo und wann – wir melden uns, um Details und Preis zu bestätigen.",
+    note: "Dieses Formular ist nur für geplante Transporte. Wenn Sie jetzt Hilfe auf der Straße brauchen, rufen Sie uns an.",
+    promo: {
+      title: "Geplanter Transport?",
+      text: "Fahrzeug zur Werkstatt oder an eine neue Adresse bringen? Buchen Sie online, wir melden uns zur Bestätigung.",
+      link: "Transport buchen",
+    },
+    form: {
+      name: "Name",
+      phone: "Telefon",
+      email: "E-Mail",
+      vehicle: "Fahrzeug",
+      vehicleHint: "z. B. Volkswagen Golf, Transporter oder Motorrad",
+      pickup: "Abholadresse",
+      destination: "Zieladresse",
+      date: "Wunschtermin",
+      notes: "Hinweise",
+      notesHint: "Wunschzeit, ob das Fahrzeug fahrbereit ist, alles Weitere, was wir wissen sollten",
+      privacy: "Wir verwenden Ihre Angaben nur, um diesen Transport zu organisieren.",
+      submit: "Buchungsanfrage senden",
+      successTitle: "Anfrage gesendet",
+      successText: "Vielen Dank. Wir melden uns, um Details und Preis zu bestätigen.",
+      sendAnother: "Weitere Anfrage senden",
+      errors: {
+        nameRequired: "Bitte geben Sie Ihren Namen ein.",
+        phoneRequired: "Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.",
+        emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein oder lassen Sie das Feld leer.",
+        vehicleRequired: "Bitte geben Sie an, welches Fahrzeug transportiert werden soll.",
+        pickupRequired: "Bitte geben Sie die Abholadresse ein.",
+        destinationRequired: "Bitte geben Sie die Zieladresse ein.",
+        dateInvalid: "Bitte wählen Sie heute oder ein späteres Datum.",
+        notesLong: "Bitte halten Sie Ihre Hinweise unter 1.000 Zeichen.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Datenschutzerklärung – Surać Towing",
@@ -291,6 +347,24 @@ const de: Dictionary = {
         title: "Telefonanrufe",
         paragraphs: [
           "Wenn Sie uns anrufen, sehen wir Ihre Telefonnummer und nutzen Ihre Angaben, etwa Standort und Fahrzeug, um Ihnen zu helfen.",
+        ],
+      },
+      {
+        title: "Formular für Transportbuchungen",
+        paragraphs: [
+          "Wenn Sie einen geplanten Transport buchen, erhalten wir Ihren Namen, Ihre Telefonnummer, Ihre E-Mail-Adresse (falls angegeben), das Fahrzeug, die Abhol- und Zieladresse, Ihren Wunschtermin und Ihre Hinweise. Diese Daten werden wie Nachrichten aus dem Kontaktformular übermittelt und verwendet: nur zur Organisation des Transports, und sie werden nicht in einer Datenbank auf dieser Website gespeichert.",
+        ],
+      },
+      {
+        title: "Standort teilen",
+        paragraphs: [
+          "Wenn Sie auf „Meinen Standort senden“ tippen, fragt Ihr Browser nach Ihrer Erlaubnis und ermittelt Ihre Position auf Ihrem Gerät. Diese Website erhält und speichert Ihren Standort nicht: Er wird nur in eine SMS oder WhatsApp-Nachricht eingefügt, die Sie uns anschließend selbst senden.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Wenn Sie uns über WhatsApp schreiben, verarbeitet WhatsApp die Nachricht nach seiner eigenen Datenschutzerklärung. Wir sehen Ihre Telefonnummer und Ihre Nachricht und verwenden sie nur, um Ihnen zu helfen.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const de: Dictionary = {
     languages: "Sprache",
     pagesTitle: "Seiten",
     privacy: "Datenschutz",
+    reviews: "Unsere Bewertungen auf Google",
   },
 };
 

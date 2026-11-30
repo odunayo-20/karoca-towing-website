@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { CallButton } from "@/components/call-button";
 import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
+import { ShareLocation } from "@/components/share-location";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -72,6 +73,8 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
                 {hero.servicesCta}
               </a>
             </div>
+
+            <ShareLocation labels={dictionary.shareLocation} />
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BookingPromo } from "@/components/booking/booking-promo";
 import { ContactForm } from "@/components/contact/contact-form";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { isLocale } from "@/lib/i18n/config";
@@ -51,6 +52,9 @@ export default async function ContactPage({
           <div className="rounded-3xl bg-muted p-6 sm:p-8">
             <ContactForm locale={lang} labels={form} />
           </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:pb-20">
+          <BookingPromo locale={lang} labels={dictionary.bookingPage.promo} />
         </div>
       </section>
     </>

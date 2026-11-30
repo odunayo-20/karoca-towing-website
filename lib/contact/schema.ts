@@ -31,7 +31,3 @@ export type ContactFieldError =
   | "phoneInvalid"
   | "messageShort"
   | "messageLong";
-
-export type ContactResult =
-  | { ok: true }
-  | { ok: false; error: "invalid" | "rateLimited" | "unavailable" | "failed" };

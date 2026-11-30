@@ -117,7 +117,8 @@ const sl: Dictionary = {
     indexLabel: "Storitve",
     allLink: "Vse storitve podrobno",
     towingLinkLabel: "Več o vleki vozil",
-    towingInfoTitle: "Podrobnosti vleke vozila",
+    serviceLinkLabel: "Več o tej storitvi",
+    detailsTitle: "Kaj lahko pričakujete",
     details: {
       towing:
         "Naložimo vaš avto, kombi ali motor in ga odpeljemo v servis, domov ali na drug naslov po vaši izbiri. Cilj nam povejte ob klicu.",
@@ -233,6 +234,7 @@ const sl: Dictionary = {
     channels: {
       phone: "Telefon",
       email: "E-pošta",
+      whatsapp: "Pišite nam na WhatsApp",
     },
     base: {
       title: "Naša lokacija",
@@ -266,6 +268,60 @@ const sl: Dictionary = {
       },
     },
   },
+  shareLocation: {
+    button: "Delite mojo lokacijo",
+    locating: "Iščemo vašo lokacijo…",
+    hint: "Pošljite nam svoj natančen položaj po SMS-u ali WhatsAppu.",
+    found: "Vaša lokacija je pripravljena za pošiljanje",
+    accuracy: "Natančnost približno {meters} m.",
+    viewMap: "Preverite na zemljevidu",
+    sms: "Pošlji po SMS-u",
+    whatsapp: "Pošlji po WhatsAppu",
+    message: "Pozdravljeni, potrebujem pomoč na cesti. Moja lokacija: {link}",
+    denied: "Dostop do lokacije je blokiran. Dovolite ga v nastavitvah brskalnika ali nas pokličite in opišite, kje ste.",
+    unavailable: "Vaše lokacije nismo mogli najti. Pokličite nas in nam povejte bližnjo orientacijsko točko, ime ceste ali kilometrsko oznako.",
+  },
+  bookingPage: {
+    meta: {
+      title: "Rezervirajte načrtovan prevoz vozila – Surać Towing",
+      description: "Pri Surać Towing naročite načrtovan prevoz vozila: navedite vozilo, kraj prevzema, cilj in datum, mi pa se vam bomo oglasili s potrditvijo.",
+    },
+    title: "Rezervirajte načrtovan prevoz",
+    intro: "Morate prepeljati vozilo, a ni nujno? Povejte nam, kaj, od kod in kdaj, mi pa se vam bomo oglasili, da potrdimo podrobnosti in ceno.",
+    note: "Ta obrazec je namenjen samo načrtovanim prevozom. Če pomoč na cesti potrebujete zdaj, nas pokličite.",
+    promo: {
+      title: "Načrtovan prevoz?",
+      text: "Morate vozilo prepeljati na servis ali na nov naslov? Rezervirajte na spletu in oglasili se vam bomo s potrditvijo.",
+      link: "Rezerviraj prevoz",
+    },
+    form: {
+      name: "Ime",
+      phone: "Telefon",
+      email: "E-pošta",
+      vehicle: "Vozilo",
+      vehicleHint: "npr. Volkswagen Golf, kombi ali motor",
+      pickup: "Naslov prevzema",
+      destination: "Ciljni naslov",
+      date: "Želeni datum",
+      notes: "Opombe",
+      notesHint: "Želeni čas, ali je vozilo vozno, karkoli drugega, kar moramo vedeti",
+      privacy: "Vaše podatke uporabimo samo za organizacijo tega prevoza.",
+      submit: "Pošlji zahtevo",
+      successTitle: "Zahteva je poslana",
+      successText: "Hvala. Oglasili se vam bomo, da potrdimo podrobnosti in ceno.",
+      sendAnother: "Pošlji novo zahtevo",
+      errors: {
+        nameRequired: "Vpišite svoje ime.",
+        phoneRequired: "Vpišite telefonsko številko, na kateri vas lahko pokličemo.",
+        emailInvalid: "Vpišite veljaven e-poštni naslov ali pustite polje prazno.",
+        vehicleRequired: "Navedite, katero vozilo je treba prepeljati.",
+        pickupRequired: "Vpišite naslov prevzema.",
+        destinationRequired: "Vpišite ciljni naslov.",
+        dateInvalid: "Izberite današnji ali poznejši datum.",
+        notesLong: "Opombe naj bodo krajše od 1000 znakov.",
+      },
+    },
+  },
   privacyPage: {
     meta: {
       title: "Politika zasebnosti – Surać Towing",
@@ -291,6 +347,24 @@ const sl: Dictionary = {
         title: "Telefonski klici",
         paragraphs: [
           "Ko nas pokličete, vidimo vašo telefonsko številko in podatke, ki nam jih poveste, na primer lokacijo in vozilo, uporabimo za pomoč.",
+        ],
+      },
+      {
+        title: "Obrazec za rezervacijo prevoza",
+        paragraphs: [
+          "Ko rezervirate načrtovan prevoz, prejmemo vaše ime, telefonsko številko, e-poštni naslov (če ga navedete), podatke o vozilu, naslov prevzema in ciljni naslov, želeni datum in opombe. Ti podatki se pošljejo in uporabijo enako kot sporočila iz kontaktnega obrazca: samo za organizacijo prevoza, in se ne shranjujejo v podatkovno bazo na tej spletni strani.",
+        ],
+      },
+      {
+        title: "Deljenje lokacije",
+        paragraphs: [
+          "Če tapnete »Delite mojo lokacijo«, vas brskalnik prosi za dovoljenje in določi vaš položaj na vaši napravi. Ta spletna stran vaše lokacije ne prejme in je ne shrani: doda se le v SMS ali sporočilo WhatsApp, ki nam ga nato sami pošljete.",
+        ],
+      },
+      {
+        title: "WhatsApp",
+        paragraphs: [
+          "Če nam pišete prek WhatsAppa, WhatsApp sporočilo obdeluje v skladu s svojo politiko zasebnosti. Mi vidimo vašo telefonsko številko in vsebino sporočila ter ju uporabimo samo za pomoč vam.",
         ],
       },
       {
@@ -337,6 +411,7 @@ const sl: Dictionary = {
     languages: "Jezik",
     pagesTitle: "Strani",
     privacy: "Politika zasebnosti",
+    reviews: "Naše ocene na Googlu",
   },
 };
 

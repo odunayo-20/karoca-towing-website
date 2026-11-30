@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { serviceIcons } from "@/components/service-icons";
-import { serviceKeys } from "@/lib/business";
+import { serviceKeys, serviceSlugs } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -66,15 +66,13 @@ export function ServiceDetailList({
                 <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
                   {servicesPage.details[key]}
                 </p>
-                {key === "towing" ? (
-                  <Link
-                    href={`/${locale}/services/towing`}
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
-                  >
-                    {servicesPage.towingLinkLabel}
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
-                ) : null}
+                <Link
+                  href={`/${locale}/services/${serviceSlugs[key]}`}
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline"
+                >
+                  {servicesPage.serviceLinkLabel}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
               </div>
             </article>
           );
