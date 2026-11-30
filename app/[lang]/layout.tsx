@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { business } from "@/lib/business";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
+import { siteUrl } from "@/lib/seo";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -36,6 +37,8 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const { meta } = await getDictionary(lang);
   return {
+    // Resolves the relative canonical and hreflang URLs set by each page.
+    metadataBase: siteUrl,
     title: meta.title.replace("{city}", business.city),
     description: meta.description.replace("{city}", business.city),
   };

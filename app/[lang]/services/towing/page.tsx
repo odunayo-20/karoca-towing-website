@@ -5,6 +5,7 @@ import { VehicleTowingPageContent } from "@/components/services/vehicle-towing-p
 import { business } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
+import { pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,6 +17,7 @@ export async function generateMetadata({
   const towing = dictionary.services.items.towing;
 
   return {
+    alternates: pageAlternates(lang, "/services/towing"),
     title: `${towing.title} — ${business.city} | ${business.name}`,
     description: `${towing.title} — ${business.city}: ${towing.text}`,
   };
