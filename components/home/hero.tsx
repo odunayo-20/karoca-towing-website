@@ -17,7 +17,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
 
   return (
     <section className="bg-ink text-ink-foreground">
-      <div className="relative">
+      <div className="relative flex min-h-[80svh] flex-col justify-center">
         {/* Phones: a strip above the headline. Desktop: the right half, edge to edge. */}
         <div className="relative h-56 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
           <Image
@@ -32,8 +32,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
           />
         </div>
 
-        <div className="mx-auto grid max-w-6xl px-4 sm:px-6 lg:grid-cols-2">
-          <div className="flex flex-col items-start gap-6 py-10 sm:py-14 lg:py-24 lg:pr-12">
+        <div className="mx-auto grid w-full max-w-6xl px-4 sm:px-6 lg:grid-cols-2">
+          <div className="flex flex-col items-start gap-6 py-10 sm:py-14 lg:gap-4 lg:py-6 lg:pr-12">
             <ul className="flex flex-wrap gap-2">
               <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
                 <MapPin aria-hidden="true" className="size-4 text-primary" />
@@ -50,10 +50,10 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
               ) : null}
             </ul>
 
-            <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-5xl">
               {title}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-ink-muted">
+            <p className="max-w-xl text-lg leading-relaxed text-ink-muted lg:text-base">
               {text}
             </p>
 

@@ -54,7 +54,7 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
       <form
         onSubmit={(event) => void start(event)}
         noValidate
-        className="flex w-full flex-col gap-5 rounded-2xl bg-background p-4 text-foreground shadow-lg sm:p-6"
+        className="flex w-full flex-col gap-5 rounded-2xl bg-background p-4 text-foreground shadow-lg sm:p-6 lg:gap-3 lg:p-5"
       >
         <h2 className="text-xl font-bold">{labels.start.title}</h2>
         <HeroFields locale={locale} labels={labels} />
@@ -63,7 +63,7 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
           {labels.start.submit}
           <ArrowRight aria-hidden="true" />
         </Button>
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
+        <p className="flex items-start gap-2 text-sm text-muted-foreground lg:hidden">
           <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           {labels.start.note}
         </p>
