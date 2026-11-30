@@ -32,7 +32,7 @@ export default async function RequestPage({ params }: PageProps<"/[lang]/request
     <>
       {/* Compact heading: the form, not the intro, is what a stranded driver came for. */}
       <section className="bg-ink text-ink-foreground">
-        <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6 sm:py-10">
           <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
             {requestPage.title}
           </h1>
@@ -45,7 +45,7 @@ export default async function RequestPage({ params }: PageProps<"/[lang]/request
         <div className="hazard-stripe h-2" aria-hidden="true" />
       </section>
       <section className="bg-muted">
-        <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
           {/* The step is read from the URL in the browser. */}
           <Suspense fallback={<RequestFlowLoading label={requestPage.loading} />}>
             <RequestFlow

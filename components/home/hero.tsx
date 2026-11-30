@@ -2,14 +2,14 @@ import { BadgeCheck, MapPin } from "lucide-react";
 import Image from "next/image";
 
 import { CallButton } from "@/components/call-button";
+import { HeroRequestCard } from "@/components/home/hero-request-card";
 import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
-import { ShareLocation } from "@/components/share-location";
-import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
+import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import truckPhoto from "@/public/images/tow-truck-coast.webp";
 
-export function Hero({ dictionary }: { dictionary: Dictionary }) {
+export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary;
   const principles = dictionary.aboutPage.principles.items;
   const title = hero.title.replace("{city}", business.city);
@@ -57,24 +57,13 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
               {text}
             </p>
 
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">
-              <CallButton prominent size="xl" className="w-full sm:w-auto">
-                {hero.callCta}
-                <span className="font-bold">{business.phone.display}</span>
-              </CallButton>
-              <a
-                href="#services"
-                className={buttonVariants({
-                  variant: "inverse",
-                  size: "xl",
-                  className: "w-full sm:w-auto",
-                })}
-              >
-                {hero.servicesCta}
-              </a>
-            </div>
+            {/* Calling stays first: it is the fastest way to get help. */}
+            <CallButton prominent size="xl" className="w-full sm:w-auto">
+              {hero.callCta}
+              <span className="font-bold">{business.phone.display}</span>
+            </CallButton>
 
-            <ShareLocation labels={dictionary.shareLocation} />
+            <HeroRequestCard locale={locale} labels={dictionary.requestPage} />
           </div>
         </div>
       </div>

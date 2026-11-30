@@ -6,8 +6,7 @@
  * Chosen by the business as the main number (2026-11-30): 091 221 2599, also in the register.
  * STILL TO CONFIRM before publishing: round-the-clock availability
  * (see PROJECT_RULES.md §5).
- * WhatsApp was confirmed for the previous number (098 212 599), NOT yet for 091 221 2599;
- * `whatsapp` stays false until the owner confirms it.
+ * Confirmed by the owner (2026-11-30): 091 221 2599 is on WhatsApp.
  * From the public business register (companywall.hr, checked 2026-11-30):
  * the legal name, OIB, registered address and registration date.
  * STILL TO PROVIDE: `email` and `googleReviewsUrl`. They stay hidden while null.
@@ -73,7 +72,7 @@ export const business: Business = {
   address: { street: "Murvica 57", postalCode: "23000", city: "Murvica" },
   openAllHours: false,
   hakPartner: true,
-  whatsapp: false,
+  whatsapp: true,
   googleReviewsUrl: null,
   // STILL TO CONFIRM with the owner before switching on.
   cardOnSite: false,

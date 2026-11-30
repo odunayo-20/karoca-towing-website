@@ -9,7 +9,7 @@ import { emptyDraft, type RequestDraft } from "./request-steps";
  */
 const STORAGE_KEY = "towRequestDraft";
 
-function readDraft(): RequestDraft | null {
+export function readDraft(): RequestDraft | null {
   try {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     if (!saved) return null;

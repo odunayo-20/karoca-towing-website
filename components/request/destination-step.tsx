@@ -3,16 +3,20 @@
 import { MapPin, MessageCircleQuestion } from "lucide-react";
 import { useWatch } from "react-hook-form";
 
-import { FormField, inputClass } from "@/components/forms/form-parts";
-import { Input } from "@/components/ui/input";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import type { TowRequestInput } from "@/lib/tow-request/schema";
 
+import { AddressSearch } from "./address-search";
 import { ChoiceTiles } from "./choice-tiles";
 import { useRequestField } from "./use-request-field";
 
-export function DestinationStep({ labels }: { labels: Dictionary["requestPage"] }) {
-  const { id, error, control, register } = useRequestField(labels.errors);
+interface DestinationStepProps {
+  locale: string;
+  labels: Dictionary["requestPage"];
+}
+
+export function DestinationStep({ locale, labels }: DestinationStepProps) {
+  const { id, error, register } = useRequestField(labels.errors);
   const kind = useWatch<TowRequestInput, "destination.kind">({ name: "destination.kind" });
   const { kinds } = labels.destination;
 
@@ -31,13 +35,14 @@ export function DestinationStep({ labels }: { labels: Dictionary["requestPage"] 
       />
 
       {kind === "address" ? (
-        <FormField
+        <AddressSearch
           id={id("destination.address")}
           label={labels.destination.address}
           error={error("destination.address")}
-        >
-          <Input {...control("destination.address")} type="text" className={inputClass} />
-        </FormField>
+          fields={{ address: "destination.address", position: "destination.position" }}
+          locale={locale}
+          labels={labels.search}
+        />
       ) : null}
     </>
   );

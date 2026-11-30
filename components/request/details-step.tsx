@@ -53,7 +53,7 @@ export function DetailsStep({ labels, optionalLabel }: DetailsStepProps) {
         legend={text.vehicleLabel}
         registration={register("details.vehicle")}
         error={error("details.vehicle")}
-        stacked
+        layout="stacked"
         className="grid-cols-2 sm:grid-cols-4"
         choices={vehicleTypes.map((value) => ({
           value,

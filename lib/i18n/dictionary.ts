@@ -50,7 +50,6 @@ export interface Dictionary {
     title: string;
     text: string;
     callCta: string;
-    servicesCta: string;
     imageAlt: string;
   };
   services: {
@@ -223,7 +222,38 @@ export interface Dictionary {
     change: string;
     loading: string;
     steps: Record<"pickup" | "details" | "destination" | "contact" | "review", string>;
-    pickup: { address: string; addressHint: string; note: string };
+    pickup: {
+      address: string;
+      addressHint: string;
+      note: string;
+      useLocation: string;
+      locating: string;
+      locationDenied: string;
+      locationUnavailable: string;
+      /** Contains a `{meters}` placeholder. */
+      accuracyWarning: string;
+      lookingUp: string;
+    };
+    /** Status of the address suggestions under an address field. */
+    search: {
+      searching: string;
+      /** Contains a `{count}` placeholder. */
+      results: string;
+      noResults: string;
+      failed: string;
+    };
+    map: {
+      /** Names the map region while the customer places the pin. */
+      pickLabel: string;
+      /** Names the map region while it only shows the chosen places. */
+      viewLabel: string;
+      pinHint: string;
+      unavailable: string;
+      pickup: string;
+      destination: string;
+    };
+    /** The first questions of the flow, on the home page. */
+    start: { title: string; submit: string; note: string };
     details: {
       situationLabel: string;
       situations: Record<Situation, string>;

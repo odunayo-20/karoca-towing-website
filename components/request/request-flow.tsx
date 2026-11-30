@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, LoaderCircle } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { submitTowRequest } from "@/app/[lang]/request/actions";
 import { FormError, FormPrivacyNote, HoneypotField } from "@/components/forms/form-parts";
@@ -12,12 +12,14 @@ import { useFormSubmission } from "@/components/forms/use-form-submission";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
+import { cn } from "@/lib/utils";
 import { towRequestSchema, type TowRequestInput } from "@/lib/tow-request/schema";
 
 import { ContactStep } from "./contact-step";
 import { DestinationStep } from "./destination-step";
 import { DetailsStep } from "./details-step";
 import { PickupStep } from "./pickup-step";
+import { RequestMap } from "./request-map";
 import { RequestSent } from "./request-sent";
 import {
   firstIncompleteStep,
@@ -29,6 +31,7 @@ import {
 } from "./request-steps";
 import { ReviewStep } from "./review-step";
 import { StepProgress } from "./step-progress";
+import { usePickupLocation } from "./use-pickup-location";
 import { clearDraft, saveDraft, useRequestDraft } from "./use-request-draft";
 
 interface RequestFlowProps {
@@ -76,7 +79,12 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
     defaultValues: draft,
     mode: "onTouched",
   });
-  const { subscribe, getValues, setValue, trigger, handleSubmit } = form;
+  const { control, subscribe, getValues, setValue, trigger, handleSubmit } = form;
+  const location = usePickupLocation(form, locale);
+  const [pickupPosition, destinationKind, destinationPosition] = useWatch({
+    control,
+    name: ["pickup.position", "destination.kind", "destination.position"],
+  });
 
   const [confirmation, setConfirmation] = useState<{ reference: number; phone: string } | null>(null);
   const { serverError, pending, honeypotRef, submit } = useFormSubmission<TowRequestInput>(
@@ -153,60 +161,78 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
 
   const optionalLabel = shared.optional;
 
+  // Phones show the map only where it is used; wide screens keep it beside the form.
+  const mapOnPhones = step === "pickup" || step === "destination";
+
   return (
     <FormProvider {...form}>
-      <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-6">
-        <StepProgress current={stepIndex + 1} total={requestSteps.length} label={labels.stepLabel} />
-        <h2
-          ref={heading}
-          tabIndex={-1}
-          className="text-3xl leading-tight font-bold tracking-tight outline-none"
-        >
-          {labels.steps[step]}
-        </h2>
-
-        {step === "pickup" ? <PickupStep labels={labels} optionalLabel={optionalLabel} /> : null}
-        {step === "details" ? <DetailsStep labels={labels} optionalLabel={optionalLabel} /> : null}
-        {step === "destination" ? <DestinationStep labels={labels} /> : null}
-        {step === "contact" ? <ContactStep labels={labels} optionalLabel={optionalLabel} /> : null}
-        {step === "review" ? (
-          <>
-            <ReviewStep labels={labels} onChange={goTo} />
-            <HoneypotField id="request-website" inputRef={honeypotRef} />
-            <FormPrivacyNote
-              text={labels.review.privacy}
-              linkLabel={shared.privacyLink}
-              href={`/${locale}/privacy`}
-            />
-            {serverError ? <FormError>{shared.errors[serverError]}</FormError> : null}
-          </>
-        ) : null}
-
-        <div className="flex flex-col-reverse gap-3 sm:flex-row">
-          {stepIndex > 0 ? (
-            <Button
-              type="button"
-              variant="outline"
-              size="xl"
-              onClick={() => goTo(requestSteps[stepIndex - 1])}
-              className="w-full sm:w-auto"
-            >
-              <ArrowLeft aria-hidden="true" />
-              {labels.back}
-            </Button>
-          ) : null}
-          <Button
-            type="submit"
-            variant="ink"
-            size="xl"
-            disabled={pending}
-            className="w-full sm:ms-auto sm:w-auto"
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-10">
+        <RequestMap
+          mode={step === "pickup" ? "pick" : "view"}
+          pickup={pickupPosition ?? null}
+          destination={destinationKind === "address" ? (destinationPosition ?? null) : null}
+          onPick={(position) => void location.pick(position)}
+          labels={labels.map}
+          className={cn(
+            "h-72 lg:sticky lg:top-24 lg:order-last lg:block lg:h-144",
+            mapOnPhones ? "" : "hidden",
+          )}
+        />
+        <form onSubmit={(event) => void onSubmit(event)} noValidate className="flex flex-col gap-6">
+          <StepProgress current={stepIndex + 1} total={requestSteps.length} label={labels.stepLabel} />
+          <h2
+            ref={heading}
+            tabIndex={-1}
+            className="text-3xl leading-tight font-bold tracking-tight outline-none"
           >
-            {step === "review" ? (pending ? shared.submitting : labels.review.submit) : labels.continue}
-            {step === "review" ? null : <ArrowRight aria-hidden="true" />}
-          </Button>
-        </div>
-      </form>
+            {labels.steps[step]}
+          </h2>
+
+          {step === "pickup" ? (
+            <PickupStep locale={locale} labels={labels} optionalLabel={optionalLabel} location={location} />
+          ) : null}
+          {step === "details" ? <DetailsStep labels={labels} optionalLabel={optionalLabel} /> : null}
+          {step === "destination" ? <DestinationStep locale={locale} labels={labels} /> : null}
+          {step === "contact" ? <ContactStep labels={labels} optionalLabel={optionalLabel} /> : null}
+          {step === "review" ? (
+            <>
+              <ReviewStep labels={labels} onChange={goTo} />
+              <HoneypotField id="request-website" inputRef={honeypotRef} />
+              <FormPrivacyNote
+                text={labels.review.privacy}
+                linkLabel={shared.privacyLink}
+                href={`/${locale}/privacy`}
+              />
+              {serverError ? <FormError>{shared.errors[serverError]}</FormError> : null}
+            </>
+          ) : null}
+
+          <div className="flex flex-col-reverse gap-3 sm:flex-row">
+            {stepIndex > 0 ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="xl"
+                onClick={() => goTo(requestSteps[stepIndex - 1])}
+                className="w-full sm:w-auto"
+              >
+                <ArrowLeft aria-hidden="true" />
+                {labels.back}
+              </Button>
+            ) : null}
+            <Button
+              type="submit"
+              variant="ink"
+              size="xl"
+              disabled={pending}
+              className="w-full sm:ms-auto sm:w-auto"
+            >
+              {step === "review" ? (pending ? shared.submitting : labels.review.submit) : labels.continue}
+              {step === "review" ? null : <ArrowRight aria-hidden="true" />}
+            </Button>
+          </div>
+        </form>
+      </div>
     </FormProvider>
   );
 }

@@ -12,6 +12,7 @@ import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LocalBusinessJsonLd } from "@/components/local-business-json-ld";
+import { QueryProvider } from "@/components/query-provider";
 import { business } from "@/lib/business";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -70,7 +71,9 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader locale={lang} dictionary={dictionary} />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <QueryProvider>{children}</QueryProvider>
+        </main>
         <SiteFooter locale={lang} dictionary={dictionary} />
         <MobileCallBar label={dictionary.hero.callCta} />
         <LocalBusinessJsonLd locale={lang} dictionary={dictionary} />

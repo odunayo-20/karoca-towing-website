@@ -1,0 +1,102 @@
+"use client";
+
+import { ArrowRight, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { FormProvider, useForm } from "react-hook-form";
+
+import { AddressSearch } from "@/components/request/address-search";
+import { ChoiceTiles } from "@/components/request/choice-tiles";
+import { LocateButton } from "@/components/request/locate-button";
+import { situationIcons } from "@/components/request/request-icons";
+import { emptyDraft } from "@/components/request/request-steps";
+import { usePickupLocation } from "@/components/request/use-pickup-location";
+import { readDraft, saveDraft } from "@/components/request/use-request-draft";
+import { useRequestField } from "@/components/request/use-request-field";
+import { Button } from "@/components/ui/button";
+import type { Locale } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n/dictionary";
+import { situations } from "@/lib/tow-request/options";
+import { towRequestSchema, type TowRequestInput } from "@/lib/tow-request/schema";
+
+interface HeroRequestCardProps {
+  locale: Locale;
+  labels: Dictionary["requestPage"];
+}
+
+/**
+ * The first answers of the request flow, on the home page. Sending them opens
+ * the flow at the next step with these answers already filled in.
+ */
+export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
+  const router = useRouter();
+  const form = useForm<TowRequestInput>({
+    defaultValues: { pickup: { address: "", position: null, note: "" }, details: { plate: "" } },
+  });
+  const location = usePickupLocation(form, locale);
+
+  const start = form.handleSubmit(({ pickup, details }) => {
+    if (!towRequestSchema.shape.pickup.shape.address.safeParse(pickup.address).success) {
+      // The button stays enabled; an unknown pickup is explained at the field.
+      form.setError("pickup.address", { message: "pickupRequired" }, { shouldFocus: true });
+      return;
+    }
+    const draft = readDraft() ?? emptyDraft();
+    saveDraft({
+      ...draft,
+      pickup: { ...draft.pickup, address: pickup.address, position: pickup.position },
+      details: { ...draft.details, ...(details.situation ? { situation: details.situation } : {}) },
+    });
+    router.push(`/${locale}/request?step=details`);
+  });
+
+  return (
+    <FormProvider {...form}>
+      <form
+        onSubmit={(event) => void start(event)}
+        noValidate
+        className="flex w-full flex-col gap-5 rounded-2xl bg-background p-4 text-foreground shadow-lg sm:p-6"
+      >
+        <h2 className="text-xl font-bold">{labels.start.title}</h2>
+        <HeroFields locale={locale} labels={labels} />
+        <LocateButton location={location} labels={labels.pickup} />
+        <Button type="submit" size="xl" className="w-full">
+          {labels.start.submit}
+          <ArrowRight aria-hidden="true" />
+        </Button>
+        <p className="flex items-start gap-2 text-sm text-muted-foreground">
+          <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          {labels.start.note}
+        </p>
+      </form>
+    </FormProvider>
+  );
+}
+
+/** Inside the form provider, so the shared field helpers can reach the form. */
+function HeroFields({ locale, labels }: HeroRequestCardProps) {
+  const { id, error, register } = useRequestField(labels.errors);
+
+  return (
+    <>
+      <AddressSearch
+        id={id("pickup.address")}
+        label={labels.pickup.address}
+        error={error("pickup.address")}
+        fields={{ address: "pickup.address", position: "pickup.position" }}
+        locale={locale}
+        labels={labels.search}
+      />
+      <ChoiceTiles
+        id={id("details.situation")}
+        legend={labels.details.situationLabel}
+        registration={register("details.situation")}
+        layout="chip"
+        choices={situations.map((value) => ({
+          value,
+          label: labels.details.situations[value],
+          icon: situationIcons[value],
+        }))}
+      />
+    </>
+  );
+}

@@ -8,8 +8,9 @@ import {
   MessageSquareText,
   TriangleAlert,
 } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 
+import { locateDevice, useGeolocationSupported, type GeolocationFailure } from "@/components/geolocation";
 import { buttonVariants } from "@/components/ui/button";
 import { business, phoneDigits } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -20,18 +21,7 @@ type LocationState =
   | { status: "idle" }
   | { status: "locating" }
   | { status: "found"; mapsUrl: string; accuracy: number }
-  | { status: "error"; reason: "denied" | "unavailable" };
-
-const noSubscription = () => () => {};
-
-/** False during server rendering, so the button only appears where it can work. */
-function useGeolocationSupported() {
-  return useSyncExternalStore(
-    noSubscription,
-    () => "geolocation" in navigator,
-    () => false,
-  );
-}
+  | { status: "error"; reason: GeolocationFailure };
 
 /**
  * Finds the visitor's position on their device and prepares an SMS or
@@ -46,21 +36,14 @@ export function ShareLocation({ labels }: { labels: Labels }) {
 
   const locate = () => {
     setState({ status: "locating" });
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        const position = `${coords.latitude.toFixed(5)},${coords.longitude.toFixed(5)}`;
+    locateDevice().then(
+      ({ position, accuracy }) =>
         setState({
           status: "found",
-          mapsUrl: `https://maps.google.com/?q=${position}`,
-          accuracy: Math.round(coords.accuracy),
-        });
-      },
-      (error) =>
-        setState({
-          status: "error",
-          reason: error.code === error.PERMISSION_DENIED ? "denied" : "unavailable",
+          mapsUrl: `https://maps.google.com/?q=${position.lat.toFixed(5)},${position.lng.toFixed(5)}`,
+          accuracy,
         }),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+      (reason: GeolocationFailure) => setState({ status: "error", reason }),
     );
   };
 

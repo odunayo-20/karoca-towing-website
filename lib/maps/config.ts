@@ -1,0 +1,25 @@
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
+/** A searchable address and where it is. */
+export interface Place {
+  label: string;
+  position: LatLng;
+}
+
+/** Free vector map tiles from OpenFreeMap (OpenStreetMap data); no API key needed. */
+export const mapStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
+
+/** Where the map opens before a location is known: the business city, Zadar. */
+export const defaultMapCenter: LatLng = { lat: 44.1194, lng: 15.2314 };
+
+export const overviewZoom = 12;
+export const streetZoom = 17;
+
+/** A device position less precise than this asks the customer to check the pin. */
+export const gpsAccuracyWarningMeters = 100;
+
+/** Wait this long after the map stops moving before looking up the address. */
+export const reverseGeocodeDelayMs = 400;
