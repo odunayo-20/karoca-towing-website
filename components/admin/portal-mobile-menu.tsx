@@ -7,10 +7,19 @@ import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 /** Opens the sidebar as a panel on screens below `lg`, where the sidebar is hidden. */
-export function AdminMobileMenu({ children }: { children: ReactNode }) {
+export function PortalMobileMenu({
+  children,
+  triggerTone = "dark",
+}: {
+  children: ReactNode;
+  /** "dark": the button sits on a dark bar. "light": it sits on a light bar. */
+  triggerTone?: "dark" | "light";
+}) {
   return (
     <Sheet>
-      <SheetTrigger className={buttonVariants({ variant: "inverse", size: "touch" })}>
+      <SheetTrigger
+        className={buttonVariants({ variant: triggerTone === "dark" ? "inverse" : "outline", size: "touch" })}
+      >
         <Menu aria-hidden="true" />
         Menu
       </SheetTrigger>

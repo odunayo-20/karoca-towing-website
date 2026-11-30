@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
 
 import { PageLoading } from "@/components/admin/page-loading";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { PortalShell } from "@/components/admin/portal-shell";
 import { CreateJobForm } from "@/components/admin/create-job-form";
 import { listOrganisations } from "@/lib/admin/jobs";
-import { canEditJobs, homePath, isStaff, requireUser } from "@/lib/auth/guard";
+import { canEditJobs, homePath, isStaff, requirePortalUser } from "@/lib/auth/guard";
 import en from "@/lib/i18n/messages/en";
 
 export const metadata = { title: "Create job" };
@@ -18,12 +18,12 @@ export default function CreateJobPage() {
 }
 
 async function CreateJobPageContent() {
-  const user = await requireUser();
+  const user = await requirePortalUser("/admin/jobs/new");
   if (!canEditJobs(user)) redirect(homePath(user));
   const organisations = isStaff(user) ? await listOrganisations() : null;
 
   return (
-    <AdminShell user={user} page="create" title="Create job">
+    <PortalShell user={user} page="create" title="Create job">
       <CreateJobForm
         organisations={organisations}
         contract={{
@@ -33,6 +33,6 @@ async function CreateJobPageContent() {
         searchLabels={en.requestPage.search}
         mapLabels={en.requestPage.map}
       />
-    </AdminShell>
+    </PortalShell>
   );
 }

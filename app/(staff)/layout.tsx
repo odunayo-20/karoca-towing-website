@@ -4,6 +4,8 @@ import { Suspense, type ReactNode } from "react";
 
 import "../globals.css";
 
+import { QueryProvider } from "@/components/query-provider";
+
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin", "latin-ext"],
@@ -33,7 +35,7 @@ export default function StaffLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
       <body className="min-h-full bg-muted text-foreground">
         {/* Pages read the signed-in user, which is only known per request. */}
-        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}>{children}</Suspense>
+        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}><QueryProvider>{children}</QueryProvider></Suspense>
       </body>
     </html>
   );

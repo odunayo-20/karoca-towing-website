@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 
 import { PageLoading } from "@/components/admin/page-loading";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { PortalShell } from "@/components/admin/portal-shell";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { JobsMap, type MapJob } from "@/components/admin/jobs-map";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -17,7 +17,7 @@ import {
 } from "@/lib/admin/format";
 import { isLate, jobScope, listJobs, listOrganisations, overviewStats } from "@/lib/admin/jobs";
 import { activeStatuses } from "@/lib/admin/options";
-import { canEditJobs, isStaff, requireUser } from "@/lib/auth/guard";
+import { canEditJobs, isStaff, requirePortalUser } from "@/lib/auth/guard";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Overview" };
@@ -41,7 +41,7 @@ export default function OverviewPage() {
 }
 
 async function OverviewPageContent() {
-  const user = await requireUser();
+  const user = await requirePortalUser("/admin");
   // Staff see every business customer's jobs; a business user sees their own company's.
   const scope = jobScope(user, true);
   const target = user.targetArrivalMinutes;
@@ -78,7 +78,7 @@ async function OverviewPageContent() {
   );
 
   return (
-    <AdminShell
+    <PortalShell
       user={user}
       page="overview"
       title={isStaff(user) ? "Business jobs" : "Overview"}
@@ -169,6 +169,6 @@ async function OverviewPageContent() {
 
         <JobsMap jobs={mapJobs} selectedId={null} label="Map of open jobs" className="h-96 xl:sticky xl:top-6 xl:h-[32rem]" />
       </div>
-    </AdminShell>
+    </PortalShell>
   );
 }

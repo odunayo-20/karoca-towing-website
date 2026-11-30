@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { PageLoading } from "@/components/admin/page-loading";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { PortalShell } from "@/components/admin/portal-shell";
 import { Pill } from "@/components/admin/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDateTime, formatIsoDate, formatMoney, situationLabels, vehicleLabels } from "@/lib/admin/format";
 import { getInvoice, invoiceLabel, invoiceScope } from "@/lib/admin/invoices";
-import { canManageInvoices, homePath, isStaff, requireUser } from "@/lib/auth/guard";
+import { canManageInvoices, homePath, isStaff, requirePortalUser } from "@/lib/auth/guard";
 
 export const metadata = { title: "Invoice" };
 
@@ -21,16 +21,17 @@ export default function InvoicePage({ params }: PageProps<"/business/invoices/[i
 }
 
 async function InvoicePageContent({ params }: Pick<PageProps<"/business/invoices/[id]">, "params">) {
-  const user = await requireUser();
+  const { id: routeId } = await params;
+  const user = await requirePortalUser(`/admin/invoices/${routeId}`);
   if (!canManageInvoices(user) && (isStaff(user) || user.role !== "admin")) redirect(homePath(user));
-  const { id } = await params;
+  const id = routeId;
   const found = await getInvoice(id, invoiceScope(user));
   if (!found) notFound();
   const { invoice, lines } = found;
   const total = lines.filter((line) => !line.disputedAt).reduce((sum, line) => sum + (line.priceCents ?? 0), 0);
 
   return (
-    <AdminShell
+    <PortalShell
       user={user}
       page="invoices"
       title={invoiceLabel(invoice.number)}
@@ -89,6 +90,6 @@ async function InvoicePageContent({ params }: Pick<PageProps<"/business/invoices
           </tfoot>
         </table>
       </section>
-    </AdminShell>
+    </PortalShell>
   );
 }

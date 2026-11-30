@@ -102,9 +102,9 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
     });
   }
 
-  revalidatePath("/dispatch");
+  revalidatePath("/admin", "layout");
   revalidatePath("/business/overview");
-  redirect(isStaff(user) ? `/dispatch?job=${job.id}` : `/business/jobs/${job.id}`);
+  redirect(isStaff(user) ? `/admin/jobs?job=${job.id}` : `/business/jobs/${job.id}`);
 }
 
 /** A business administrator disputes a line of an open invoice. */
@@ -139,6 +139,7 @@ export async function disputeJob(id: string, reason: string): Promise<ActionResu
     detail: `Disputed: ${parsed.data.reason}`,
   });
   revalidatePath("/business/invoices");
+  revalidatePath("/admin", "layout");
   revalidatePath(`/business/jobs/${row.job.id}`);
   return done;
 }
@@ -157,6 +158,7 @@ export async function resolveDispute(id: string): Promise<ActionResult> {
     .where(and(eq(towRequests.id, id), isNotNull(towRequests.disputedAt)));
   await db.insert(jobEvents).values({ jobId: id, userId: user.id, kind: "dispute", detail: "Dispute settled" });
   revalidatePath("/business/invoices");
+  revalidatePath("/admin", "layout");
   revalidatePath(`/business/jobs/${id}`);
   return done;
 }
@@ -213,6 +215,7 @@ export async function createInvoice(input: z.input<typeof invoiceInput>): Promis
     ids.map((jobId) => ({ jobId, userId: user.id, kind: "invoice", detail: `Added to invoice INV-${invoice.number}` })),
   );
   revalidatePath("/business/invoices");
+  revalidatePath("/admin", "layout");
   return done;
 }
 
@@ -228,5 +231,6 @@ export async function markInvoicePaid(id: string): Promise<ActionResult> {
     .set({ status: "paid", paidAt: new Date() })
     .where(and(eq(invoices.id, id), eq(invoices.status, "open")));
   revalidatePath("/business/invoices");
+  revalidatePath("/admin", "layout");
   return done;
 }

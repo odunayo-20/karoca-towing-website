@@ -23,7 +23,7 @@ const jobId = z.uuid();
 /** Staff who may change jobs: dispatchers and administrators, not viewers. */
 const staffEditor = async () => actingUser((user) => isStaff(user) && canEditJobs(user));
 
-const refresh = () => revalidatePath("/dispatch");
+const refresh = () => revalidatePath("/admin", "layout");
 
 /** Moves a job to its next step: assigned, on the way, arrived, complete. */
 export async function advanceJob(id: string): Promise<ActionResult> {

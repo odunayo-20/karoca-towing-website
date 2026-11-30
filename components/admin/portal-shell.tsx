@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { AdminMobileMenu } from "@/components/admin/admin-mobile-menu";
+import { PortalMobileMenu } from "@/components/admin/portal-mobile-menu";
 import { signOut } from "@/app/(staff)/sign-in/actions";
 import { Button } from "@/components/ui/button";
 import { canEditJobs, canManageInvoices, isStaff } from "@/lib/auth/guard";
@@ -11,10 +11,10 @@ import type { SessionUser } from "@/lib/auth/session";
 import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
-export type AdminPage = "dispatch" | "overview" | "create" | "invoices";
+export type PortalPage = "dispatch" | "overview" | "create" | "invoices";
 
 function navItems(user: SessionUser) {
-  const items: { page: AdminPage; href: string; label: string; icon: LucideIcon }[] = [];
+  const items: { page: PortalPage; href: string; label: string; icon: LucideIcon }[] = [];
   if (isStaff(user)) items.push({ page: "dispatch", href: "/dispatch", label: "Live jobs", icon: Truck });
   items.push({
     page: "overview",
@@ -32,7 +32,7 @@ function navItems(user: SessionUser) {
 }
 
 /** Logo, navigation and the signed-in user: shown in the sidebar and in the phone menu. */
-function SidebarContent({ user, page }: { user: SessionUser; page: AdminPage }) {
+function SidebarContent({ user, page }: { user: SessionUser; page: PortalPage }) {
   return (
     <div className="flex h-full flex-col gap-6 text-ink-foreground">
       <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="shrink-0 self-start rounded-md">
@@ -80,7 +80,7 @@ function SidebarContent({ user, page }: { user: SessionUser; page: AdminPage }) 
 }
 
 /** Sidebar navigation (a menu on phones) shared by the staff and business screens. */
-export function AdminShell({
+export function PortalShell({
   user,
   page,
   title,
@@ -88,7 +88,7 @@ export function AdminShell({
   children,
 }: {
   user: SessionUser;
-  page: AdminPage;
+  page: PortalPage;
   title: string;
   actions?: ReactNode;
   children: ReactNode;
@@ -103,9 +103,9 @@ export function AdminShell({
         <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="rounded-md">
           <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="120px" className="h-9 w-auto" />
         </Link>
-        <AdminMobileMenu>
+        <PortalMobileMenu>
           <SidebarContent user={user} page={page} />
-        </AdminMobileMenu>
+        </PortalMobileMenu>
       </header>
 
       <main className="px-4 py-6 sm:px-6 lg:ps-72">

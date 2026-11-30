@@ -14,7 +14,7 @@ export const canEditJobs = (user: SessionUser) => user.role !== "viewer";
 export const canManageInvoices = (user: SessionUser) => isStaff(user) && user.role === "admin";
 
 /** Where a user lands after signing in. */
-export const homePath = (user: SessionUser) => (isStaff(user) ? "/dispatch" : "/business/overview");
+export const homePath = (user: SessionUser) => (isStaff(user) ? "/admin" : "/business/overview");
 
 /** For pages: the signed-in user, or a redirect to the sign-in page. */
 export async function requireUser(): Promise<SessionUser> {
@@ -23,7 +23,14 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
-/** For the dispatcher console: staff only. */
+/** For the business area: staff are sent to the matching staff console page instead. */
+export async function requirePortalUser(staffPath: string): Promise<SessionUser> {
+  const user = await requireUser();
+  if (isStaff(user)) redirect(staffPath);
+  return user;
+}
+
+/** For the staff console: staff only. */
 export async function requireStaff(): Promise<SessionUser> {
   const user = await requireUser();
   if (!isStaff(user)) redirect(homePath(user));

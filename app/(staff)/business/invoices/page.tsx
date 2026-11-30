@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { PageLoading } from "@/components/admin/page-loading";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { PortalShell } from "@/components/admin/portal-shell";
 import { CreateInvoiceForm } from "@/components/admin/create-invoice-form";
 import { MarkPaidButton } from "@/components/admin/mark-paid-button";
 import { Pill } from "@/components/admin/status-badge";
@@ -11,7 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { currentTime, formatIsoDate, formatMoney } from "@/lib/admin/format";
 import { invoiceLabel, invoiceScope, listInvoices } from "@/lib/admin/invoices";
 import { listOrganisations } from "@/lib/admin/jobs";
-import { canManageInvoices, homePath, isStaff, requireUser } from "@/lib/auth/guard";
+import { canManageInvoices, homePath, isStaff, requirePortalUser } from "@/lib/auth/guard";
 
 export const metadata = { title: "Invoices" };
 
@@ -26,7 +26,7 @@ export default function InvoicesPage() {
 }
 
 async function InvoicesPageContent() {
-  const user = await requireUser();
+  const user = await requirePortalUser("/admin/invoices");
   // Staff administrators manage invoices; a business administrator reads their own.
   if (!canManageInvoices(user) && (isStaff(user) || user.role !== "admin")) redirect(homePath(user));
   const manage = canManageInvoices(user);
@@ -41,7 +41,7 @@ async function InvoicesPageContent() {
   const disputedJobs = invoices.reduce((sum, invoice) => sum + invoice.disputedJobs, 0);
 
   return (
-    <AdminShell
+    <PortalShell
       user={user}
       page="invoices"
       title="Invoices"
@@ -130,6 +130,6 @@ async function InvoicesPageContent() {
       </p>
 
       {manage ? <CreateInvoiceForm organisations={organisations.map(({ id, name }) => ({ id, name }))} /> : null}
-    </AdminShell>
+    </PortalShell>
   );
 }

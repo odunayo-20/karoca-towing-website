@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PageLoading } from "@/components/admin/page-loading";
-import { AdminShell } from "@/components/admin/admin-shell";
+import { PortalShell } from "@/components/admin/portal-shell";
 import { DisputeControls } from "@/components/admin/dispute-controls";
 import { JobDetails } from "@/components/admin/job-details";
 import { buttonVariants } from "@/components/ui/button";
 import { currentTime } from "@/lib/admin/format";
 import { getJob, getJobEvents, isLate, jobScope, listOrganisations } from "@/lib/admin/jobs";
-import { canManageInvoices, isStaff, requireUser } from "@/lib/auth/guard";
+import { canManageInvoices, isStaff, requirePortalUser } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
 import { eq } from "drizzle-orm";
 import { invoices } from "@/lib/db/schema";
@@ -25,8 +25,8 @@ export default function BusinessJobPage({ params }: PageProps<"/business/jobs/[i
 }
 
 async function BusinessJobPageContent({ params }: Pick<PageProps<"/business/jobs/[id]">, "params">) {
-  const user = await requireUser();
   const { id } = await params;
+  const user = await requirePortalUser(`/admin/jobs?job=${id}`);
   const job = await getJob(id, jobScope(user, true));
   if (!job) notFound();
   const [events, organisations] = await Promise.all([getJobEvents(job.id), listOrganisations()]);
@@ -48,7 +48,7 @@ async function BusinessJobPageContent({ params }: Pick<PageProps<"/business/jobs
   const canDispute = !isStaff(user) && user.role === "admin" && invoiceNumber !== null && !invoicePaid && !job.disputedAt;
 
   return (
-    <AdminShell
+    <PortalShell
       user={user}
       page="overview"
       title={`Job #${job.reference}`}
@@ -77,6 +77,6 @@ async function BusinessJobPageContent({ params }: Pick<PageProps<"/business/jobs
           {job.disputedAt && canManageInvoices(user) ? <DisputeControls jobId={job.id} mode="resolve" /> : null}
         </JobDetails>
       </div>
-    </AdminShell>
+    </PortalShell>
   );
 }
