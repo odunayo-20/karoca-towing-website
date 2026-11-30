@@ -174,6 +174,8 @@ export interface OrganisationRow {
   id: string;
   name: string;
   targetArrivalMinutes: number | null;
+  address: string | null;
+  taxId: string | null;
   users: number;
   jobs30d: number;
   openBalanceCents: number;
@@ -190,6 +192,8 @@ export async function organisationRows(): Promise<OrganisationRow[]> {
       id: organisations.id,
       name: organisations.name,
       targetArrivalMinutes: organisations.targetArrivalMinutes,
+      address: organisations.address,
+      taxId: organisations.taxId,
       createdAt: organisations.createdAt,
       users: sql<number>`(select count(*)::int from users u where u.organisation_id = organisations.id)`,
       jobs30d: sql<number>`(select count(*)::int from tow_requests j where j.organisation_id = organisations.id and j.created_at >= ${since.toISOString()}::timestamptz)`,

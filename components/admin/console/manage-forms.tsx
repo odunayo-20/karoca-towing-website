@@ -9,6 +9,7 @@ import {
   createUser,
   resetPassword,
   setUserActive,
+  updateOrganisationDetails,
   updateOrganisationTarget,
 } from "@/app/(staff)/admin/manage-actions";
 import { FormError } from "@/components/forms/form-parts";
@@ -59,7 +60,13 @@ export function OrganisationForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
     run(
-      () => createOrganisation({ name: String(data.get("name") ?? ""), target: String(data.get("target") ?? "") }),
+      () =>
+        createOrganisation({
+          name: String(data.get("name") ?? ""),
+          target: String(data.get("target") ?? ""),
+          address: String(data.get("address") ?? ""),
+          taxId: String(data.get("taxId") ?? ""),
+        }),
       () => form.reset(),
     );
   };
@@ -70,6 +77,12 @@ export function OrganisationForm() {
       </Field>
       <Field label="Arrival target (minutes)">
         <input name="target" inputMode="numeric" placeholder="Leave empty if none is agreed" className={control} />
+      </Field>
+      <Field label="Billing address (for invoices)">
+        <input name="address" maxLength={200} className={control} />
+      </Field>
+      <Field label="Tax number (OIB or VAT number)">
+        <input name="taxId" maxLength={40} className={control} />
       </Field>
       {error ? <FormError>{error}</FormError> : null}
       {saved ? <p role="status" className="text-sm font-medium text-green-800">Business added.</p> : null}
@@ -231,6 +244,62 @@ export function TargetEditor({ id, minutes }: { id: string; minutes: number | nu
           placeholder="Minutes"
           className={cn(control, "h-8 w-24 text-end")}
         />
+        <Button type="submit" size="sm" disabled={pending}>
+          Save
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+          Cancel
+        </Button>
+      </span>
+      {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
+    </form>
+  );
+}
+
+/** Edits a business's billing address and tax number, which are printed on its invoices. */
+export function DetailsEditor({ id, address, taxId }: { id: string; address: string | null; taxId: string | null }) {
+  const { run, pending, error } = useAction();
+  const [editing, setEditing] = useState(false);
+  const [addressValue, setAddressValue] = useState(address ?? "");
+  const [taxValue, setTaxValue] = useState(taxId ?? "");
+
+  if (!editing) {
+    return (
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-xs text-muted-foreground">
+          {address || taxId ? (
+            <>
+              {address}
+              {address && taxId ? " · " : ""}
+              {taxId}
+            </>
+          ) : (
+            "No billing details yet"
+          )}
+        </span>
+        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label="Edit billing details">
+          Edit
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <form
+      className="flex flex-col gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        run(() => updateOrganisationDetails({ id, address: addressValue, taxId: taxValue }), () => setEditing(false));
+      }}
+    >
+      <label className="sr-only" htmlFor={`address-${id}`}>
+        Billing address
+      </label>
+      <input id={`address-${id}`} value={addressValue} onChange={(event) => setAddressValue(event.target.value)} placeholder="Billing address" maxLength={200} className={cn(control, "h-8")} />
+      <label className="sr-only" htmlFor={`tax-${id}`}>
+        Tax number
+      </label>
+      <input id={`tax-${id}`} value={taxValue} onChange={(event) => setTaxValue(event.target.value)} placeholder="OIB or VAT number" maxLength={40} className={cn(control, "h-8")} />
+      <span className="flex gap-2">
         <Button type="submit" size="sm" disabled={pending}>
           Save
         </Button>

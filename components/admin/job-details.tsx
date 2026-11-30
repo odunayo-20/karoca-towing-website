@@ -102,7 +102,13 @@ export function JobDetails({
           {job.destinationAddress ?? "Customer asked where to take it"}
         </Row>
         {job.scheduledFor ? <Row label="Scheduled for">{formatDateTime(job.scheduledFor)}</Row> : null}
-        <Row label="Payment">{job.paymentMethod === "cash" ? "Cash to the driver" : "Card to the driver"}</Row>
+        <Row label="Payment">
+          {job.organisationId
+            ? `Invoiced to ${organisationName ?? "the business customer"} (the driver collects nothing)`
+            : job.paymentMethod === "cash"
+              ? "Cash to the driver"
+              : "Card to the driver"}
+        </Row>
         {job.notes ? <Row label="Customer notes">{job.notes}</Row> : null}
         <Row label="Agreed price">{job.priceCents === null ? "Not set yet" : formatMoney(job.priceCents)}</Row>
         {job.driverName ? <Row label="Driver">{job.driverName}</Row> : null}

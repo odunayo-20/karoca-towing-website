@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel, Stat, StatusDot } from "@/components/admin/console/ui";
 import { CreateInvoiceForm } from "@/components/admin/create-invoice-form";
-import { MarkPaidButton } from "@/components/admin/mark-paid-button";
 import { PageLoading } from "@/components/admin/page-loading";
 import { buttonVariants } from "@/components/ui/button";
 import { currentTime, formatIsoDate, formatMoney } from "@/lib/admin/format";
@@ -107,7 +106,11 @@ async function AdminInvoices() {
                           <StatusDot tone="amber">Due {formatIsoDate(invoice.dueOn)}</StatusDot>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-end">{invoice.status === "open" ? <MarkPaidButton invoiceId={invoice.id} /> : null}</td>
+                      <td className="px-4 py-3 text-end">
+                        <Link href={`/admin/invoices/${invoice.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                          {invoice.status === "open" ? "Open and record payment" : "Open"}
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

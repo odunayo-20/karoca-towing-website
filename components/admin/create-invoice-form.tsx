@@ -38,7 +38,7 @@ export function CreateInvoiceForm({ organisations }: { organisations: { id: stri
     >
       <h2 className="text-lg font-bold">Create an invoice</h2>
       <p className="text-sm text-muted-foreground">
-        Bills the completed jobs with an agreed price that are not on an invoice yet, for one business customer and period.
+        Bills the completed jobs with an agreed price that are not on an invoice yet, for one business customer. A job counts in the period in which it was completed, not the day it was requested.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <FormField id="invoice-organisation" label="Business customer">

@@ -23,7 +23,7 @@ const selectClass =
 
 interface CreateJobFormProps {
   /** Staff pick the business customer; business users book for their own. */
-  organisations: { id: string; name: string }[] | null;
+  organisations: { id: string; name: string; targetArrivalMinutes: number | null }[] | null;
   /** The contract summary shown beside the form. */
   contract: { organisationName: string | null; targetArrivalMinutes: number | null };
   searchLabels: Dictionary["requestPage"]["search"];
@@ -58,6 +58,12 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
   const pickupPosition = useWatch({ control, name: "pickup.position" });
   const destinationPosition = useWatch({ control, name: "destination.position" });
   const schedule = useWatch({ control, name: "scheduledFor" });
+  const chosenId = useWatch({ control, name: "organisationId" });
+  // Staff pick the business for the job; a business user always books for their own.
+  const chosen = organisations?.find((organisation) => organisation.id === chosenId);
+  const card = organisations
+    ? { name: chosen?.name ?? null, target: chosen?.targetArrivalMinutes ?? null }
+    : { name: contract.organisationName, target: contract.targetArrivalMinutes };
 
   const submit = handleSubmit((values) => {
     setServerError(null);
@@ -190,11 +196,13 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
             className="h-64"
           />
           <section aria-label="Contract" className="flex flex-col gap-2 rounded-2xl bg-background p-4 text-sm shadow-sm">
-            <h2 className="text-base font-bold">{contract.organisationName ?? "Phone booking"}</h2>
+            <h2 className="text-base font-bold">{card.name ?? "Phone booking"}</h2>
             <p className="text-muted-foreground">
-              {contract.targetArrivalMinutes !== null
-                ? `Arrival target: ${contract.targetArrivalMinutes} min from the request.`
-                : "No arrival target is set for this customer."}
+              {card.target !== null
+                ? `Arrival target: ${card.target} min from the request.`
+                : card.name
+                  ? `No arrival target is set for ${card.name}.`
+                  : "A phone booking has no arrival target."}
             </p>
             <p className="text-muted-foreground">
               The price is agreed by the dispatch desk after the job is booked.

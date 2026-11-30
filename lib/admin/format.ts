@@ -99,3 +99,6 @@ export function zagrebLocalToDate(local: string): Date | null {
   const guess = asUtc - zagrebOffset(asUtc);
   return new Date(asUtc - zagrebOffset(guess));
 }
+
+/** Today's date in Zagreb as "YYYY-MM-DD". */
+export const zagrebToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(new Date(currentTime()));

@@ -95,11 +95,11 @@ export function PortalShell({
 }) {
   return (
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 start-0 z-40 hidden w-64 bg-ink p-4 lg:block">
+      <aside className="fixed inset-y-0 start-0 z-40 hidden w-64 bg-ink p-4 lg:block print:hidden">
         <SidebarContent user={user} page={page} />
       </aside>
 
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink px-4 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink px-4 lg:hidden print:hidden">
         <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="rounded-md">
           <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="120px" className="h-9 w-auto" />
         </Link>
@@ -108,9 +108,9 @@ export function PortalShell({
         </PortalMobileMenu>
       </header>
 
-      <main className="px-4 py-6 sm:px-6 lg:ps-72">
+      <main className="px-4 py-6 sm:px-6 lg:ps-72 print:p-0">
         <div className="mx-auto w-full max-w-[100rem]">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
             {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
           </div>

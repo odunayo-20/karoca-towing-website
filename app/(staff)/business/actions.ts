@@ -232,17 +232,65 @@ export async function createInvoice(input: z.input<typeof invoiceInput>): Promis
   return done;
 }
 
-/** Staff record that an invoice was paid. */
-export async function markInvoicePaid(id: string): Promise<ActionResult> {
+const paymentInput = z.object({
+  id: z.uuid({ error: "This invoice was not found." }),
+  paidOn: z.iso.date({ error: "Enter the day the payment arrived." }),
+  reference: z.string().trim().max(120, "Keep the reference under 120 characters."),
+});
+
+/** Writes a line in the history of every job on an invoice. */
+async function noteOnInvoiceJobs(db: NonNullable<ReturnType<typeof getDb>>, invoiceId: string, userId: string, detail: string) {
+  const lines = await db.select({ id: towRequests.id }).from(towRequests).where(eq(towRequests.invoiceId, invoiceId));
+  if (lines.length === 0) return;
+  await db.insert(jobEvents).values(lines.map((line) => ({ jobId: line.id, userId, kind: "invoice", detail })));
+}
+
+/** Staff record that an invoice was paid, with the day it arrived and an optional bank reference. */
+export async function markInvoicePaid(id: string, paidOn: string, reference: string): Promise<ActionResult> {
+  const user = await actingUser(canManageInvoices);
+  if (!user) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  const parsed = paymentInput.safeParse({ id, paidOn, reference });
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  // A payment cannot have arrived tomorrow (one day of slack for time zones).
+  if (parsed.data.paidOn > new Date(Date.now() + 86400000).toISOString().slice(0, 10)) {
+    return failed("The payment day cannot be in the future.");
+  }
+
+  const [invoice] = await db
+    .update(invoices)
+    .set({
+      status: "paid",
+      paidAt: new Date(),
+      paidOn: parsed.data.paidOn,
+      paidBy: user.id,
+      paymentReference: parsed.data.reference || null,
+    })
+    .where(and(eq(invoices.id, parsed.data.id), eq(invoices.status, "open")))
+    .returning({ id: invoices.id, number: invoices.number });
+  if (!invoice) return failed("This invoice is already paid.");
+  await noteOnInvoiceJobs(db, invoice.id, user.id, `Invoice INV-${String(invoice.number).padStart(4, "0")} paid on ${parsed.data.paidOn}`);
+  revalidatePath("/business/invoices");
+  revalidatePath("/admin", "layout");
+  return done;
+}
+
+/** Undoes a payment recorded by mistake. The undo is written into every job's history. */
+export async function markInvoiceUnpaid(id: string): Promise<ActionResult> {
   const user = await actingUser(canManageInvoices);
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
   if (!z.uuid().safeParse(id).success) return failed("This invoice was not found.");
-  await db
+
+  const [invoice] = await db
     .update(invoices)
-    .set({ status: "paid", paidAt: new Date() })
-    .where(and(eq(invoices.id, id), eq(invoices.status, "open")));
+    .set({ status: "open", paidAt: null, paidOn: null, paidBy: null, paymentReference: null })
+    .where(and(eq(invoices.id, id), eq(invoices.status, "paid")))
+    .returning({ id: invoices.id, number: invoices.number });
+  if (!invoice) return failed("This invoice is not marked paid.");
+  await noteOnInvoiceJobs(db, invoice.id, user.id, `Payment of invoice INV-${String(invoice.number).padStart(4, "0")} was undone`);
   revalidatePath("/business/invoices");
   revalidatePath("/admin", "layout");
   return done;

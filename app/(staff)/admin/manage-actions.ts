@@ -25,6 +25,8 @@ const refresh = () => revalidatePath("/admin", "layout");
 const organisationInput = z.object({
   name: z.string().trim().min(2, "Enter the company name.").max(120),
   target: z.string().trim(),
+  address: z.string().trim().max(200).optional(),
+  taxId: z.string().trim().max(40).optional(),
 });
 
 /** Adds a business customer. The arrival target is the number of minutes agreed with them. */
@@ -38,13 +40,39 @@ export async function createOrganisation(input: z.input<typeof organisationInput
   let target: number | null = null;
   if (parsed.data.target) {
     target = Number(parsed.data.target);
-    if (!Number.isInteger(target) || target < 1 || target > 1440) return failed("The arrival target is a number of minutes.");
+    if (!Number.isInteger(target) || target < 1 || target > 1440) return failed("Enter a whole number of minutes, from 1 to 1440.");
   }
   try {
-    await db.insert(organisations).values({ name: parsed.data.name, targetArrivalMinutes: target });
+    await db.insert(organisations).values({
+      name: parsed.data.name,
+      targetArrivalMinutes: target,
+      address: parsed.data.address || null,
+      taxId: parsed.data.taxId || null,
+    });
   } catch {
     return failed("A business with this name already exists.");
   }
+  refresh();
+  return done;
+}
+
+const detailsInput = z.object({
+  id: z.uuid(),
+  address: z.string().trim().max(200, "Keep the address under 200 characters."),
+  taxId: z.string().trim().max(40, "Keep the tax number under 40 characters."),
+});
+
+/** Sets a business's billing address and tax number (OIB or VAT number), printed on its invoices. */
+export async function updateOrganisationDetails(input: z.input<typeof detailsInput>): Promise<ActionResult> {
+  if (!(await staffAdmin())) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  const parsed = detailsInput.safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  await db
+    .update(organisations)
+    .set({ address: parsed.data.address || null, taxId: parsed.data.taxId || null })
+    .where(eq(organisations.id, parsed.data.id));
   refresh();
   return done;
 }
@@ -59,7 +87,7 @@ export async function updateOrganisationTarget(id: string, target: string): Prom
   let minutes: number | null = null;
   if (target.trim()) {
     minutes = Number(target.trim());
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return failed("The arrival target is a number of minutes.");
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return failed("Enter a whole number of minutes, from 1 to 1440.");
   }
   await db.update(organisations).set({ targetArrivalMinutes: minutes }).where(eq(organisations.id, id));
   refresh();

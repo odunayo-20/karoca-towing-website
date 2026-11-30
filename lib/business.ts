@@ -34,6 +34,14 @@ interface LegalEntity {
   vatRegistered: boolean;
 }
 
+/** How VAT appears on invoices. */
+interface InvoiceVat {
+  /** Percentage, for example the standard rate. */
+  ratePercent: number;
+  /** True when the prices staff enter already contain VAT. */
+  pricesIncludeVat: boolean;
+}
+
 interface Business {
   /** Trading name shown across the site. */
   name: string;
@@ -55,6 +63,8 @@ interface Business {
   googleReviewsUrl: string | null;
   /** Drivers take card payments on site. Until true, the request flow offers cash only. */
   cardOnSite: boolean;
+  /** VAT on invoices; null until the accountant confirms it (see the value below). */
+  invoiceVat: InvoiceVat | null;
 }
 
 export const business: Business = {
@@ -70,6 +80,12 @@ export const business: Business = {
   phone: { display: "+385 91 221 2599", href: "tel:+385912212599" },
   email: null,
   address: { street: "Murvica 57", postalCode: "23000", city: "Murvica" },
+  /**
+   * STILL TO CONFIRM with the accountant: the VAT rate and whether the prices
+   * entered for jobs include VAT. The business is VAT-registered, so invoices
+   * cannot be printed until this is set.
+   */
+  invoiceVat: null,
   openAllHours: false,
   hakPartner: true,
   whatsapp: true,

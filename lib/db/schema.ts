@@ -27,6 +27,9 @@ export const organisations = pgTable("organisations", {
   name: text("name").notNull().unique(),
   /** Contract target in minutes from request to arrival; null until agreed. */
   targetArrivalMinutes: integer("target_arrival_minutes"),
+  /** Billing address and tax number (OIB or VAT number), printed on invoices. */
+  address: text("address"),
+  taxId: text("tax_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -65,7 +68,13 @@ export const invoices = pgTable("invoices", {
   periodEnd: date("period_end", { mode: "string" }).notNull(),
   dueOn: date("due_on", { mode: "string" }).notNull(),
   status: invoiceStatusEnum("status").notNull().default("open"),
+  /** When staff recorded the payment. */
   paidAt: timestamp("paid_at", { withTimezone: true }),
+  /** The day the money arrived, as entered by staff. */
+  paidOn: date("paid_on", { mode: "string" }),
+  paidBy: uuid("paid_by").references(() => users.id),
+  /** Bank reference or note about the payment. */
+  paymentReference: text("payment_reference"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

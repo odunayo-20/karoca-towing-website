@@ -172,11 +172,11 @@ export function ConsoleShell({
 }) {
   return (
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 start-0 z-40 hidden w-60 bg-ink p-4 lg:block">
+      <aside className="fixed inset-y-0 start-0 z-40 hidden w-60 bg-ink p-4 lg:block print:hidden">
         <Sidebar user={user} page={page} />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur lg:ps-64">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur lg:ps-64 print:hidden">
         <div className="flex items-center gap-3 lg:hidden">
           <PortalMobileMenu triggerTone="light">
             <Sidebar user={user} page={page} />
@@ -201,9 +201,9 @@ export function ConsoleShell({
         </div>
       </header>
 
-      <main className="px-4 py-6 sm:px-6 lg:ps-66">
+      <main className="px-4 py-6 sm:px-6 lg:ps-66 print:p-0">
         <div className="mx-auto w-full max-w-[96rem]">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 print:hidden">
             <div>
               <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
               {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}

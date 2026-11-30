@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { PageLoading } from "@/components/admin/page-loading";
 import { PortalShell } from "@/components/admin/portal-shell";
 import { CreateInvoiceForm } from "@/components/admin/create-invoice-form";
-import { MarkPaidButton } from "@/components/admin/mark-paid-button";
 import { Pill } from "@/components/admin/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { currentTime, formatIsoDate, formatMoney } from "@/lib/admin/format";
@@ -113,9 +112,6 @@ async function InvoicesPageContent() {
                         <Pill tone="amber">Due {formatIsoDate(invoice.dueOn)}</Pill>
                       )}
                     </td>
-                    {manage ? (
-                      <td className="px-4 py-3">{invoice.status === "open" ? <MarkPaidButton invoiceId={invoice.id} /> : null}</td>
-                    ) : null}
                   </tr>
                 ))}
               </tbody>

@@ -1,4 +1,4 @@
-import { OrganisationForm, TargetEditor } from "@/components/admin/console/manage-forms";
+import { DetailsEditor, OrganisationForm, TargetEditor } from "@/components/admin/console/manage-forms";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel } from "@/components/admin/console/ui";
 import { PageLoading } from "@/components/admin/page-loading";
@@ -54,6 +54,11 @@ async function Businesses() {
                     <tr key={row.id} className="border-b border-border last:border-0 hover:bg-muted/50">
                       <th scope="row" className="px-4 py-3 text-start font-semibold">
                         {row.name}
+                        {admin ? (
+                          <div className="mt-1 max-w-72 font-normal">
+                            <DetailsEditor id={row.id} address={row.address} taxId={row.taxId} />
+                          </div>
+                        ) : null}
                       </th>
                       <td className="px-4 py-3 text-end tabular-nums">{row.users}</td>
                       <td className="px-4 py-3 text-end tabular-nums">{row.jobs30d}</td>
