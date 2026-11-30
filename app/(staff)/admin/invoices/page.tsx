@@ -19,7 +19,7 @@ const sixMonths = 183 * 24 * 60 * 60 * 1000;
 
 export default function AdminInvoicesPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="table">
       <AdminInvoices />
     </PageLoading>
   );

@@ -13,7 +13,7 @@ export const metadata = { title: "Team" };
 
 export default function TeamPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="table">
       <Team />
     </PageLoading>
   );

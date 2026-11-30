@@ -10,7 +10,7 @@ export const metadata = { title: "Businesses" };
 
 export default function BusinessesPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="table">
       <Businesses />
     </PageLoading>
   );

@@ -20,7 +20,7 @@ export const metadata = { title: "Invoice" };
 
 export default function AdminInvoicePage({ params }: PageProps<"/admin/invoices/[id]">) {
   return (
-    <PageLoading>
+    <PageLoading layout="table">
       <AdminInvoice params={params} />
     </PageLoading>
   );

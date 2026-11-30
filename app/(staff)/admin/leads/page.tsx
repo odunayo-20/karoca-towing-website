@@ -9,7 +9,7 @@ export const metadata = { title: "Demo requests" };
 
 export default function LeadsPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="table">
       <Leads />
     </PageLoading>
   );

@@ -25,7 +25,7 @@ const accent = {
 
 export default function DispatchBoardPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="board">
       <DispatchBoard />
     </PageLoading>
   );

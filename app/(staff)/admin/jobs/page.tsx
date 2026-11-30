@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import Link from "next/link";
-import { Suspense } from "react";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel, StatusDot } from "@/components/admin/console/ui";
@@ -26,9 +26,9 @@ export const metadata = { title: "Jobs" };
 
 export default function AdminJobsPage({ searchParams }: PageProps<"/admin/jobs">) {
   return (
-    <Suspense fallback={<p className="p-6 text-muted-foreground">Loading jobs…</p>}>
+    <PageLoading layout="table">
       <AdminJobs searchParams={searchParams} />
-    </Suspense>
+    </PageLoading>
   );
 }
 

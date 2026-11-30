@@ -18,7 +18,7 @@ export const metadata = { title: "Overview" };
 
 export default function AdminOverviewPage() {
   return (
-    <PageLoading>
+    <PageLoading layout="overview">
       <AdminOverview />
     </PageLoading>
   );
