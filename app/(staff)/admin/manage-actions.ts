@@ -49,6 +49,23 @@ export async function createOrganisation(input: z.input<typeof organisationInput
   return done;
 }
 
+/** Sets, changes or clears (empty text) the arrival target agreed with a business. */
+export async function updateOrganisationTarget(id: string, target: string): Promise<ActionResult> {
+  if (!(await staffAdmin())) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  if (!z.uuid().safeParse(id).success) return failed("This business was not found.");
+
+  let minutes: number | null = null;
+  if (target.trim()) {
+    minutes = Number(target.trim());
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return failed("The arrival target is a number of minutes.");
+  }
+  await db.update(organisations).set({ targetArrivalMinutes: minutes }).where(eq(organisations.id, id));
+  refresh();
+  return done;
+}
+
 const userInput = z.object({
   name: z.string().trim().min(2, "Enter the person's name.").max(100),
   email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),

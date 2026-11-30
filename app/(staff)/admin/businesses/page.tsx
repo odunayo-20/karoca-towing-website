@@ -1,4 +1,4 @@
-import { OrganisationForm } from "@/components/admin/console/manage-forms";
+import { OrganisationForm, TargetEditor } from "@/components/admin/console/manage-forms";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel } from "@/components/admin/console/ui";
 import { PageLoading } from "@/components/admin/page-loading";
@@ -58,7 +58,9 @@ async function Businesses() {
                       <td className="px-4 py-3 text-end tabular-nums">{row.users}</td>
                       <td className="px-4 py-3 text-end tabular-nums">{row.jobs30d}</td>
                       <td className="px-4 py-3 text-end tabular-nums">
-                        {row.targetArrivalMinutes === null ? (
+                        {admin ? (
+                          <TargetEditor id={row.id} minutes={row.targetArrivalMinutes} />
+                        ) : row.targetArrivalMinutes === null ? (
                           <span className="text-muted-foreground">None</span>
                         ) : (
                           `${row.targetArrivalMinutes} min`

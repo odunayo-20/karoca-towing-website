@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { locales } from "@/lib/i18n/config";
 import { requiredPhone } from "@/lib/forms/fields";
 import { situations, vehicleTypes } from "@/lib/tow-request/options";
 
@@ -13,6 +14,14 @@ const text = (max: number) => z.string().trim().max(max, { error: `Keep this und
 export const jobFormSchema = z.object({
   customerName: z.string().trim().min(2, { error: "Enter the customer's name." }).max(100),
   customerPhone: requiredPhone("Enter a phone number the driver can call."),
+  /** Optional: with it, the customer gets emails with a link to follow the job. */
+  customerEmail: z
+    .string()
+    .trim()
+    .max(160)
+    .refine((value) => value === "" || z.email().safeParse(value).success, { error: "Enter a valid email address." }),
+  /** The language of the customer's emails and status page. */
+  locale: z.enum(locales),
   claimReference: text(60),
   costCentre: text(40),
   plate: text(15),

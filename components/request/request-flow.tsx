@@ -86,12 +86,12 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
     name: ["pickup.position", "destination.kind", "destination.position"],
   });
 
-  const [confirmation, setConfirmation] = useState<{ reference: number; phone: string } | null>(null);
+  const [confirmation, setConfirmation] = useState<{ id: string; reference: number; phone: string } | null>(null);
   const { serverError, pending, honeypotRef, submit } = useFormSubmission<TowRequestInput>(
     async (fields, signals) => {
       const result = await submitTowRequest({ fields, locale, ...signals });
       if (!result.ok) return result;
-      setConfirmation({ reference: result.reference, phone: fields.contact.phone });
+      setConfirmation({ id: result.id, reference: result.reference, phone: fields.contact.phone });
       return { ok: true };
     },
     clearDraft,
@@ -130,6 +130,7 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
         labels={labels.success}
         callLabel={callLabel}
         reference={confirmation.reference}
+        trackHref={confirmation.reference > 0 ? `/${locale}/request/${confirmation.id}` : null}
         phone={confirmation.phone}
         onNewRequest={() => {
           onStartOver();

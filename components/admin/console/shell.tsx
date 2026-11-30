@@ -15,6 +15,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { signOut } from "@/app/(staff)/sign-in/actions";
+import { WaitingAlert } from "@/components/admin/console/waiting-alert";
 import { PortalMobileMenu } from "@/components/admin/portal-mobile-menu";
 import { Button } from "@/components/ui/button";
 import { waitingJobs } from "@/lib/admin/stats";
@@ -39,6 +40,11 @@ interface NavItem {
   /** Only administrators see it. */
   adminOnly?: boolean;
   badge?: number;
+}
+
+/** Reads the waiting count on the server so the alert starts from the right number. */
+async function AlertSlot() {
+  return <WaitingAlert initial={await waitingJobs()} />;
 }
 
 const initials = (name: string) =>
@@ -131,10 +137,10 @@ function Sidebar({ user, page }: { user: SessionUser; page: ConsolePage }) {
         >
           {initials(user.name)}
         </span>
-        <p className="min-w-0 flex-1 leading-tight">
+        <Link href="/account" className="min-w-0 flex-1 rounded-md leading-tight hover:text-primary" title="Your account and password">
           <span className="block truncate text-sm font-medium">{user.name}</span>
-          <span className="block text-xs text-ink-muted capitalize">{user.role}</span>
-        </p>
+          <span className="block text-xs text-ink-muted capitalize">{user.role} · Account</span>
+        </Link>
         <form action={signOut}>
           <Button type="submit" variant="inverse" size="icon-lg" aria-label="Sign out">
             <LogOut aria-hidden="true" />
@@ -177,7 +183,8 @@ export function ConsoleShell({
           </PortalMobileMenu>
           <span className="text-sm font-semibold">{business.name}</span>
         </div>
-        <form action="/admin/jobs" role="search" className="relative ms-auto hidden w-full max-w-sm sm:block">
+        <div className="ms-auto flex items-center gap-2">
+        <form action="/admin/jobs" role="search" className="relative hidden w-full max-w-sm sm:block">
           <label htmlFor="global-search" className="sr-only">
             Search jobs by number, name, phone, plate or address
           </label>
@@ -190,6 +197,8 @@ export function ConsoleShell({
             className="h-9 w-full rounded-lg border border-input bg-muted/60 ps-9 pe-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
           />
         </form>
+          <AlertSlot />
+        </div>
       </header>
 
       <main className="px-4 py-6 sm:px-6 lg:ps-66">

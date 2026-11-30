@@ -6,6 +6,7 @@ import { business } from "@/lib/business";
 import { getDb } from "@/lib/db/client";
 import { towRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
+import { notifyCustomer } from "@/lib/tow-request/notify";
 import type { BotSignals } from "@/lib/forms/result";
 import { isOverRateLimit, looksLikeBot } from "@/lib/forms/spam-guard";
 import { isLocale } from "@/lib/i18n/config";
@@ -75,6 +76,16 @@ export async function submitTowRequest(
         .update(towRequests)
         .set({ notifiedAt: new Date() })
         .where(eq(towRequests.id, row.id));
+
+      // Best effort: the request is saved and the business knows, so a failed
+      // confirmation email must not make the customer think it was not sent.
+      await notifyCustomer({
+        id: row.id,
+        reference: row.reference,
+        locale,
+        customerEmail: request.contact.email || null,
+        status: "new",
+      });
     }
 
     return { ok: true, id: row.id, reference: row.reference };

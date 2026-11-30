@@ -13,10 +13,11 @@ import {
   type ActionResult,
 } from "@/lib/admin/action-result";
 import { formatMoney } from "@/lib/admin/format";
-import { nextStatus, statusLabels } from "@/lib/admin/options";
+import { jobStatuses, nextStatus, statusLabels, type JobStatus } from "@/lib/admin/options";
 import { actingUser, canEditJobs, isStaff } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
 import { jobEvents, towRequests } from "@/lib/db/schema";
+import { notifyCustomer } from "@/lib/tow-request/notify";
 
 const jobId = z.uuid();
 
@@ -25,21 +26,28 @@ const staffEditor = async () => actingUser((user) => isStaff(user) && canEditJob
 
 const refresh = () => revalidatePath("/admin", "layout");
 
-/** Moves a job to its next step: assigned, on the way, arrived, complete. */
-export async function advanceJob(id: string): Promise<ActionResult> {
-  const user = await staffEditor();
-  if (!user) return notAllowed;
-  const db = getDb();
-  if (!db) return databaseUnavailable;
-  if (!jobId.safeParse(id).success) return failed("This job was not found.");
+type Db = NonNullable<ReturnType<typeof getDb>>;
+type Job = typeof towRequests.$inferSelect;
 
+/** Emails the customer about the job's current status, and notes it in the history. */
+async function emailCustomer(db: Db, id: string, userId: string) {
   const [job] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
-  if (!job) return failed("This job was not found.");
-  const next = nextStatus[job.status];
-  if (!next) return failed("This job is already finished.");
+  if (!job) return;
+  const result = await notifyCustomer(job);
+  if (result === "skipped") return;
+  await db.insert(jobEvents).values({
+    jobId: id,
+    userId,
+    kind: "email",
+    detail: result === "sent" ? `Emailed the customer: ${statusLabels[job.status]}` : "The customer could not be emailed",
+  });
+}
 
+/** One step forward. Fails if somebody else changed the job in the meantime. */
+async function stepForward(db: Db, userId: string, job: Job): Promise<{ job: Job } | { error: string }> {
+  const next = nextStatus[job.status];
+  if (!next) return { error: "This job is already finished." };
   const now = new Date();
-  // Only moves if nobody else changed the job in the meantime.
   const moved = await db
     .update(towRequests)
     .set({
@@ -47,16 +55,53 @@ export async function advanceJob(id: string): Promise<ActionResult> {
       ...(next === "arrived" ? { arrivedAt: now } : {}),
       ...(next === "completed" ? { completedAt: now } : {}),
     })
-    .where(and(eq(towRequests.id, id), eq(towRequests.status, job.status)))
+    .where(and(eq(towRequests.id, job.id), eq(towRequests.status, job.status)))
     .returning({ id: towRequests.id });
-  if (moved.length === 0) return failed("Someone else just changed this job. Refreshed.");
-
+  if (moved.length === 0) return { error: "Someone else just changed this job. Refreshed." };
   await db.insert(jobEvents).values({
-    jobId: id,
-    userId: user.id,
+    jobId: job.id,
+    userId,
     kind: "status",
     detail: `${statusLabels[job.status]} → ${statusLabels[next]}`,
   });
+  return { job: { ...job, status: next } };
+}
+
+/** Moves a job to its next step: assigned, on the way, arrived, complete. */
+export async function advanceJob(id: string): Promise<ActionResult> {
+  return moveJob(id, null);
+}
+
+/**
+ * Moves a job forward one step, or several steps up to `target` (dragging a card
+ * across columns). Every step is recorded; the customer is emailed once, about
+ * the final status. Jobs never move backwards.
+ */
+export async function moveJob(id: string, target: JobStatus | null): Promise<ActionResult> {
+  const user = await staffEditor();
+  if (!user) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  if (!jobId.safeParse(id).success) return failed("This job was not found.");
+
+  const [found] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
+  if (!found) return failed("This job was not found.");
+  let job = found;
+  const goal = target ?? nextStatus[job.status];
+  if (!goal || job.status === "completed" || job.status === "cancelled") return failed("This job is already finished.");
+  if (goal === "cancelled" || jobStatuses.indexOf(goal) <= jobStatuses.indexOf(job.status)) {
+    return failed("A job can only move forward.");
+  }
+
+  while (job.status !== goal) {
+    const result = await stepForward(db, user.id, job);
+    if ("error" in result) {
+      refresh();
+      return failed(result.error);
+    }
+    job = result.job;
+  }
+  await emailCustomer(db, id, user.id);
   refresh();
   return done;
 }
@@ -86,6 +131,7 @@ export async function cancelJob(id: string, reason: string): Promise<ActionResul
     kind: "status",
     detail: `Cancelled: ${parsed.data.reason}`,
   });
+  await emailCustomer(db, id, user.id);
   refresh();
   return done;
 }

@@ -479,6 +479,29 @@ const hr: Dictionary = {
       text: "Broj vašeg zahtjeva je #{reference}. Nazvat ćemo vas na {phone}.",
       urgent: "Ako je hitno ili ste u opasnosti, nazovite nas odmah.",
       newRequest: "Započni novi zahtjev",
+      track: "Pratite svoj zahtjev",
+    },
+    tracking: {
+      title: "Vaš zahtjev #{reference}",
+      autoUpdate: "Ova se stranica osvježava sama.",
+      callPrompt: "Imate pitanje ili se nešto promijenilo? Nazovite nas.",
+      emailLink: "Pratite svoj zahtjev:",
+      emailCall: "Pitanja? Nazovite nas:",
+      labels: {
+        pickup: "Preuzimanje",
+        vehicle: "Vozilo",
+        driver: "Vozač",
+        price: "Dogovorena cijena",
+        requested: "Zatraženo",
+      },
+      statuses: {
+        new: { title: "Zahtjev je zaprimljen", text: "Zaprimili smo vaš zahtjev. Nazvat ćemo vas da potvrdimo cijenu." },
+        assigned: { title: "Vozač je dodijeljen", text: "Vašem je zahtjevu dodijeljen vozač." },
+        en_route: { title: "Vozač je na putu", text: "Vaš je vozač na putu do vas." },
+        arrived: { title: "Vozač je stigao", text: "Vaš je vozač stigao na mjesto preuzimanja." },
+        completed: { title: "Posao je završen", text: "Posao je završen. Hvala što ste odabrali nas." },
+        cancelled: { title: "Zahtjev je otkazan", text: "Ovaj je zahtjev otkazan. Ako vam je i dalje potrebna pomoć, nazovite nas." },
+      },
     },
     errors: {
       pickupRequired: "Unesite gdje se vozilo nalazi.",
@@ -504,6 +527,31 @@ const hr: Dictionary = {
         title: "Tko je odgovoran",
         paragraphs: [
           "Za osobne podatke koji se obrađuju na ovoj web stranici odgovoran je {name}, {city}, Hrvatska. Možete nas kontaktirati telefonom na {phone}.",
+        ],
+      },
+      {
+        title: "Online zahtjev za vuču",
+        paragraphs: [
+          "Kada pošaljete zahtjev za vuču, primamo i pohranjujemo vaše ime, broj telefona, adresu e-pošte (ako je navedete), adresu i položaj preuzimanja na karti, vozilo i što se dogodilo, odredište, vaše napomene i jezik stranice. Podaci se spremaju u bazu podataka (Neon), a o zahtjevu nas e-poštom obavještava Resend. Koristimo ih da vas nazovemo, pošaljemo pomoć i vodimo evidenciju posla. Pravna je osnova vaš zahtjev (čl. 6. st. 1. t. b GDPR-a) i naša zakonska obveza vođenja računovodstvenih evidencija (čl. 6. st. 1. t. c GDPR-a). Zahtjev čuvamo onoliko koliko to traže posao te naše računovodstvene i zakonske obveze.",
+          "Ako dodirnete „Koristi moju lokaciju”, položaj se utvrđuje na vašem uređaju i sprema uz zahtjev samo ako ga pošaljete. Kada pomičete kartu ili upisujete adresu, tekst ili položaj šalju se našem poslužitelju, koji od usluge adresa Photon (komoot) traži pronalazak mjesta. Photon ne prima vašu IP adresu.",
+        ],
+      },
+      {
+        title: "E-poruke o vašem zahtjevu",
+        paragraphs: [
+          "Ako navedete adresu e-pošte, šaljemo vam potvrdu i poruku svaki put kada se promijeni status vašeg zahtjeva, s poveznicom na stranicu koja prikazuje status. Te se poruke šalju putem usluge Resend. Poveznica sadrži dugačak nasumični kôd i svatko tko je ima može otvoriti stranicu pa je nemojte dijeliti.",
+        ],
+      },
+      {
+        title: "Karte",
+        paragraphs: [
+          "Karte se prikazuju pomoću MapLibrea, s pločicama karte iz OpenFreeMapa. Vaš preglednik učitava pločice izravno s OpenFreeMapa, koji stoga prima vašu IP adresu i područje koje gledate. Karte se učitavaju samo na stranicama koje ih prikazuju.",
+        ],
+      },
+      {
+        title: "Računi osoblja i poslovnih korisnika",
+        paragraphs: [
+          "Naše osoblje i poslovni korisnici prijavljuju se u privatna područja. Pohranjujemo ime, adresu e-pošte, hashiranu lozinku (nikada samu lozinku), tvrtku te tko je što promijenio na poslu. Prijava postavlja jedan kolačić koji vas drži prijavljenima do 7 dana; potreban je da bi prijava radila. Radi ograničavanja pogađanja lozinki nekoliko se minuta čuva zapis o pokušajima prijave, napravljen od jednosmjernog kôda vaše IP adrese i e-pošte.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const hr: Dictionary = {
       {
         title: "Kolačići",
         paragraphs: [
-          "Ova web stranica ne koristi kolačiće.",
+          "Ova web stranica ne koristi kolačiće za posjetitelje. Samo privatna područja za osoblje i poslovne korisnike postavljaju jedan kolačić koji vas drži prijavljenima.",
         ],
       },
       {

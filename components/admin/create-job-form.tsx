@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { situationLabels, vehicleLabels } from "@/lib/admin/format";
 import { jobFormSchema, type JobFormInput } from "@/lib/admin/job-schema";
+import { localeNames, locales } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { situations, vehicleTypes } from "@/lib/tow-request/options";
 
@@ -38,6 +39,8 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
     defaultValues: {
       customerName: "",
       customerPhone: "",
+      customerEmail: "",
+      locale: "hr",
       claimReference: "",
       costCentre: "",
       plate: "",
@@ -85,6 +88,21 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
             <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">Customer and claim</legend>
             {field("customerName", "Customer name")}
             {field("customerPhone", "Mobile number", { type: "tel", inputMode: "tel" })}
+            {field("customerEmail", "Customer email", { optional: true, type: "email" })}
+            <FormField
+              id="locale"
+              label="Customer's language"
+              hint="Used for the emails and the page where the customer follows the job"
+              error={errors.locale?.message}
+            >
+              <select {...fieldAria("locale", Boolean(errors.locale), true)} {...register("locale")} className={selectClass}>
+                {locales.map((code) => (
+                  <option key={code} value={code}>
+                    {localeNames[code]}
+                  </option>
+                ))}
+              </select>
+            </FormField>
             {organisations ? (
               <FormField id="organisationId" label="Business customer" optionalLabel="leave empty for a phone booking">
                 <select id="organisationId" {...register("organisationId")} className={selectClass}>

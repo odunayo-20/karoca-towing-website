@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import "../globals.css";
 
@@ -75,9 +76,14 @@ export default async function LocaleLayout({
           <QueryProvider>{children}</QueryProvider>
         </main>
         <SiteFooter locale={lang} dictionary={dictionary} />
-        <MobileCallBar label={dictionary.hero.callCta} />
+        {/* These read the current path, which pages with a changing address (the request status page) only know per request. */}
+        <Suspense fallback={null}>
+          <MobileCallBar label={dictionary.hero.callCta} />
+        </Suspense>
         <LocalBusinessJsonLd locale={lang} dictionary={dictionary} />
-        <ContactTracking />
+        <Suspense fallback={null}>
+          <ContactTracking />
+        </Suspense>
         <Analytics />
         <SpeedInsights />
       </body>

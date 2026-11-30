@@ -62,12 +62,12 @@ function SidebarContent({ user, page }: { user: SessionUser; page: PortalPage })
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 border-t border-ink-foreground/10 pt-4">
-        <p className="leading-tight">
+        <Link href="/account" className="rounded-md leading-tight hover:text-primary" title="Your account and password">
           <span className="block font-semibold">{user.name}</span>
           <span className="block text-xs text-ink-muted">
-            {user.organisationName ?? "Staff"} · {user.role}
+            {user.organisationName ?? "Staff"} · {user.role} · Account
           </span>
-        </p>
+        </Link>
         <form action={signOut}>
           <Button type="submit" variant="inverse" size="touch" className="w-full">
             <LogOut aria-hidden="true" />

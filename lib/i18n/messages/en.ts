@@ -479,6 +479,29 @@ const en: Dictionary = {
       text: "Your request number is #{reference}. We will call you back on {phone}.",
       urgent: "If it is urgent or you are in danger, call us now.",
       newRequest: "Start a new request",
+      track: "Follow your request",
+    },
+    tracking: {
+      title: "Your request #{reference}",
+      autoUpdate: "This page updates by itself.",
+      callPrompt: "Questions, or has something changed? Call us.",
+      emailLink: "Follow your request:",
+      emailCall: "Questions? Call us:",
+      labels: {
+        pickup: "Pickup",
+        vehicle: "Vehicle",
+        driver: "Driver",
+        price: "Agreed price",
+        requested: "Requested",
+      },
+      statuses: {
+        new: { title: "Request received", text: "We have your request. We will call you back to confirm the price." },
+        assigned: { title: "Driver assigned", text: "A driver has been assigned to your request." },
+        en_route: { title: "Driver on the way", text: "Your driver is on the way to you." },
+        arrived: { title: "Driver has arrived", text: "Your driver has arrived at the pickup location." },
+        completed: { title: "Job complete", text: "The job is complete. Thank you for choosing us." },
+        cancelled: { title: "Request cancelled", text: "This request has been cancelled. If you still need help, call us." },
+      },
     },
     errors: {
       pickupRequired: "Please enter where the vehicle is.",
@@ -504,6 +527,31 @@ const en: Dictionary = {
         title: "Who is responsible",
         paragraphs: [
           "{name}, {city}, Croatia, is responsible for the personal data processed on this website. You can reach us by phone at {phone}.",
+        ],
+      },
+      {
+        title: "Online tow request",
+        paragraphs: [
+          "When you send a tow request, we receive and store your name, phone number, email address (if you give it), the pickup address and map position, the vehicle and what happened, the destination, your notes and the language of the page. They are saved in a database (Neon) and we are told by email through Resend. We use them to call you back, send help and keep a record of the job. The legal basis is your request (Art. 6(1)(b) GDPR) and our legal duty to keep accounting records (Art. 6(1)(c) GDPR). We keep a request as long as the job and our accounting and legal duties require.",
+          "If you tap “Use my location”, your position is found on your device and is saved with your request only if you send it. When you move the map or type an address, the text or position is sent to our server, which asks the Photon address service (komoot) to find places. Photon does not receive your IP address.",
+        ],
+      },
+      {
+        title: "Emails about your request",
+        paragraphs: [
+          "If you give an email address, we send you a confirmation and a message each time the status of your request changes, with a link to a page that shows its status. These emails are sent through Resend. The link contains a long random code and anyone who has the link can open the page, so do not share it.",
+        ],
+      },
+      {
+        title: "Maps",
+        paragraphs: [
+          "Maps are shown with MapLibre, using map tiles from OpenFreeMap. Your browser loads the tiles directly from OpenFreeMap, which therefore receives your IP address and the area you look at. Maps load only on pages that show a map.",
+        ],
+      },
+      {
+        title: "Staff and business accounts",
+        paragraphs: [
+          "Our staff and business customers sign in to private areas. We store name, email address, a hashed password (never the password itself), the company, and who changed what on a job. Signing in sets one cookie that keeps you signed in for up to 7 days; it is needed for the sign-in to work. To limit password guessing, a record of sign-in attempts, made from a one-way code of your IP address and email, is kept for a few minutes.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const en: Dictionary = {
       {
         title: "Cookies",
         paragraphs: [
-          "This website does not use cookies.",
+          "This website does not use cookies for visitors. Only the private staff and business areas set one cookie that keeps you signed in.",
         ],
       },
       {

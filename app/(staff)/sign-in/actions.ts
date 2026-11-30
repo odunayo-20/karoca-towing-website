@@ -9,7 +9,8 @@ import { verifyPassword } from "@/lib/auth/password";
 import { endSession, startSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
-import { isOverRateLimit } from "@/lib/forms/spam-guard";
+import { clientIp } from "@/lib/forms/spam-guard";
+import { isRateLimitedDb } from "@/lib/rate-limit-db";
 
 export interface SignInState {
   error: string | null;
@@ -22,15 +23,25 @@ const credentials = z.object({
 
 /** Signs in with email and password. The same message is used for every failure to match. */
 export async function signIn(_state: SignInState, formData: FormData): Promise<SignInState> {
-  if (await isOverRateLimit("sign-in")) {
-    return { error: "Too many attempts. Wait a few minutes and try again." };
-  }
   const parsed = credentials.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
   });
   const db = getDb();
   if (!db) return { error: "Sign-in is not available right now." };
+
+  // Limits are kept in the database, so restarting the server does not reset them.
+  // One counter per address and email slows guessing one account; one per address
+  // slows trying many accounts.
+  const ip = await clientIp();
+  const window = 15 * 60 * 1000;
+  const email = parsed.success ? parsed.data.email : "invalid";
+  if (
+    (await isRateLimitedDb(`sign-in:${ip}:${email}`, { limit: 8, windowMs: window })) ||
+    (await isRateLimitedDb(`sign-in-ip:${ip}`, { limit: 30, windowMs: window }))
+  ) {
+    return { error: "Too many attempts. Wait a few minutes and try again." };
+  }
 
   const wrong = { error: "The email or password is not right." };
   if (!parsed.success) return wrong;

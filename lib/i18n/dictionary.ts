@@ -1,3 +1,4 @@
+import type { JobStatus } from "@/lib/admin/options";
 import type { BookingFieldError } from "@/lib/booking/schema";
 import type { ServiceKey } from "@/lib/business";
 import type { GalleryCategory, GalleryPhotoId } from "@/lib/gallery";
@@ -288,6 +289,19 @@ export interface Dictionary {
       text: string;
       urgent: string;
       newRequest: string;
+      /** Link to the customer's status page. */
+      track: string;
+    };
+    /** The customer's status page, and the wording of the emails sent about a request. */
+    tracking: {
+      /** Contains `{reference}`. */
+      title: string;
+      autoUpdate: string;
+      callPrompt: string;
+      emailLink: string;
+      emailCall: string;
+      labels: { pickup: string; vehicle: string; driver: string; price: string; requested: string };
+      statuses: Record<JobStatus, { title: string; text: string }>;
     };
     errors: Record<TowRequestFieldError, string>;
   };

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { AdvanceButton } from "@/components/admin/console/advance-button";
+import { BoardColumn, DraggableCard } from "@/components/admin/console/board-dnd";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { PageLoading } from "@/components/admin/page-loading";
 import { currentTime, minutesBetween, situationLabels, statusTone, vehicleLabels } from "@/lib/admin/format";
@@ -48,7 +49,7 @@ async function DispatchBoard() {
       user={user}
       page="board"
       title="Dispatch board"
-      description="Every open job by stage. Move a job on from its card."
+      description="Every open job by stage. Drag a card to a later column, or use the button on it."
       actions={<AutoRefresh />}
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -58,7 +59,7 @@ async function DispatchBoard() {
             .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
           const action = nextStatusActions[status];
           return (
-            <section key={status} aria-labelledby={`col-${status}`} className="flex flex-col gap-3 rounded-xl bg-muted/70 p-3">
+            <BoardColumn key={status} status={status} labelledBy={`col-${status}`} className="flex flex-col gap-3 rounded-xl bg-muted/70 p-3">
               <h2 id={`col-${status}`} className="flex items-center gap-2 px-1 text-sm font-semibold">
                 <span aria-hidden="true" className={cn("size-2 rounded-full", accent[statusTone[status]])} />
                 {statusLabels[status]}
@@ -76,7 +77,13 @@ async function DispatchBoard() {
                     const org = job.organisationId ? orgById.get(job.organisationId) : undefined;
                     const late = isLate(job, org?.targetArrivalMinutes ?? null, now);
                     return (
-                      <li key={job.id} className={cn("flex flex-col gap-2 rounded-lg border bg-background p-3", late ? "border-destructive/50" : "border-border")}>
+                      <DraggableCard
+                        key={job.id}
+                        id={job.id}
+                        status={job.status}
+                        enabled={editable}
+                        className={cn("flex flex-col gap-2 rounded-lg border bg-background p-3", late ? "border-destructive/50" : "border-border")}
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <Link href={`/admin/jobs?job=${job.id}`} className="font-semibold tabular-nums underline-offset-4 hover:underline">
                             #{job.reference}
@@ -101,12 +108,12 @@ async function DispatchBoard() {
                           </a>
                         </p>
                         {editable && action ? <AdvanceButton jobId={job.id} label={action} /> : null}
-                      </li>
+                      </DraggableCard>
                     );
                   })}
                 </ul>
               )}
-            </section>
+            </BoardColumn>
           );
         })}
       </div>

@@ -150,3 +150,10 @@ export const demoRequests = pgTable("demo_requests", {
   monthlyJobs: text("monthly_jobs"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Attempt counters that survive restarts, for sign-in limits. The key is a hash, never an address or email. */
+export const rateLimits = pgTable("rate_limits", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull(),
+  resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
+});

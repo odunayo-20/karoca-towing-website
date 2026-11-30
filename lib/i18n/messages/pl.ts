@@ -479,6 +479,29 @@ const pl: Dictionary = {
       text: "Numer twojego zgłoszenia to #{reference}. Oddzwonimy na numer {phone}.",
       urgent: "Jeśli to pilne lub jesteś w niebezpieczeństwie, zadzwoń do nas teraz.",
       newRequest: "Nowe zgłoszenie",
+      track: "Śledź swoje zgłoszenie",
+    },
+    tracking: {
+      title: "Twoje zgłoszenie #{reference}",
+      autoUpdate: "Ta strona odświeża się sama.",
+      callPrompt: "Masz pytanie albo coś się zmieniło? Zadzwoń do nas.",
+      emailLink: "Śledź swoje zgłoszenie:",
+      emailCall: "Pytania? Zadzwoń do nas:",
+      labels: {
+        pickup: "Odbiór",
+        vehicle: "Pojazd",
+        driver: "Kierowca",
+        price: "Uzgodniona cena",
+        requested: "Zgłoszono",
+      },
+      statuses: {
+        new: { title: "Zgłoszenie przyjęte", text: "Mamy Twoje zgłoszenie. Oddzwonimy, aby potwierdzić cenę." },
+        assigned: { title: "Kierowca przydzielony", text: "Do Twojego zgłoszenia przydzielono kierowcę." },
+        en_route: { title: "Kierowca jest w drodze", text: "Twój kierowca jest w drodze do Ciebie." },
+        arrived: { title: "Kierowca dojechał", text: "Twój kierowca dojechał na miejsce odbioru." },
+        completed: { title: "Zlecenie zakończone", text: "Zlecenie jest zakończone. Dziękujemy, że wybrałeś nas." },
+        cancelled: { title: "Zgłoszenie anulowane", text: "To zgłoszenie zostało anulowane. Jeśli nadal potrzebujesz pomocy, zadzwoń do nas." },
+      },
     },
     errors: {
       pickupRequired: "Podaj, gdzie jest pojazd.",
@@ -504,6 +527,31 @@ const pl: Dictionary = {
         title: "Administrator danych",
         paragraphs: [
           "Administratorem danych osobowych przetwarzanych na tej stronie jest {name}, {city}, Chorwacja. Możesz skontaktować się z nami telefonicznie pod numerem {phone}.",
+        ],
+      },
+      {
+        title: "Zgłoszenie holowania online",
+        paragraphs: [
+          "Gdy wysyłasz zgłoszenie holowania, otrzymujemy i zapisujemy Twoje imię, numer telefonu, adres e-mail (jeśli go podasz), adres i położenie odbioru na mapie, pojazd i co się stało, cel, Twoje uwagi oraz język strony. Są zapisywane w bazie danych (Neon), a o zgłoszeniu informuje nas e-mail wysłany przez Resend. Używamy ich, aby do Ciebie oddzwonić, wysłać pomoc i prowadzić ewidencję zlecenia. Podstawą prawną jest Twoje zgłoszenie (art. 6 ust. 1 lit. b RODO) oraz nasz obowiązek prawny prowadzenia ewidencji księgowej (art. 6 ust. 1 lit. c RODO). Zgłoszenie przechowujemy tak długo, jak wymaga tego zlecenie oraz nasze obowiązki księgowe i prawne.",
+          "Jeśli dotkniesz „Użyj mojej lokalizacji”, położenie jest ustalane na Twoim urządzeniu i zapisywane ze zgłoszeniem tylko wtedy, gdy je wyślesz. Gdy przesuwasz mapę lub wpisujesz adres, tekst lub położenie trafiają na nasz serwer, który prosi usługę adresową Photon (komoot) o znalezienie miejsc. Photon nie otrzymuje Twojego adresu IP.",
+        ],
+      },
+      {
+        title: "E-maile o Twoim zgłoszeniu",
+        paragraphs: [
+          "Jeśli podasz adres e-mail, wyślemy Ci potwierdzenie i wiadomość przy każdej zmianie statusu zgłoszenia, z linkiem do strony pokazującej status. Te e-maile są wysyłane przez Resend. Link zawiera długi losowy kod, a stronę może otworzyć każdy, kto ma link, więc nie udostępniaj go.",
+        ],
+      },
+      {
+        title: "Mapy",
+        paragraphs: [
+          "Mapy są wyświetlane przez MapLibre z kafelkami map z OpenFreeMap. Twoja przeglądarka pobiera kafelki bezpośrednio z OpenFreeMap, który dzięki temu otrzymuje Twój adres IP i oglądany obszar. Mapy ładują się tylko na stronach, które je pokazują.",
+        ],
+      },
+      {
+        title: "Konta pracowników i klientów biznesowych",
+        paragraphs: [
+          "Nasi pracownicy i klienci biznesowi logują się do prywatnych obszarów. Zapisujemy imię i nazwisko, adres e-mail, zahaszowane hasło (nigdy samo hasło), firmę oraz kto co zmienił w zleceniu. Logowanie ustawia jeden plik cookie, który utrzymuje Cię zalogowanym do 7 dni; jest on potrzebny, aby logowanie działało. Aby ograniczyć zgadywanie haseł, przez kilka minut przechowywany jest zapis prób logowania, utworzony z jednokierunkowego kodu Twojego adresu IP i e-maila.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const pl: Dictionary = {
       {
         title: "Pliki cookie",
         paragraphs: [
-          "Ta strona nie używa plików cookie.",
+          "Ta strona nie używa plików cookie dla odwiedzających. Tylko prywatne obszary dla pracowników i klientów biznesowych ustawiają jeden plik cookie, który utrzymuje Cię zalogowanym.",
         ],
       },
       {

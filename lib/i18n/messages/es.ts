@@ -479,6 +479,29 @@ const es: Dictionary = {
       text: "Tu número de solicitud es #{reference}. Te llamaremos al {phone}.",
       urgent: "Si es urgente o estás en peligro, llámanos ahora.",
       newRequest: "Nueva solicitud",
+      track: "Sigue tu solicitud",
+    },
+    tracking: {
+      title: "Tu solicitud #{reference}",
+      autoUpdate: "Esta página se actualiza sola.",
+      callPrompt: "¿Tienes preguntas o ha cambiado algo? Llámanos.",
+      emailLink: "Sigue tu solicitud:",
+      emailCall: "¿Preguntas? Llámanos:",
+      labels: {
+        pickup: "Recogida",
+        vehicle: "Vehículo",
+        driver: "Conductor",
+        price: "Precio acordado",
+        requested: "Solicitado",
+      },
+      statuses: {
+        new: { title: "Solicitud recibida", text: "Tenemos tu solicitud. Te llamaremos para confirmar el precio." },
+        assigned: { title: "Conductor asignado", text: "Se ha asignado un conductor a tu solicitud." },
+        en_route: { title: "Conductor en camino", text: "Tu conductor va de camino hacia ti." },
+        arrived: { title: "El conductor ha llegado", text: "Tu conductor ha llegado al lugar de recogida." },
+        completed: { title: "Servicio completado", text: "El servicio ha terminado. Gracias por elegirnos." },
+        cancelled: { title: "Solicitud cancelada", text: "Esta solicitud se ha cancelado. Si aún necesitas ayuda, llámanos." },
+      },
     },
     errors: {
       pickupRequired: "Indica dónde está el vehículo.",
@@ -504,6 +527,31 @@ const es: Dictionary = {
         title: "Responsable del tratamiento",
         paragraphs: [
           "El responsable de los datos personales tratados en este sitio web es {name}, {city}, Croacia. Puedes contactarnos por teléfono en el {phone}.",
+        ],
+      },
+      {
+        title: "Solicitud de grúa online",
+        paragraphs: [
+          "Cuando envías una solicitud de grúa, recibimos y guardamos tu nombre, número de teléfono, correo electrónico (si lo das), la dirección y la posición de recogida en el mapa, el vehículo y lo que ha pasado, el destino, tus notas y el idioma de la página. Se guardan en una base de datos (Neon) y nos avisan por correo mediante Resend. Los usamos para llamarte, enviar ayuda y llevar un registro del servicio. La base jurídica es tu solicitud (art. 6.1.b RGPD) y nuestra obligación legal de llevar registros contables (art. 6.1.c RGPD). Guardamos una solicitud el tiempo que exijan el servicio y nuestras obligaciones contables y legales.",
+          "Si pulsas «Usar mi ubicación», tu posición se obtiene en tu dispositivo y solo se guarda con la solicitud si la envías. Cuando mueves el mapa o escribes una dirección, el texto o la posición se envían a nuestro servidor, que pide al servicio de direcciones Photon (komoot) que busque lugares. Photon no recibe tu dirección IP.",
+        ],
+      },
+      {
+        title: "Correos sobre tu solicitud",
+        paragraphs: [
+          "Si das un correo electrónico, te enviamos una confirmación y un mensaje cada vez que cambia el estado de tu solicitud, con un enlace a una página que muestra el estado. Estos correos se envían mediante Resend. El enlace contiene un código largo y aleatorio y cualquiera que lo tenga puede abrir la página, así que no lo compartas.",
+        ],
+      },
+      {
+        title: "Mapas",
+        paragraphs: [
+          "Los mapas se muestran con MapLibre, usando teselas de OpenFreeMap. Tu navegador carga las teselas directamente de OpenFreeMap, que por ello recibe tu dirección IP y la zona que miras. Los mapas solo se cargan en las páginas que los muestran.",
+        ],
+      },
+      {
+        title: "Cuentas del personal y de empresas",
+        paragraphs: [
+          "Nuestro personal y los clientes empresariales inician sesión en áreas privadas. Guardamos nombre, correo electrónico, una contraseña con hash (nunca la contraseña misma), la empresa y quién cambió qué en un servicio. Iniciar sesión crea una cookie que te mantiene conectado hasta 7 días; es necesaria para que el acceso funcione. Para limitar los intentos de adivinar contraseñas, se guarda unos minutos un registro de intentos de acceso, creado a partir de un código irreversible de tu dirección IP y tu correo.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const es: Dictionary = {
       {
         title: "Cookies",
         paragraphs: [
-          "Este sitio web no usa cookies.",
+          "Este sitio web no usa cookies para los visitantes. Solo las áreas privadas del personal y de empresas crean una cookie que te mantiene conectado.",
         ],
       },
       {

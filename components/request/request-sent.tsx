@@ -1,10 +1,11 @@
 "use client";
 
 import { CircleCheck } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import { CallButton } from "@/components/call-button";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -12,12 +13,14 @@ interface RequestSentProps {
   labels: Dictionary["requestPage"]["success"];
   callLabel: string;
   reference: number;
+  /** The customer's status page; null when there is no real request to follow. */
+  trackHref: string | null;
   phone: string;
   onNewRequest: () => void;
 }
 
 /** Confirmation that replaces the flow; takes focus so screen readers announce it. */
-export function RequestSent({ labels, callLabel, reference, phone, onNewRequest }: RequestSentProps) {
+export function RequestSent({ labels, callLabel, reference, trackHref, phone, onNewRequest }: RequestSentProps) {
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -39,6 +42,11 @@ export function RequestSent({ labels, callLabel, reference, phone, onNewRequest 
           {callLabel}
           <span className="font-bold">{business.phone.display}</span>
         </CallButton>
+        {trackHref ? (
+          <Link href={trackHref} className={buttonVariants({ variant: "outline", size: "xl", className: "w-full sm:w-auto" })}>
+            {labels.track}
+          </Link>
+        ) : null}
         <Button variant="outline" size="xl" onClick={onNewRequest} className="w-full sm:w-auto">
           {labels.newRequest}
         </Button>

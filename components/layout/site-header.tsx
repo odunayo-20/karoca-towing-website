@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { CallButton } from "@/components/call-button";
 import { business } from "@/lib/business";
@@ -51,7 +52,9 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
 
         <div className="ml-auto flex items-center gap-2">
           <div className="hidden lg:block">
-            <LanguageSwitcher locale={locale} label={header.languageLabel} />
+            <Suspense fallback={<span aria-hidden="true" className="inline-block h-11 w-20" />}>
+              <LanguageSwitcher locale={locale} label={header.languageLabel} />
+            </Suspense>
           </div>
           <CallButton size="touch">{header.call}</CallButton>
           <div className="lg:hidden">

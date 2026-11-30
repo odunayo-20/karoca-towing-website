@@ -479,6 +479,29 @@ const sl: Dictionary = {
       text: "Številka vaše zahteve je #{reference}. Poklicali vas bomo na {phone}.",
       urgent: "Če je nujno ali ste v nevarnosti, nas pokličite takoj.",
       newRequest: "Nova zahteva",
+      track: "Spremljajte svojo zahtevo",
+    },
+    tracking: {
+      title: "Vaša zahteva #{reference}",
+      autoUpdate: "Ta stran se osvežuje sama.",
+      callPrompt: "Imate vprašanje ali se je kaj spremenilo? Pokličite nas.",
+      emailLink: "Spremljajte svojo zahtevo:",
+      emailCall: "Vprašanja? Pokličite nas:",
+      labels: {
+        pickup: "Prevzem",
+        vehicle: "Vozilo",
+        driver: "Voznik",
+        price: "Dogovorjena cena",
+        requested: "Zahtevano",
+      },
+      statuses: {
+        new: { title: "Zahteva je prejeta", text: "Prejeli smo vašo zahtevo. Poklicali vas bomo, da potrdimo ceno." },
+        assigned: { title: "Voznik je dodeljen", text: "Vaši zahtevi je dodeljen voznik." },
+        en_route: { title: "Voznik je na poti", text: "Vaš voznik je na poti k vam." },
+        arrived: { title: "Voznik je prispel", text: "Vaš voznik je prispel na mesto prevzema." },
+        completed: { title: "Naročilo je opravljeno", text: "Naročilo je opravljeno. Hvala, ker ste izbrali nas." },
+        cancelled: { title: "Zahteva je preklicana", text: "Ta zahteva je bila preklicana. Če še vedno potrebujete pomoč, nas pokličite." },
+      },
     },
     errors: {
       pickupRequired: "Vpišite, kje je vozilo.",
@@ -504,6 +527,31 @@ const sl: Dictionary = {
         title: "Upravljavec",
         paragraphs: [
           "Upravljavec osebnih podatkov, ki se obdelujejo na tej spletni strani, je {name}, {city}, Hrvaška. Dosegljivi smo po telefonu na številki {phone}.",
+        ],
+      },
+      {
+        title: "Spletna zahteva za vleko",
+        paragraphs: [
+          "Ko pošljete zahtevo za vleko, prejmemo in shranimo vaše ime, telefonsko številko, e-poštni naslov (če ga navedete), naslov in lego prevzema na zemljevidu, vozilo in kaj se je zgodilo, cilj, vaše opombe in jezik strani. Shranjeni so v zbirki podatkov (Neon), o zahtevi pa nas po e-pošti obvesti Resend. Uporabljamo jih, da vas pokličemo, pošljemo pomoč in vodimo evidenco naročila. Pravna podlaga je vaša zahteva (člen 6(1)(b) GDPR) in naša zakonska obveznost vodenja računovodskih evidenc (člen 6(1)(c) GDPR). Zahtevo hranimo, dokler to zahtevajo naročilo ter naše računovodske in zakonske obveznosti.",
+          "Če se dotaknete »Uporabi mojo lokacijo«, se lega ugotovi na vaši napravi in se shrani z zahtevo samo, če jo pošljete. Ko premikate zemljevid ali vpisujete naslov, se besedilo ali lega pošlje našemu strežniku, ki storitev naslovov Photon (komoot) prosi za iskanje krajev. Photon vašega naslova IP ne prejme.",
+        ],
+      },
+      {
+        title: "E-pošta o vaši zahtevi",
+        paragraphs: [
+          "Če navedete e-poštni naslov, vam pošljemo potrditev in sporočilo ob vsaki spremembi stanja zahteve, s povezavo do strani, ki prikazuje stanje. Ta e-pošta se pošilja prek storitve Resend. Povezava vsebuje dolgo naključno kodo, stran pa lahko odpre vsak, ki ima povezavo, zato je ne delite.",
+        ],
+      },
+      {
+        title: "Zemljevidi",
+        paragraphs: [
+          "Zemljevidi se prikazujejo z MapLibre z ploščicami zemljevida iz OpenFreeMap. Vaš brskalnik ploščice naloži neposredno iz OpenFreeMap, ki zato prejme vaš naslov IP in območje, ki ga gledate. Zemljevidi se naložijo samo na straneh, ki jih prikazujejo.",
+        ],
+      },
+      {
+        title: "Računi osebja in poslovnih strank",
+        paragraphs: [
+          "Naše osebje in poslovne stranke se prijavljajo v zasebna območja. Shranjujemo ime, e-poštni naslov, zgoščeno geslo (nikoli samega gesla), podjetje in kdo je kaj spremenil pri naročilu. Prijava nastavi en piškotek, ki vas ohranja prijavljene do 7 dni; potreben je, da prijava deluje. Za omejevanje ugibanja gesel se nekaj minut hrani zapis poskusov prijave, narejen iz enosmerne kode vašega naslova IP in e-pošte.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const sl: Dictionary = {
       {
         title: "Piškotki",
         paragraphs: [
-          "Ta spletna stran ne uporablja piškotkov.",
+          "Ta spletna stran ne uporablja piškotkov za obiskovalce. Samo zasebna območja za osebje in poslovne stranke nastavijo en piškotek, ki vas ohranja prijavljene.",
         ],
       },
       {

@@ -20,6 +20,7 @@ import { actingUser, canEditJobs, canManageInvoices, isStaff } from "@/lib/auth/
 import { getDb } from "@/lib/db/client";
 import { invoices, jobEvents, organisations, towRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
+import { notifyCustomer } from "@/lib/tow-request/notify";
 
 export type CreateJobResult = ActionResult;
 
@@ -57,7 +58,7 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
     .insert(towRequests)
     .values({
       idempotencyKey: randomUUID(),
-      locale: "en",
+      locale: form.locale,
       pickupAddress: form.pickup.address,
       pickupLat: form.pickup.position?.lat ?? null,
       pickupLng: form.pickup.position?.lng ?? null,
@@ -69,6 +70,7 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
       destinationLng: form.destination.address ? (form.destination.position?.lng ?? null) : null,
       customerName: form.customerName,
       customerPhone: form.customerPhone,
+      customerEmail: form.customerEmail ? form.customerEmail.toLowerCase() : null,
       paymentMethod: "cash",
       notes: form.notes || null,
       source: organisationId ? "business" : "phone",
@@ -79,7 +81,7 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
       createdBy: user.id,
       notifiedAt: new Date(),
     })
-    .returning({ id: towRequests.id, reference: towRequests.reference });
+    .returning({ id: towRequests.id, reference: towRequests.reference, locale: towRequests.locale, customerEmail: towRequests.customerEmail });
 
   await db.insert(jobEvents).values({
     jobId: job.id,
@@ -87,6 +89,17 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
     kind: "created",
     detail: `Created by ${user.name}${organisationId ? ` for ${user.organisationName ?? "a business customer"}` : " from a phone call"}`,
   });
+
+  // Tell the customer, if we have their email, how to follow the job.
+  if (job.customerEmail) {
+    const result = await notifyCustomer({ ...job, status: "new" });
+    await db.insert(jobEvents).values({
+      jobId: job.id,
+      userId: user.id,
+      kind: "email",
+      detail: result === "sent" ? "Emailed the customer a link to follow the job" : "The customer could not be emailed",
+    });
+  }
 
   // The dispatch desk is told about jobs booked by business customers; staff made their own.
   if (!isStaff(user)) {

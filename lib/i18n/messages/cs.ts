@@ -479,6 +479,29 @@ const cs: Dictionary = {
       text: "Číslo vaší žádosti je #{reference}. Zavoláme vám na {phone}.",
       urgent: "Pokud je to naléhavé nebo jste v nebezpečí, zavolejte nám hned.",
       newRequest: "Nová žádost",
+      track: "Sledujte svůj požadavek",
+    },
+    tracking: {
+      title: "Váš požadavek #{reference}",
+      autoUpdate: "Tato stránka se aktualizuje sama.",
+      callPrompt: "Máte dotaz, nebo se něco změnilo? Zavolejte nám.",
+      emailLink: "Sledujte svůj požadavek:",
+      emailCall: "Dotazy? Zavolejte nám:",
+      labels: {
+        pickup: "Vyzvednutí",
+        vehicle: "Vozidlo",
+        driver: "Řidič",
+        price: "Dohodnutá cena",
+        requested: "Zadáno",
+      },
+      statuses: {
+        new: { title: "Požadavek přijat", text: "Máme váš požadavek. Zavoláme vám a potvrdíme cenu." },
+        assigned: { title: "Řidič přidělen", text: "Vašemu požadavku byl přidělen řidič." },
+        en_route: { title: "Řidič je na cestě", text: "Váš řidič je na cestě k vám." },
+        arrived: { title: "Řidič dorazil", text: "Váš řidič dorazil na místo vyzvednutí." },
+        completed: { title: "Zakázka dokončena", text: "Zakázka je dokončena. Děkujeme, že jste si vybrali nás." },
+        cancelled: { title: "Požadavek zrušen", text: "Tento požadavek byl zrušen. Pokud stále potřebujete pomoc, zavolejte nám." },
+      },
     },
     errors: {
       pickupRequired: "Uveďte, kde se vozidlo nachází.",
@@ -504,6 +527,31 @@ const cs: Dictionary = {
         title: "Kdo je správcem",
         paragraphs: [
           "Správcem osobních údajů zpracovávaných na tomto webu je {name}, {city}, Chorvatsko. Kontaktovat nás můžete telefonicky na čísle {phone}.",
+        ],
+      },
+      {
+        title: "Online požadavek na odtah",
+        paragraphs: [
+          "Když odešlete požadavek na odtah, přijímáme a ukládáme vaše jméno, telefonní číslo, e-mailovou adresu (pokud ji uvedete), adresu a polohu vyzvednutí na mapě, vozidlo a co se stalo, cíl, vaše poznámky a jazyk stránky. Ukládají se do databáze (Neon) a o požadavku nás e-mailem informuje služba Resend. Používáme je k tomu, abychom vám zavolali, poslali pomoc a vedli záznam o zakázce. Právním základem je váš požadavek (čl. 6 odst. 1 písm. b) GDPR) a naše zákonná povinnost vést účetní záznamy (čl. 6 odst. 1 písm. c) GDPR). Požadavek uchováváme tak dlouho, jak vyžaduje zakázka a naše účetní a zákonné povinnosti.",
+          "Pokud klepnete na „Použít moji polohu“, poloha se zjistí ve vašem zařízení a uloží se k požadavku, jen když jej odešlete. Když posouváte mapu nebo píšete adresu, text nebo poloha se odešle na náš server, který požádá adresní službu Photon (komoot) o nalezení míst. Photon vaši IP adresu nedostane.",
+        ],
+      },
+      {
+        title: "E-maily o vašem požadavku",
+        paragraphs: [
+          "Pokud uvedete e-mailovou adresu, pošleme vám potvrzení a zprávu při každé změně stavu požadavku, s odkazem na stránku, která stav ukazuje. Tyto e-maily se odesílají přes službu Resend. Odkaz obsahuje dlouhý náhodný kód a stránku může otevřít každý, kdo odkaz má, proto jej nesdílejte.",
+        ],
+      },
+      {
+        title: "Mapy",
+        paragraphs: [
+          "Mapy se zobrazují pomocí MapLibre s mapovými dlaždicemi z OpenFreeMap. Váš prohlížeč načítá dlaždice přímo z OpenFreeMap, který proto získá vaši IP adresu a oblast, kterou si prohlížíte. Mapy se načítají jen na stránkách, které mapu zobrazují.",
+        ],
+      },
+      {
+        title: "Účty zaměstnanců a firemních zákazníků",
+        paragraphs: [
+          "Naši zaměstnanci a firemní zákazníci se přihlašují do neveřejných oblastí. Ukládáme jméno, e-mailovou adresu, hashované heslo (nikdy samotné heslo), firmu a kdo co u zakázky změnil. Přihlášení nastaví jeden soubor cookie, který vás drží přihlášené až 7 dní; je nutný, aby přihlášení fungovalo. Aby se omezilo hádání hesel, uchovává se několik minut záznam o pokusech o přihlášení vytvořený z jednosměrného kódu vaší IP adresy a e-mailu.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const cs: Dictionary = {
       {
         title: "Soubory cookie",
         paragraphs: [
-          "Tento web nepoužívá soubory cookie.",
+          "Tento web nepoužívá soubory cookie pro návštěvníky. Jen neveřejné oblasti pro zaměstnance a firemní zákazníky nastavují jeden soubor cookie, který vás drží přihlášené.",
         ],
       },
       {

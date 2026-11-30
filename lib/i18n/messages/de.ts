@@ -479,6 +479,29 @@ const de: Dictionary = {
       text: "Ihre Anfragenummer ist #{reference}. Wir rufen Sie unter {phone} zurück.",
       urgent: "Wenn es dringend ist oder Sie in Gefahr sind, rufen Sie uns jetzt an.",
       newRequest: "Neue Anfrage starten",
+      track: "Verfolgen Sie Ihre Anfrage",
+    },
+    tracking: {
+      title: "Ihre Anfrage #{reference}",
+      autoUpdate: "Diese Seite aktualisiert sich selbst.",
+      callPrompt: "Fragen, oder hat sich etwas geändert? Rufen Sie uns an.",
+      emailLink: "Verfolgen Sie Ihre Anfrage:",
+      emailCall: "Fragen? Rufen Sie uns an:",
+      labels: {
+        pickup: "Abholort",
+        vehicle: "Fahrzeug",
+        driver: "Fahrer",
+        price: "Vereinbarter Preis",
+        requested: "Angefragt",
+      },
+      statuses: {
+        new: { title: "Anfrage erhalten", text: "Wir haben Ihre Anfrage erhalten. Wir rufen Sie zurück, um den Preis zu bestätigen." },
+        assigned: { title: "Fahrer zugewiesen", text: "Ihrer Anfrage wurde ein Fahrer zugewiesen." },
+        en_route: { title: "Fahrer ist unterwegs", text: "Ihr Fahrer ist auf dem Weg zu Ihnen." },
+        arrived: { title: "Fahrer ist angekommen", text: "Ihr Fahrer ist am Abholort angekommen." },
+        completed: { title: "Auftrag abgeschlossen", text: "Der Auftrag ist abgeschlossen. Vielen Dank, dass Sie sich für uns entschieden haben." },
+        cancelled: { title: "Anfrage storniert", text: "Diese Anfrage wurde storniert. Wenn Sie weiterhin Hilfe brauchen, rufen Sie uns an." },
+      },
     },
     errors: {
       pickupRequired: "Bitte geben Sie an, wo das Fahrzeug steht.",
@@ -504,6 +527,31 @@ const de: Dictionary = {
         title: "Verantwortlicher",
         paragraphs: [
           "Verantwortlich für die auf dieser Website verarbeiteten personenbezogenen Daten ist {name}, {city}, Kroatien. Sie erreichen uns telefonisch unter {phone}.",
+        ],
+      },
+      {
+        title: "Online-Abschleppanfrage",
+        paragraphs: [
+          "Wenn Sie eine Abschleppanfrage senden, erhalten und speichern wir Ihren Namen, Ihre Telefonnummer, Ihre E-Mail-Adresse (falls angegeben), die Abholadresse und den Kartenstandort, das Fahrzeug und was passiert ist, das Ziel, Ihre Hinweise und die Sprache der Seite. Sie werden in einer Datenbank (Neon) gespeichert, und wir werden per E-Mail über Resend benachrichtigt. Wir nutzen sie, um Sie zurückzurufen, Hilfe zu schicken und den Auftrag zu dokumentieren. Rechtsgrundlage sind Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unsere gesetzliche Pflicht zur Buchführung (Art. 6 Abs. 1 lit. c DSGVO). Wir bewahren eine Anfrage so lange auf, wie der Auftrag sowie unsere buchhalterischen und gesetzlichen Pflichten es erfordern.",
+          "Wenn Sie auf „Meinen Standort verwenden“ tippen, wird Ihre Position auf Ihrem Gerät ermittelt und nur dann mit Ihrer Anfrage gespeichert, wenn Sie sie absenden. Wenn Sie die Karte verschieben oder eine Adresse eingeben, werden Text oder Position an unseren Server gesendet, der den Adressdienst Photon (komoot) um die Suche nach Orten bittet. Photon erhält Ihre IP-Adresse nicht.",
+        ],
+      },
+      {
+        title: "E-Mails zu Ihrer Anfrage",
+        paragraphs: [
+          "Wenn Sie eine E-Mail-Adresse angeben, senden wir Ihnen eine Bestätigung und bei jeder Statusänderung Ihrer Anfrage eine Nachricht mit einem Link zu einer Seite, die den Status zeigt. Diese E-Mails werden über Resend versendet. Der Link enthält einen langen Zufallscode, und jeder, der den Link hat, kann die Seite öffnen. Geben Sie ihn daher nicht weiter.",
+        ],
+      },
+      {
+        title: "Karten",
+        paragraphs: [
+          "Karten werden mit MapLibre angezeigt und nutzen Kartenkacheln von OpenFreeMap. Ihr Browser lädt die Kacheln direkt von OpenFreeMap, das dadurch Ihre IP-Adresse und den angesehenen Bereich erhält. Karten werden nur auf Seiten geladen, die eine Karte zeigen.",
+        ],
+      },
+      {
+        title: "Konten für Personal und Geschäftskunden",
+        paragraphs: [
+          "Unser Personal und unsere Geschäftskunden melden sich in privaten Bereichen an. Wir speichern Name, E-Mail-Adresse, ein gehashtes Passwort (niemals das Passwort selbst), das Unternehmen und wer was an einem Auftrag geändert hat. Die Anmeldung setzt ein Cookie, das Sie bis zu 7 Tage angemeldet hält; es ist für die Anmeldung erforderlich. Um das Erraten von Passwörtern zu begrenzen, wird einige Minuten lang ein Protokoll der Anmeldeversuche aufbewahrt, das aus einem Einweg-Code Ihrer IP-Adresse und E-Mail-Adresse erstellt wird.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const de: Dictionary = {
       {
         title: "Cookies",
         paragraphs: [
-          "Diese Website verwendet keine Cookies.",
+          "Diese Website verwendet für Besucher keine Cookies. Nur die privaten Bereiche für Personal und Geschäftskunden setzen ein Cookie, das Sie angemeldet hält.",
         ],
       },
       {

@@ -479,6 +479,29 @@ const it: Dictionary = {
       text: "Il numero della tua richiesta è #{reference}. Ti richiameremo al {phone}.",
       urgent: "Se è urgente o sei in pericolo, chiamaci subito.",
       newRequest: "Nuova richiesta",
+      track: "Segui la tua richiesta",
+    },
+    tracking: {
+      title: "La tua richiesta #{reference}",
+      autoUpdate: "Questa pagina si aggiorna da sola.",
+      callPrompt: "Hai domande o è cambiato qualcosa? Chiamaci.",
+      emailLink: "Segui la tua richiesta:",
+      emailCall: "Domande? Chiamaci:",
+      labels: {
+        pickup: "Ritiro",
+        vehicle: "Veicolo",
+        driver: "Autista",
+        price: "Prezzo concordato",
+        requested: "Richiesta",
+      },
+      statuses: {
+        new: { title: "Richiesta ricevuta", text: "Abbiamo la tua richiesta. Ti richiameremo per confermare il prezzo." },
+        assigned: { title: "Autista assegnato", text: "Alla tua richiesta è stato assegnato un autista." },
+        en_route: { title: "Autista in arrivo", text: "Il tuo autista sta arrivando da te." },
+        arrived: { title: "L’autista è arrivato", text: "Il tuo autista è arrivato al luogo di ritiro." },
+        completed: { title: "Intervento concluso", text: "L’intervento è concluso. Grazie per aver scelto noi." },
+        cancelled: { title: "Richiesta annullata", text: "Questa richiesta è stata annullata. Se hai ancora bisogno di aiuto, chiamaci." },
+      },
     },
     errors: {
       pickupRequired: "Indica dove si trova il veicolo.",
@@ -504,6 +527,31 @@ const it: Dictionary = {
         title: "Titolare del trattamento",
         paragraphs: [
           "Il titolare dei dati personali trattati su questo sito è {name}, {city}, Croazia. Puoi contattarci per telefono al numero {phone}.",
+        ],
+      },
+      {
+        title: "Richiesta online di carro attrezzi",
+        paragraphs: [
+          "Quando invii una richiesta di carro attrezzi, riceviamo e conserviamo il tuo nome, il numero di telefono, l’indirizzo email (se lo indichi), l’indirizzo e la posizione sulla mappa del ritiro, il veicolo e cosa è successo, la destinazione, le tue note e la lingua della pagina. I dati sono salvati in un database (Neon) e ci avvisa via email Resend. Li usiamo per richiamarti, mandare aiuto e tenere traccia dell’intervento. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b GDPR) e il nostro obbligo di legge di tenere le scritture contabili (art. 6, par. 1, lett. c GDPR). Conserviamo una richiesta per il tempo richiesto dall’intervento e dai nostri obblighi contabili e di legge.",
+          "Se tocchi “Usa la mia posizione”, la posizione viene rilevata sul tuo dispositivo e salvata con la richiesta solo se la invii. Quando sposti la mappa o scrivi un indirizzo, il testo o la posizione vengono inviati al nostro server, che chiede al servizio di indirizzi Photon (komoot) di trovare i luoghi. Photon non riceve il tuo indirizzo IP.",
+        ],
+      },
+      {
+        title: "Email sulla tua richiesta",
+        paragraphs: [
+          "Se indichi un indirizzo email, ti inviamo una conferma e un messaggio a ogni cambio di stato della richiesta, con un link a una pagina che mostra lo stato. Queste email sono inviate tramite Resend. Il link contiene un lungo codice casuale e chiunque lo abbia può aprire la pagina, quindi non condividerlo.",
+        ],
+      },
+      {
+        title: "Mappe",
+        paragraphs: [
+          "Le mappe sono mostrate con MapLibre, usando i riquadri di OpenFreeMap. Il tuo browser carica i riquadri direttamente da OpenFreeMap, che quindi riceve il tuo indirizzo IP e la zona che guardi. Le mappe si caricano solo nelle pagine che le mostrano.",
+        ],
+      },
+      {
+        title: "Account del personale e delle aziende",
+        paragraphs: [
+          "Il nostro personale e i clienti aziendali accedono ad aree riservate. Conserviamo nome, indirizzo email, una password con hash (mai la password stessa), l’azienda e chi ha modificato cosa in un intervento. L’accesso imposta un cookie che ti mantiene connesso fino a 7 giorni; è necessario perché l’accesso funzioni. Per limitare i tentativi di indovinare la password, per alcuni minuti viene conservato un registro dei tentativi di accesso, creato da un codice irreversibile del tuo indirizzo IP e della tua email.",
         ],
       },
       {
@@ -552,7 +600,7 @@ const it: Dictionary = {
       {
         title: "Cookie",
         paragraphs: [
-          "Questo sito non usa cookie.",
+          "Questo sito non usa cookie per i visitatori. Solo le aree riservate al personale e alle aziende impostano un cookie che ti mantiene connesso.",
         ],
       },
       {

@@ -9,6 +9,7 @@ import {
   createUser,
   resetPassword,
   setUserActive,
+  updateOrganisationTarget,
 } from "@/app/(staff)/admin/manage-actions";
 import { FormError } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
@@ -191,5 +192,53 @@ export function UserRowActions({ id, active, isYou }: { id: string; active: bool
       {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : null}
       {saved && !resetting ? <p role="status" className="text-xs font-medium text-green-800">Saved.</p> : null}
     </div>
+  );
+}
+
+/** Edits a business's arrival target in place: shows the value, opens a small form to change it. */
+export function TargetEditor({ id, minutes }: { id: string; minutes: number | null }) {
+  const { run, pending, error } = useAction();
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(minutes === null ? "" : String(minutes));
+
+  if (!editing) {
+    return (
+      <span className="inline-flex items-center justify-end gap-2">
+        {minutes === null ? <span className="text-muted-foreground">None</span> : `${minutes} min`}
+        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label="Edit arrival target">
+          Edit
+        </Button>
+      </span>
+    );
+  }
+  return (
+    <form
+      className="flex flex-col items-end gap-1"
+      onSubmit={(event) => {
+        event.preventDefault();
+        run(() => updateOrganisationTarget(id, value), () => setEditing(false));
+      }}
+    >
+      <span className="flex items-center gap-2">
+        <label className="sr-only" htmlFor={`target-${id}`}>
+          Arrival target in minutes
+        </label>
+        <input
+          id={`target-${id}`}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          inputMode="numeric"
+          placeholder="Minutes"
+          className={cn(control, "h-8 w-24 text-end")}
+        />
+        <Button type="submit" size="sm" disabled={pending}>
+          Save
+        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+          Cancel
+        </Button>
+      </span>
+      {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
+    </form>
   );
 }
