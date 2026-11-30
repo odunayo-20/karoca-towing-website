@@ -3,7 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { business, serviceKeys, serviceSlugs } from "@/lib/business";
+import {
+  business,
+  formatAddress,
+  serviceKeys,
+  serviceSlugs,
+} from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -83,8 +88,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             {business.address ? (
               <FooterInfo icon={<MapPin />}>
                 <address className="not-italic">
-                  {business.address.street}, {business.address.postalCode}{" "}
-                  {business.address.city}
+                  {formatAddress(business.address)}
                 </address>
               </FooterInfo>
             ) : (
@@ -104,7 +108,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
 
       {/* Extra bottom space on phones so the call bar never covers this row. */}
       <div className="border-t border-ink-foreground/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-5 pb-28 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:pb-5">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-5 pb-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <LanguageLinks locale={locale} label={footer.languages} inline />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
             <Link
@@ -118,6 +122,9 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             </p>
           </div>
         </div>
+        <p className="mx-auto max-w-6xl px-4 pb-28 text-xs text-ink-muted sm:px-6 lg:pb-5">
+          {business.legal.name} · OIB {business.legal.oib}
+        </p>
       </div>
     </footer>
   );

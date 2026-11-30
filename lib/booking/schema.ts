@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { requiredPhone } from "@/lib/forms/fields";
+
 /** "YYYY-MM-DD" for a date, in UTC. */
 function isoDay(date: Date): string {
   return date.toISOString().slice(0, 10);
@@ -22,12 +24,7 @@ const requiredText = (min: number, max: number, error: BookingFieldError) =>
  */
 export const bookingSchema = z.object({
   name: requiredText(2, 100, "nameRequired"),
-  phone: z
-    .string()
-    .trim()
-    .min(6, { error: "phoneRequired" })
-    .max(30, { error: "phoneRequired" })
-    .regex(/^[+\d\s()/-]+$/, { error: "phoneRequired" }),
+  phone: requiredPhone("phoneRequired"),
   email: z.union([
     z.literal(""),
     z.email({ error: "emailInvalid" }).max(200, { error: "emailInvalid" }),

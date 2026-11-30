@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PageIntro } from "@/components/page-intro";
-import { business } from "@/lib/business";
+import { business, formatAddress } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { pageAlternates } from "@/lib/seo";
@@ -23,8 +23,11 @@ export async function generateMetadata({
 /** Fills in the business facts so they come only from `lib/business.ts`. */
 function fillBusinessFacts(text: string) {
   return text
-    .replaceAll("{name}", business.name)
-    .replaceAll("{city}", business.city)
+    .replaceAll("{name}", `${business.legal.name} (OIB ${business.legal.oib})`)
+    .replaceAll(
+      "{city}",
+      business.address ? formatAddress(business.address) : business.city,
+    )
     .replaceAll("{phone}", business.phone.display);
 }
 
