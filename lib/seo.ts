@@ -22,6 +22,7 @@ export type SitePath =
   | "/booking"
   | "/how-it-works"
   | "/about"
+  | "/gallery"
   | "/help"
   | "/contact"
   | "/privacy";
@@ -34,6 +35,7 @@ export const sitePaths: SitePath[] = [
   "/booking",
   "/how-it-works",
   "/about",
+  "/gallery",
   "/help",
   "/contact",
   "/privacy",

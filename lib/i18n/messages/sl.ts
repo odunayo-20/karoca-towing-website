@@ -7,6 +7,7 @@ const sl: Dictionary = {
       "Vleka in pomoč na cesti — {city}: zagon, menjava pnevmatike, gorivo, odpiranje in reševanje vozila. Partner HAK. Pokličite Surać Towing.",
   },
   nav: {
+    gallery: "Galerija",
     services: "Storitve",
     howItWorks: "Kako deluje",
     contact: "Kontakt",
@@ -266,6 +267,17 @@ const sl: Dictionary = {
         unavailable: "Obrazec trenutno ni na voljo. Pokličite nas.",
         failed: "Sporočila ni bilo mogoče poslati. Poskusite znova ali nas pokličite.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galerija – Surać Towing",
+      description: "Fotografije vozil in intervencij podjetja Surać Towing.",
+    },
+    title: "Naša vozila na terenu",
+    intro: "Fotografije naših vozil in intervencij.",
+    photos: {
+      truckCoast: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
     },
   },
   shareLocation: {

@@ -7,6 +7,7 @@ const en: Dictionary = {
       "Towing and roadside assistance in {city}: towing, jump-starts, tyre changes, fuel delivery, lockout help and recovery. HAK partner. Call Surać Towing.",
   },
   nav: {
+    gallery: "Gallery",
     services: "Services",
     howItWorks: "How it works",
     contact: "Contact",
@@ -266,6 +267,17 @@ const en: Dictionary = {
         unavailable: "The form is not available right now. Please call us instead.",
         failed: "Your message could not be sent. Please try again, or call us.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Gallery – Surać Towing",
+      description: "Photos of Surać Towing’s trucks and jobs.",
+    },
+    title: "Our trucks at work",
+    intro: "Photos of our trucks and jobs.",
+    photos: {
+      truckCoast: "Surać tow truck carrying a damaged van along a coastal road",
     },
   },
   shareLocation: {

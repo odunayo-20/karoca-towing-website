@@ -7,6 +7,7 @@ const cs: Dictionary = {
       "Odtah a pomoc na silnici — {city}: odtah vozidla, startování, výměna pneumatiky, palivo, otevření a vyproštění. Partner HAK. Zavolejte Surać Towing.",
   },
   nav: {
+    gallery: "Galerie",
     services: "Služby",
     howItWorks: "Jak to funguje",
     contact: "Kontakt",
@@ -266,6 +267,17 @@ const cs: Dictionary = {
         unavailable: "Formulář teď není k dispozici. Zavolejte nám, prosím.",
         failed: "Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo nám zavolejte.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galerie – Surać Towing",
+      description: "Fotografie vozidel a zásahů společnosti Surać Towing.",
+    },
+    title: "Naše vozidla v akci",
+    intro: "Fotografie našich vozidel a zásahů.",
+    photos: {
+      truckCoast: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
     },
   },
   shareLocation: {

@@ -7,6 +7,7 @@ const hr: Dictionary = {
       "Šlepanje i pomoć na cesti — {city}: akumulator, zamjena gume, gorivo, otključavanje i izvlačenje vozila. Partner HAK-a. Nazovite Surać Towing.",
   },
   nav: {
+    gallery: "Galerija",
     services: "Usluge",
     howItWorks: "Kako radimo",
     contact: "Kontakt",
@@ -266,6 +267,17 @@ const hr: Dictionary = {
         unavailable: "Obrazac trenutačno nije dostupan. Molimo nazovite nas.",
         failed: "Poruka nije poslana. Pokušajte ponovno ili nas nazovite.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galerija – Surać Towing",
+      description: "Fotografije vozila i intervencija Surać Towinga.",
+    },
+    title: "Naša vozila na terenu",
+    intro: "Fotografije naših vozila i intervencija.",
+    photos: {
+      truckCoast: "Surać šlep vozilo prevozi oštećeni kombi uz obalnu cestu",
     },
   },
   shareLocation: {

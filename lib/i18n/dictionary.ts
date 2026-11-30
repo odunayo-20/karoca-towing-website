@@ -1,5 +1,6 @@
 import type { BookingFieldError } from "@/lib/booking/schema";
 import type { ServiceKey } from "@/lib/business";
+import type { GalleryPhotoId } from "@/lib/gallery";
 import type { ContactFieldError } from "@/lib/contact/schema";
 
 import type { Locale } from "./config";
@@ -17,6 +18,7 @@ interface QuestionAnswer {
 export interface Dictionary {
   meta: { title: string; description: string };
   nav: {
+    gallery: string;
     services: string;
     howItWorks: string;
     help: string;
@@ -142,6 +144,13 @@ export interface Dictionary {
         failed: string;
       };
     };
+  };
+  gallery: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    /** Alt text: what each photo in `lib/gallery.ts` shows. */
+    photos: Record<GalleryPhotoId, string>;
   };
   shareLocation: {
     button: string;

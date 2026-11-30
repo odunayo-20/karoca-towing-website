@@ -7,6 +7,7 @@ const es: Dictionary = {
       "Grúa y asistencia en carretera en {city}: remolque, arranque, cambio de rueda, combustible, apertura y rescate. Socio de HAK. Llama a Surać Towing.",
   },
   nav: {
+    gallery: "Galería",
     services: "Servicios",
     howItWorks: "Cómo funciona",
     contact: "Contacto",
@@ -266,6 +267,17 @@ const es: Dictionary = {
         unavailable: "El formulario no está disponible ahora. Llámanos, por favor.",
         failed: "No se pudo enviar tu mensaje. Inténtalo de nuevo o llámanos.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galería – Surać Towing",
+      description: "Fotos de las grúas y los trabajos de Surać Towing.",
+    },
+    title: "Nuestras grúas en acción",
+    intro: "Fotos de nuestras grúas y trabajos.",
+    photos: {
+      truckCoast: "Grúa de Surać transportando una furgoneta dañada por una carretera costera",
     },
   },
   shareLocation: {

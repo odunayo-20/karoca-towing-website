@@ -7,6 +7,7 @@ const de: Dictionary = {
       "Abschleppdienst und Pannenhilfe in {city}: Abschleppen, Starthilfe, Reifenwechsel, Kraftstoff, Türöffnung und Bergung. HAK-Partner. Rufen Sie Surać Towing an.",
   },
   nav: {
+    gallery: "Galerie",
     services: "Leistungen",
     howItWorks: "So funktioniert’s",
     contact: "Kontakt",
@@ -266,6 +267,17 @@ const de: Dictionary = {
         unavailable: "Das Formular ist gerade nicht verfügbar. Bitte rufen Sie uns an.",
         failed: "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galerie – Surać Towing",
+      description: "Fotos der Fahrzeuge und Einsätze von Surać Towing.",
+    },
+    title: "Unsere Fahrzeuge im Einsatz",
+    intro: "Fotos unserer Fahrzeuge und Einsätze.",
+    photos: {
+      truckCoast: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
     },
   },
   shareLocation: {

@@ -7,6 +7,7 @@ const pl: Dictionary = {
       "Holowanie i pomoc drogowa — {city}: rozruch akumulatora, wymiana opony, paliwo, otwieranie i wydobywanie pojazdów. Partner HAK. Zadzwoń do Surać Towing.",
   },
   nav: {
+    gallery: "Galeria",
     services: "Usługi",
     howItWorks: "Jak to działa",
     contact: "Kontakt",
@@ -266,6 +267,17 @@ const pl: Dictionary = {
         unavailable: "Formularz jest teraz niedostępny. Prosimy o telefon.",
         failed: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galeria – Surać Towing",
+      description: "Zdjęcia pojazdów i zleceń Surać Towing.",
+    },
+    title: "Nasze pojazdy w akcji",
+    intro: "Zdjęcia naszych pojazdów i zleceń.",
+    photos: {
+      truckCoast: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
     },
   },
   shareLocation: {

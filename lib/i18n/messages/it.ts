@@ -7,6 +7,7 @@ const it: Dictionary = {
       "Carro attrezzi e soccorso stradale a {city}: traino, avviamento, cambio gomma, carburante, apertura e recupero. Partner HAK. Chiama Surać Towing.",
   },
   nav: {
+    gallery: "Galleria",
     services: "Servizi",
     howItWorks: "Come funziona",
     contact: "Contatti",
@@ -266,6 +267,17 @@ const it: Dictionary = {
         unavailable: "Il modulo non è disponibile al momento. Chiamaci, per favore.",
         failed: "Non è stato possibile inviare il messaggio. Riprova o chiamaci.",
       },
+    },
+  },
+  gallery: {
+    meta: {
+      title: "Galleria – Surać Towing",
+      description: "Foto dei mezzi e degli interventi di Surać Towing.",
+    },
+    title: "I nostri mezzi al lavoro",
+    intro: "Foto dei nostri mezzi e dei nostri interventi.",
+    photos: {
+      truckCoast: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
     },
   },
   shareLocation: {
