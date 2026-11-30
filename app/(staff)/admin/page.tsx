@@ -10,7 +10,7 @@ import { PageLoading } from "@/components/admin/page-loading";
 import { buttonVariants } from "@/components/ui/button";
 import { formatMoney, situationLabels, statusTone, timeAgo } from "@/lib/admin/format";
 import { listJobs } from "@/lib/admin/jobs";
-import { dashboardData } from "@/lib/admin/stats";
+import { dashboardData, unnotifiedRequests } from "@/lib/admin/stats";
 import { requireStaff } from "@/lib/auth/guard";
 import type { Situation } from "@/lib/tow-request/options";
 
@@ -26,10 +26,11 @@ export default function AdminOverviewPage() {
 
 async function AdminOverview() {
   const user = await requireStaff();
-  const [data, fresh, active] = await Promise.all([
+  const [data, fresh, active, unnotified] = await Promise.all([
     dashboardData(),
     listJobs({ scope: undefined, tab: "new", limit: 100 }),
     listJobs({ scope: undefined, tab: "active", limit: 100 }),
+    unnotifiedRequests(),
   ]);
 
   const mapJobs: MapJob[] = [...fresh, ...active].flatMap((job) =>
@@ -48,6 +49,13 @@ async function AdminOverview() {
   );
 
   const attention = [
+    unnotified > 0 && {
+      icon: AlertTriangle,
+      tone: "alert" as const,
+      title: `${unnotified} website ${unnotified === 1 ? "request has" : "requests have"} no alert email`,
+      detail: "The request is saved and listed, but the email to the business was not sent. Check the email settings.",
+      href: "/admin/jobs?source=website",
+    },
     data.waiting > 0 && {
       icon: Timer,
       tone: "alert" as const,

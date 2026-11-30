@@ -210,3 +210,14 @@ export const waitingJobs = cache(async (): Promise<number> => {
     .where(eq(towRequests.status, "new"));
   return row.n;
 });
+
+/** Website requests whose alert email to the business was not sent (email not set up, or it failed). */
+export async function unnotifiedRequests(): Promise<number> {
+  const db = getDb();
+  if (!db) return 0;
+  const [row] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(towRequests)
+    .where(and(eq(towRequests.source, "website"), isNull(towRequests.notifiedAt)));
+  return row.n;
+}

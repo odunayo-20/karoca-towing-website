@@ -63,22 +63,24 @@ export async function submitTowRequest(
           .limit(1);
     if (!row) return { ok: false, error: "failed" };
 
+    // The request is saved and shows up in the staff console (with a count and an
+    // alert), so a failed email must not tell the customer it did not go through.
     if (!row.notifiedAt) {
-      // Nobody sees a request the business was not alerted to, so this must succeed.
       const status = await sendBusinessEmail({
         subject: `Tow request #${row.reference}: ${request.details.situation}, ${request.pickup.address}`,
         replyTo: request.contact.email || undefined,
         text: alertText(request, row.reference, locale),
       });
-      if (status !== "sent") return { ok: false, error: status };
+      if (status === "sent") {
+        await db.update(towRequests).set({ notifiedAt: new Date() }).where(eq(towRequests.id, row.id));
+      } else {
+        // Left unmarked, so the next submit of this request tries the alert again.
+        console.error(`Tow request #${row.reference} was saved but the business email was not sent (${status}).`);
+      }
+    }
 
-      await db
-        .update(towRequests)
-        .set({ notifiedAt: new Date() })
-        .where(eq(towRequests.id, row.id));
-
-      // Best effort: the request is saved and the business knows, so a failed
-      // confirmation email must not make the customer think it was not sent.
+    // The customer's confirmation goes out once, when the request is first saved.
+    if (inserted) {
       await notifyCustomer({
         id: row.id,
         reference: row.reference,
