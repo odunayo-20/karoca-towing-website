@@ -8,12 +8,22 @@ import {
   serviceKeys,
   serviceSlugs,
 } from "@/lib/business";
-import { isLocale } from "@/lib/i18n/config";
+import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { pageAlternates } from "@/lib/seo";
 
+/**
+ * Blocking on purpose: waiting for the URL lets an unknown service answer with a real
+ * 404 status. A loading fallback would stream first and turn it into a soft 404 (200).
+ * Known services are prerendered, so visitors still get them from the build.
+ */
+export const instant = false;
+
+/** Every language and service pair, so both URL params are known at build time. */
 export function generateStaticParams() {
-  return serviceKeys.map((key) => ({ service: serviceSlugs[key] }));
+  return locales.flatMap((lang) =>
+    serviceKeys.map((key) => ({ lang, service: serviceSlugs[key] })),
+  );
 }
 
 export async function generateMetadata({
