@@ -1,0 +1,51 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+
+import { homePath } from "@/lib/auth/guard";
+import { verifyPassword } from "@/lib/auth/password";
+import { endSession, startSession } from "@/lib/auth/session";
+import { getDb } from "@/lib/db/client";
+import { users } from "@/lib/db/schema";
+import { isOverRateLimit } from "@/lib/forms/spam-guard";
+
+export interface SignInState {
+  error: string | null;
+}
+
+const credentials = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email()),
+  password: z.string().min(1).max(200),
+});
+
+/** Signs in with email and password. The same message is used for every failure to match. */
+export async function signIn(_state: SignInState, formData: FormData): Promise<SignInState> {
+  if (await isOverRateLimit("sign-in")) {
+    return { error: "Too many attempts. Wait a few minutes and try again." };
+  }
+  const parsed = credentials.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
+  const db = getDb();
+  if (!db) return { error: "Sign-in is not available right now." };
+
+  const wrong = { error: "The email or password is not right." };
+  if (!parsed.success) return wrong;
+
+  const [user] = await db.select().from(users).where(eq(users.email, parsed.data.email)).limit(1);
+  // Checked even for an unknown email, so the response time does not reveal it.
+  const matches = await verifyPassword(parsed.data.password, user?.passwordHash ?? null);
+  if (!user || !user.active || !matches) return wrong;
+
+  if (!(await startSession(user.id))) return { error: "Sign-in is not available right now." };
+  redirect(homePath({ ...user, organisationName: null, targetArrivalMinutes: null }));
+}
+
+/** Signs out and returns to the sign-in page. */
+export async function signOut() {
+  await endSession();
+  redirect("/sign-in");
+}

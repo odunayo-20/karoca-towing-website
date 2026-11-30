@@ -18,7 +18,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next.js internals, the generated app icons (served without an
-  // extension), and any path that looks like a file (has an extension).
-  matcher: ["/((?!_next|api|icon$|apple-icon$|.*\\..*).*)"],
+  // Skip Next.js internals, the staff and business areas (English only, no
+  // language prefix), the generated app icons (served without an extension),
+  // and any path that looks like a file (has an extension).
+  matcher: ["/((?!_next|api|dispatch|business|sign-in|icon$|apple-icon$|.*\\..*).*)"],
 };

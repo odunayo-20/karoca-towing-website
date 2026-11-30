@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
+import { Suspense, type ReactNode } from "react";
+
+import "../globals.css";
+
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const plexCondensed = IBM_Plex_Sans_Condensed({
+  variable: "--font-plex-condensed",
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Surać Towing", template: "%s · Surać Towing" },
+  // Staff and customer areas stay out of search results.
+  robots: { index: false, follow: false },
+};
+
+/**
+ * Root layout of the staff and business areas. They are English only and have
+ * no language prefix, so they sit beside the public [lang] site.
+ */
+export default function StaffLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
+      <body className="min-h-full bg-muted text-foreground">
+        {/* Pages read the signed-in user, which is only known per request. */}
+        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}>{children}</Suspense>
+      </body>
+    </html>
+  );
+}
