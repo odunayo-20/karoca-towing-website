@@ -30,11 +30,13 @@ interface FormFieldProps {
   /** Short help under the label; pass `hasHint` to `fieldAria` so it is announced. */
   hint?: string;
   error?: string | null;
+  /** Keep room for the error text, so showing it does not push the fields below it down. */
+  reserveError?: boolean;
   children: ReactNode;
 }
 
 /** Label, control and error message, wired together for screen readers. */
-export function FormField({ id, label, optionalLabel, hint, error, children }: FormFieldProps) {
+export function FormField({ id, label, optionalLabel, hint, error, reserveError = false, children }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={id} className="text-base font-semibold">
@@ -53,6 +55,8 @@ export function FormField({ id, label, optionalLabel, hint, error, children }: F
         <p id={`${id}-error`} className="text-sm font-medium text-destructive">
           {error}
         </p>
+      ) : reserveError ? (
+        <span aria-hidden="true" className="block h-5" />
       ) : null}
     </div>
   );

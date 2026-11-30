@@ -32,6 +32,7 @@ export function PickupStep({ locale, labels, optionalLabel, location }: PickupSt
         labels={labels.search}
       />
       <FormField
+        reserveError
         id={id("pickup.note")}
         label={labels.pickup.note}
         optionalLabel={optionalLabel}

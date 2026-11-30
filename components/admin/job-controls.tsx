@@ -8,6 +8,7 @@ import {
   addJobNote,
   advanceJob,
   cancelJob,
+  deleteJob,
   saveJobDetails,
 } from "@/app/(staff)/admin/actions";
 import { fieldAria, FormError, FormField } from "@/components/forms/form-parts";
@@ -25,14 +26,17 @@ interface JobControlsProps {
   hasPrice: boolean;
   priceLocked: boolean;
   driverName: string;
+  /** An administrator may delete a new or cancelled job that is not on an invoice. */
+  canDelete?: boolean;
 }
 
 /** What the dispatcher can do with the chosen job: move it on, price it, assign a driver, cancel. */
-export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, driverName }: JobControlsProps) {
+export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, driverName, canDelete = false }: JobControlsProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [price, setPrice] = useState(priceText);
   const [driver, setDriver] = useState(driverName);
   const [reason, setReason] = useState("");
@@ -164,6 +168,33 @@ export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, d
           <Button variant="destructive" size="touch" onClick={() => setConfirmingCancel(true)}>
             <X aria-hidden="true" />
             Cancel job
+          </Button>
+        )
+      ) : null}
+
+      {canDelete && (status === "new" || status === "cancelled") ? (
+        confirmingDelete ? (
+          <div className="flex flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3">
+            <p className="text-sm font-medium">
+              Delete this job and its history for good? This is meant for test requests and mistakes.
+            </p>
+            <div className="flex gap-2">
+              <Button
+                variant="destructive"
+                size="touch"
+                disabled={pending}
+                onClick={() => run(() => deleteJob(jobId), () => router.replace("/admin/jobs"))}
+              >
+                Delete job
+              </Button>
+              <Button variant="ghost" size="touch" onClick={() => setConfirmingDelete(false)}>
+                Keep it
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <Button variant="ghost" size="touch" className="text-destructive" onClick={() => setConfirmingDelete(true)}>
+            Delete job…
           </Button>
         )
       ) : null}

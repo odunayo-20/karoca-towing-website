@@ -153,7 +153,7 @@ async function RequestStatus({ params }: Pick<PageProps<"/[lang]/request/[id]">,
 
           <div className="flex flex-col items-start gap-3">
             <p className="font-medium">{tracking.callPrompt}</p>
-            <CallButton variant="ink" size="xl" className="w-full sm:w-auto">
+            <CallButton prominent variant="ink" size="xl" className="w-full sm:w-auto">
               {dictionary.hero.callCta}
               <span className="font-bold">{business.phone.display}</span>
             </CallButton>

@@ -266,6 +266,7 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
                     hasPrice={selected.priceCents !== null}
                     priceLocked={selected.invoiceId !== null}
                     driverName={selected.driverName ?? ""}
+                    canDelete={user.role === "admin"}
                   />
                 ) : (
                   <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">You can look at jobs but not change them.</p>

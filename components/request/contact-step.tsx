@@ -22,11 +22,12 @@ export function ContactStep({ labels, optionalLabel }: ContactStepProps) {
 
   return (
     <>
-      <FormField id={id("contact.name")} label={text.name} error={error("contact.name")}>
+      <FormField reserveError id={id("contact.name")} label={text.name} error={error("contact.name")}>
         <Input {...control("contact.name")} type="text" autoComplete="name" className={inputClass} />
       </FormField>
 
       <FormField
+        reserveError
         id={id("contact.phone")}
         label={text.phone}
         hint={text.phoneHint}
@@ -42,6 +43,7 @@ export function ContactStep({ labels, optionalLabel }: ContactStepProps) {
       </FormField>
 
       <FormField
+        reserveError
         id={id("contact.email")}
         label={text.email}
         optionalLabel={optionalLabel}
@@ -73,6 +75,7 @@ export function ContactStep({ labels, optionalLabel }: ContactStepProps) {
       )}
 
       <FormField
+        reserveError
         id={id("contact.notes")}
         label={text.notes}
         optionalLabel={optionalLabel}

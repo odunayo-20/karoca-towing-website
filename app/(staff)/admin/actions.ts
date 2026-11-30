@@ -215,3 +215,28 @@ export async function addJobNote(id: string, note: string): Promise<ActionResult
   refresh();
   return done;
 }
+
+/**
+ * Deletes a job, for test requests and mistakes. Only an administrator may, only
+ * while the job is new or cancelled, and never once it is on an invoice. The
+ * job's history goes with it.
+ */
+export async function deleteJob(id: string): Promise<ActionResult> {
+  const user = await actingUser((candidate) => isStaff(candidate) && candidate.role === "admin");
+  if (!user) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  if (!jobId.safeParse(id).success) return failed("This job was not found.");
+
+  const [job] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
+  if (!job) return failed("This job was not found.");
+  if (job.status !== "new" && job.status !== "cancelled") {
+    return failed("Only a new or cancelled job can be deleted. Cancel it first.");
+  }
+  if (job.invoiceId) return failed("This job is on an invoice, so it cannot be deleted.");
+
+  await db.delete(towRequests).where(eq(towRequests.id, id));
+  console.info(`Job #${job.reference} was deleted by ${user.email}.`);
+  refresh();
+  return done;
+}

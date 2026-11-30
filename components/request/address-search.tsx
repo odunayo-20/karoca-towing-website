@@ -76,7 +76,7 @@ export function AddressSearch({ id, label, hint, error, fields, locale, labels }
   }
 
   return (
-    <FormField id={id} label={label} hint={hint} error={error}>
+    <FormField reserveError id={id} label={label} hint={hint} error={error}>
       <div className="relative">
         <Input
           {...fieldAria(id, Boolean(error), Boolean(hint))}

@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, LoaderCircle, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { AddressSearch } from "@/components/request/address-search";
@@ -29,6 +30,8 @@ interface HeroRequestCardProps {
  */
 export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
   const router = useRouter();
+  // Opening the next page can take a moment (a slow connection, or the first visit in development).
+  const [opening, startOpening] = useTransition();
   const form = useForm<TowRequestInput>({
     defaultValues: { pickup: { address: "", position: null, note: "" }, details: { plate: "" } },
   });
@@ -46,7 +49,7 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
       pickup: { ...draft.pickup, address: pickup.address, position: pickup.position },
       details: { ...draft.details, ...(details.situation ? { situation: details.situation } : {}) },
     });
-    router.push(`/${locale}/request?step=details`);
+    startOpening(() => router.push(`/${locale}/request?step=details`));
   });
 
   return (
@@ -59,9 +62,13 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
         <h2 className="text-xl font-bold">{labels.start.title}</h2>
         <HeroFields locale={locale} labels={labels} />
         <LocateButton location={location} labels={labels.pickup} />
-        <Button type="submit" size="xl" className="w-full">
+        <Button type="submit" size="xl" className="w-full" disabled={opening} aria-busy={opening}>
           {labels.start.submit}
-          <ArrowRight aria-hidden="true" />
+          {opening ? (
+            <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />
+          ) : (
+            <ArrowRight aria-hidden="true" />
+          )}
         </Button>
         <p className="flex items-start gap-2 text-sm text-muted-foreground lg:hidden">
           <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

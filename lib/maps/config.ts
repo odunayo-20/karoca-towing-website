@@ -23,3 +23,10 @@ export const gpsAccuracyWarningMeters = 100;
 
 /** Wait this long after the map stops moving before looking up the address. */
 export const reverseGeocodeDelayMs = 400;
+
+/**
+ * Address search only returns places inside this box (Croatia and a little around
+ * it), so a search for "Zadar" never offers Larnaca or London.
+ * DEFAULT until the owner confirms the service area; widen or narrow it here.
+ */
+export const searchBounds = { west: 13.4, south: 42.3, east: 19.6, north: 46.6 };

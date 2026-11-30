@@ -63,6 +63,7 @@ export function DetailsStep({ labels, optionalLabel }: DetailsStepProps) {
       />
 
       <FormField
+        reserveError
         id={id("details.plate")}
         label={text.plate}
         optionalLabel={optionalLabel}

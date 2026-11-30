@@ -47,47 +47,64 @@ export async function submitTowRequest(
   const saved = { id: towRequests.id, reference: towRequests.reference, notifiedAt: towRequests.notifiedAt };
 
   try {
-    const [inserted] = await db
-      .insert(towRequests)
-      .values(toRow(request, locale))
-      .onConflictDoNothing({ target: towRequests.idempotencyKey })
-      .returning(saved);
-
-    // A repeated submit (double tap, retry after an error) finds the first request.
-    const [row] = inserted
-      ? [inserted]
-      : await db
+    const findFirst = async () =>
+      (
+        await db
           .select(saved)
           .from(towRequests)
           .where(eq(towRequests.idempotencyKey, request.idempotencyKey))
-          .limit(1);
+          .limit(1)
+      )[0];
+
+    // A repeated submit (double tap, retry after an error) finds the first request.
+    // Looking first also keeps the database from using up a job number on every retry.
+    const existing = await findFirst();
+    const inserted = existing
+      ? undefined
+      : (
+          await db
+            .insert(towRequests)
+            .values(toRow(request, locale))
+            .onConflictDoNothing({ target: towRequests.idempotencyKey })
+            .returning(saved)
+        )[0];
+    // Two taps at the same instant: the insert lost the race, so the first request is there now.
+    const row = existing ?? inserted ?? (await findFirst());
     if (!row) return { ok: false, error: "failed" };
 
     // The request is saved and shows up in the staff console (with a count and an
     // alert), so a failed email must not tell the customer it did not go through.
     if (!row.notifiedAt) {
-      const status = await sendBusinessEmail({
-        subject: `Tow request #${row.reference}: ${request.details.situation}, ${request.pickup.address}`,
-        replyTo: request.contact.email || undefined,
-        text: alertText(request, row.reference, locale),
-      });
-      if (status === "sent") {
-        await db.update(towRequests).set({ notifiedAt: new Date() }).where(eq(towRequests.id, row.id));
-      } else {
-        // Left unmarked, so the next submit of this request tries the alert again.
-        console.error(`Tow request #${row.reference} was saved but the business email was not sent (${status}).`);
+      try {
+        const status = await sendBusinessEmail({
+          subject: `Tow request #${row.reference}: ${request.details.situation}, ${request.pickup.address}`,
+          replyTo: request.contact.email || undefined,
+          text: alertText(request, row.reference, locale),
+        });
+        if (status === "sent") {
+          await db.update(towRequests).set({ notifiedAt: new Date() }).where(eq(towRequests.id, row.id));
+        } else {
+          // Left unmarked, so the next submit of this request tries the alert again.
+          console.error(`Tow request #${row.reference} was saved but the business email was not sent (${status}).`);
+        }
+      } catch (cause) {
+        console.error(`Tow request #${row.reference} was saved but alerting the business failed:`, cause);
       }
     }
 
     // The customer's confirmation goes out once, when the request is first saved.
     if (inserted) {
-      await notifyCustomer({
-        id: row.id,
-        reference: row.reference,
-        locale,
-        customerEmail: request.contact.email || null,
-        status: "new",
-      });
+      try {
+        await notifyCustomer({
+          id: row.id,
+          reference: row.reference,
+          locale,
+          customerEmail: request.contact.email || null,
+          status: "new",
+        });
+      } catch (cause) {
+        console.error(`Tow request #${row.reference} was saved but the customer email failed:`, cause);
+      }
     }
 
     return { ok: true, id: row.id, reference: row.reference };

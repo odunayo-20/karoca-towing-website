@@ -1,6 +1,6 @@
 import "server-only";
 
-import { defaultMapCenter, type LatLng, type Place } from "./config";
+import { defaultMapCenter, searchBounds, type LatLng, type Place } from "./config";
 
 /**
  * Address search and reverse geocoding through Photon (komoot), which is
@@ -59,7 +59,7 @@ async function photon(path: string, params: Record<string, string>, locale: stri
     .filter((place, index, all) => all.findIndex((other) => other.label === place.label) === index);
 }
 
-/** Addresses matching the text, nearest to the business city first. */
+/** Addresses matching the text inside the search area, nearest to the business city first. */
 export function searchPlaces(query: string, locale: string): Promise<Place[]> {
   return photon(
     "/api/",
@@ -68,6 +68,8 @@ export function searchPlaces(query: string, locale: string): Promise<Place[]> {
       limit: "6",
       lat: String(defaultMapCenter.lat),
       lon: String(defaultMapCenter.lng),
+      // Only places inside the service area, nearest to the business first.
+      bbox: `${searchBounds.west},${searchBounds.south},${searchBounds.east},${searchBounds.north}`,
     },
     locale,
   );
