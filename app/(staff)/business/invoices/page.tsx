@@ -2,6 +2,7 @@ import { Download, Info } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { CreateInvoiceForm } from "@/components/admin/create-invoice-form";
 import { MarkPaidButton } from "@/components/admin/mark-paid-button";
@@ -16,7 +17,15 @@ export const metadata = { title: "Invoices" };
 
 const sixMonths = 183 * 24 * 60 * 60 * 1000;
 
-export default async function InvoicesPage() {
+export default function InvoicesPage() {
+  return (
+    <PageLoading>
+      <InvoicesPageContent />
+    </PageLoading>
+  );
+}
+
+async function InvoicesPageContent() {
   const user = await requireUser();
   // Staff administrators manage invoices; a business administrator reads their own.
   if (!canManageInvoices(user) && (isStaff(user) || user.role !== "admin")) redirect(homePath(user));

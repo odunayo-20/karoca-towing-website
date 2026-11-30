@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { and, eq, gt } from "drizzle-orm";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import type { UserRole } from "@/lib/admin/options";
@@ -54,6 +55,8 @@ export async function endSession() {
 
 /** The signed-in user for this request, or null. Looked up once per request. */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  // Whether a session is still valid depends on the current time, so this is request-time work.
+  await connection();
   const token = (await cookies()).get(COOKIE)?.value;
   const db = getDb();
   if (!token || !db) return null;

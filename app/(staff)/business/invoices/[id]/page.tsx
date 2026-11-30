@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { Pill } from "@/components/admin/status-badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,7 +12,15 @@ import { canManageInvoices, homePath, isStaff, requireUser } from "@/lib/auth/gu
 
 export const metadata = { title: "Invoice" };
 
-export default async function InvoicePage({ params }: PageProps<"/business/invoices/[id]">) {
+export default function InvoicePage({ params }: PageProps<"/business/invoices/[id]">) {
+  return (
+    <PageLoading>
+      <InvoicePageContent params={params} />
+    </PageLoading>
+  );
+}
+
+async function InvoicePageContent({ params }: Pick<PageProps<"/business/invoices/[id]">, "params">) {
   const user = await requireUser();
   if (!canManageInvoices(user) && (isStaff(user) || user.role !== "admin")) redirect(homePath(user));
   const { id } = await params;

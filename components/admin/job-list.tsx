@@ -36,7 +36,7 @@ export function JobList({
   now: number;
 }) {
   return (
-    <section aria-label="Jobs" className="flex flex-col gap-3 rounded-2xl bg-background p-3 shadow-sm">
+    <section aria-label="Jobs" className="flex flex-col gap-3 rounded-2xl bg-background p-3 shadow-sm lg:row-span-2 2xl:row-span-1">
       <form action="/dispatch" role="search" className="relative">
         <input type="hidden" name="tab" value={tab} />
         <label htmlFor="job-search" className="sr-only">
@@ -75,7 +75,7 @@ export function JobList({
           {search ? "No job matches this search." : "No jobs here."}
         </p>
       ) : (
-        <ul className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto lg:max-h-[calc(100vh-16rem)]">
+        <ul className="flex max-h-[60vh] flex-col gap-2 overflow-y-auto lg:max-h-[calc(100vh-14rem)]">
           {jobs.map((job) => (
             <li key={job.id}>
               <Link

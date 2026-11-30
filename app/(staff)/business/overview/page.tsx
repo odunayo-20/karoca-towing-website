@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { JobsMap, type MapJob } from "@/components/admin/jobs-map";
@@ -31,7 +32,15 @@ function Kpi({ label, value, note, alert = false }: { label: string; value: stri
   );
 }
 
-export default async function OverviewPage() {
+export default function OverviewPage() {
+  return (
+    <PageLoading>
+      <OverviewPageContent />
+    </PageLoading>
+  );
+}
+
+async function OverviewPageContent() {
   const user = await requireUser();
   // Staff see every business customer's jobs; a business user sees their own company's.
   const scope = jobScope(user, true);
@@ -158,7 +167,7 @@ export default async function OverviewPage() {
           )}
         </section>
 
-        <JobsMap jobs={mapJobs} selectedId={null} label="Map of open jobs" className="h-96 xl:sticky xl:top-24 xl:h-[32rem]" />
+        <JobsMap jobs={mapJobs} selectedId={null} label="Map of open jobs" className="h-96 xl:sticky xl:top-6 xl:h-[32rem]" />
       </div>
     </AdminShell>
   );

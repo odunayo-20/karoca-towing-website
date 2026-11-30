@@ -91,7 +91,7 @@ async function Dispatch({ searchParams }: Pick<PageProps<"/dispatch">, "searchPa
         </>
       }
     >
-      <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)_26rem] lg:items-start">
+      <div className="grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start 2xl:grid-cols-[20rem_minmax(0,1fr)_26rem]">
         <JobList
           jobs={jobs}
           counts={counts}
@@ -106,7 +106,7 @@ async function Dispatch({ searchParams }: Pick<PageProps<"/dispatch">, "searchPa
           jobs={mapJobs}
           selectedId={selected?.id ?? null}
           label="Map of the jobs in this list"
-          className="h-80 lg:sticky lg:top-24 lg:h-[calc(100vh-9rem)]"
+          className="h-80 lg:h-96 2xl:sticky 2xl:top-6 2xl:h-[calc(100vh-7rem)]"
         />
 
         <div className="order-first lg:order-none">

@@ -162,7 +162,7 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
           </fieldset>
         </div>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
           <RequestMap
             mode="view"
             pickup={pickupPosition ?? null}

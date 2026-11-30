@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { SignInForm } from "@/components/admin/sign-in-form";
 import { homePath } from "@/lib/auth/guard";
 import { getSessionUser } from "@/lib/auth/session";
@@ -8,7 +9,15 @@ import { business } from "@/lib/business";
 
 export const metadata = { title: "Sign in" };
 
-export default async function SignInPage() {
+export default function SignInPage() {
+  return (
+    <PageLoading>
+      <SignInPageContent />
+    </PageLoading>
+  );
+}
+
+async function SignInPageContent() {
   const user = await getSessionUser();
   if (user) redirect(homePath(user));
 

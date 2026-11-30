@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PageLoading } from "@/components/admin/page-loading";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { DisputeControls } from "@/components/admin/dispute-controls";
 import { JobDetails } from "@/components/admin/job-details";
@@ -15,7 +16,15 @@ import { invoices } from "@/lib/db/schema";
 
 export const metadata = { title: "Job" };
 
-export default async function BusinessJobPage({ params }: PageProps<"/business/jobs/[id]">) {
+export default function BusinessJobPage({ params }: PageProps<"/business/jobs/[id]">) {
+  return (
+    <PageLoading>
+      <BusinessJobPageContent params={params} />
+    </PageLoading>
+  );
+}
+
+async function BusinessJobPageContent({ params }: Pick<PageProps<"/business/jobs/[id]">, "params">) {
   const user = await requireUser();
   const { id } = await params;
   const job = await getJob(id, jobScope(user, true));

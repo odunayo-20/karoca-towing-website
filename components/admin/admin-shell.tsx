@@ -1,8 +1,9 @@
-import { LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, PlusCircle, Receipt, Truck, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { AdminMobileMenu } from "@/components/admin/admin-mobile-menu";
 import { signOut } from "@/app/(staff)/sign-in/actions";
 import { Button } from "@/components/ui/button";
 import { canEditJobs, canManageInvoices, isStaff } from "@/lib/auth/guard";
@@ -13,21 +14,72 @@ import { cn } from "@/lib/utils";
 export type AdminPage = "dispatch" | "overview" | "create" | "invoices";
 
 function navItems(user: SessionUser) {
-  const items: { page: AdminPage; href: string; label: string }[] = [];
-  if (isStaff(user)) items.push({ page: "dispatch", href: "/dispatch", label: "Live jobs" });
+  const items: { page: AdminPage; href: string; label: string; icon: LucideIcon }[] = [];
+  if (isStaff(user)) items.push({ page: "dispatch", href: "/dispatch", label: "Live jobs", icon: Truck });
   items.push({
     page: "overview",
     href: "/business/overview",
     label: isStaff(user) ? "Business jobs" : "Overview",
+    icon: LayoutDashboard,
   });
-  if (canEditJobs(user)) items.push({ page: "create", href: "/business/jobs/new", label: "Create job" });
+  if (canEditJobs(user)) {
+    items.push({ page: "create", href: "/business/jobs/new", label: "Create job", icon: PlusCircle });
+  }
   if (canManageInvoices(user) || (!isStaff(user) && user.role === "admin")) {
-    items.push({ page: "invoices", href: "/business/invoices", label: "Invoices" });
+    items.push({ page: "invoices", href: "/business/invoices", label: "Invoices", icon: Receipt });
   }
   return items;
 }
 
-/** Dark navigation shared by the staff and business screens. */
+/** Logo, navigation and the signed-in user: shown in the sidebar and in the phone menu. */
+function SidebarContent({ user, page }: { user: SessionUser; page: AdminPage }) {
+  return (
+    <div className="flex h-full flex-col gap-6 text-ink-foreground">
+      <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="shrink-0 self-start rounded-md">
+        <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="140px" className="h-10 w-auto" />
+      </Link>
+
+      <nav aria-label="Main">
+        <ul className="flex flex-col gap-1">
+          {navItems(user).map(({ page: itemPage, href, label, icon: Icon }) => (
+            <li key={itemPage}>
+              <Link
+                href={href}
+                aria-current={itemPage === page ? "page" : undefined}
+                className={cn(
+                  "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors",
+                  itemPage === page
+                    ? "bg-ink-raised text-ink-foreground"
+                    : "text-ink-muted hover:bg-ink-raised/60 hover:text-ink-foreground",
+                )}
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mt-auto flex flex-col gap-3 border-t border-ink-foreground/10 pt-4">
+        <p className="leading-tight">
+          <span className="block font-semibold">{user.name}</span>
+          <span className="block text-xs text-ink-muted">
+            {user.organisationName ?? "Staff"} · {user.role}
+          </span>
+        </p>
+        <form action={signOut}>
+          <Button type="submit" variant="inverse" size="touch" className="w-full">
+            <LogOut aria-hidden="true" />
+            Sign out
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+/** Sidebar navigation (a menu on phones) shared by the staff and business screens. */
 export function AdminShell({
   user,
   page,
@@ -42,51 +94,28 @@ export function AdminShell({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-40 bg-ink text-ink-foreground">
-        <div className="mx-auto flex min-h-16 max-w-[110rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
-          <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="shrink-0 rounded-md">
-            <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="120px" className="h-9 w-auto" />
-          </Link>
-          <nav aria-label="Main" className="flex flex-wrap gap-1">
-            {navItems(user).map((item) => (
-              <Link
-                key={item.page}
-                href={item.href}
-                aria-current={item.page === page ? "page" : undefined}
-                className={cn(
-                  "flex h-11 items-center rounded-lg px-3 text-sm font-semibold transition-colors",
-                  item.page === page
-                    ? "bg-ink-raised text-ink-foreground"
-                    : "text-ink-muted hover:text-ink-foreground",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="ms-auto flex items-center gap-3 text-sm">
-            <span className="hidden text-end leading-tight sm:block">
-              <span className="block font-semibold">{user.name}</span>
-              <span className="block text-xs text-ink-muted">
-                {user.organisationName ?? "Staff"} · {user.role}
-              </span>
-            </span>
-            <form action={signOut}>
-              <Button type="submit" variant="inverse" size="touch">
-                <LogOut aria-hidden="true" />
-                Sign out
-              </Button>
-            </form>
-          </div>
-        </div>
+    <div className="min-h-screen">
+      <aside className="fixed inset-y-0 start-0 z-40 hidden w-64 bg-ink p-4 lg:block">
+        <SidebarContent user={user} page={page} />
+      </aside>
+
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink px-4 lg:hidden">
+        <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="rounded-md">
+          <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="120px" className="h-9 w-auto" />
+        </Link>
+        <AdminMobileMenu>
+          <SidebarContent user={user} page={page} />
+        </AdminMobileMenu>
       </header>
-      <main className="mx-auto w-full max-w-[110rem] flex-1 px-4 py-6 sm:px-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-          {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+
+      <main className="px-4 py-6 sm:px-6 lg:ps-72">
+        <div className="mx-auto w-full max-w-[100rem]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+            {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+          </div>
+          {children}
         </div>
-        {children}
       </main>
     </div>
   );
