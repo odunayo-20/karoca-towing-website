@@ -3,10 +3,11 @@
  *
  * Confirmed by the business: city (Zadar) and the HAK partnership.
  * The business wants exactly one public phone number and one public email.
- * Taken from the company truck, pending explicit confirmation: the phone number.
+ * Chosen by the business as the main number (2026-11-30): 091 221 2599, also in the register.
  * STILL TO CONFIRM before publishing: round-the-clock availability
  * (see PROJECT_RULES.md §5).
- * Confirmed by the owner: the phone number is on WhatsApp.
+ * WhatsApp was confirmed for the previous number (098 212 599), NOT yet for 091 221 2599;
+ * `whatsapp` stays false until the owner confirms it.
  * From the public business register (companywall.hr, checked 2026-11-30):
  * the legal name, OIB, registered address and registration date.
  * STILL TO PROVIDE: `email` and `googleReviewsUrl`. They stay hidden while null.
@@ -53,6 +54,8 @@ interface Business {
   whatsapp: boolean;
   /** Google Business Profile reviews link; hidden on the site while null. */
   googleReviewsUrl: string | null;
+  /** Drivers take card payments on site. Until true, the request flow offers cash only. */
+  cardOnSite: boolean;
 }
 
 export const business: Business = {
@@ -65,13 +68,15 @@ export const business: Business = {
   },
   city: "Zadar",
   // International format so visitors from abroad can dial it as shown.
-  phone: { display: "+385 98 212 599", href: "tel:+38598212599" },
+  phone: { display: "+385 91 221 2599", href: "tel:+385912212599" },
   email: null,
   address: { street: "Murvica 57", postalCode: "23000", city: "Murvica" },
   openAllHours: false,
   hakPartner: true,
-  whatsapp: true,
+  whatsapp: false,
   googleReviewsUrl: null,
+  // STILL TO CONFIRM with the owner before switching on.
+  cardOnSite: false,
 };
 
 /** One-line postal address, e.g. "Murvica 57, 23000 Murvica". */

@@ -7,12 +7,20 @@ import { CALL_CTA_ATTRIBUTE, CallButton } from "@/components/call-button";
 import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
+/**
+ * Pages whose own buttons sit at the bottom of the screen, where the bar would
+ * cover them. The sticky header's call button stays in reach there.
+ */
+const pagesWithoutBar = ["/request"];
+
 /** Phone-only call bar, shown while no prominent call button is on screen. */
 export function MobileCallBar({ label }: { label: string }) {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const allowed = !pagesWithoutBar.some((page) => pathname.endsWith(page));
 
   useEffect(() => {
+    if (!allowed) return;
     const targets = document.querySelectorAll(`[${CALL_CTA_ATTRIBUTE}]`);
     const onScreen = new Set<Element>();
 
@@ -29,7 +37,7 @@ export function MobileCallBar({ label }: { label: string }) {
       observer.disconnect();
       setVisible(false);
     };
-  }, [pathname]);
+  }, [pathname, allowed]);
 
   return (
     <div

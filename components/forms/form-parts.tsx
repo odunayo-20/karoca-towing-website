@@ -7,12 +7,18 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
-/** Accessibility attributes for a form control and its error message. */
-export function fieldAria(id: string, hasError: boolean) {
+/** Size and background shared by the text inputs of every form. */
+export const inputClass = "h-12 bg-background px-3 text-base md:text-base";
+
+/** Accessibility attributes for a form control, its hint and its error message. */
+export function fieldAria(id: string, hasError: boolean, hasHint = false) {
+  const describedBy = [hasHint ? `${id}-hint` : null, hasError ? `${id}-error` : null]
+    .filter(Boolean)
+    .join(" ");
   return {
     id,
     "aria-invalid": hasError ? true : undefined,
-    "aria-describedby": hasError ? `${id}-error` : undefined,
+    "aria-describedby": describedBy || undefined,
   };
 }
 
@@ -21,12 +27,14 @@ interface FormFieldProps {
   label: string;
   /** Shown after the label, for example "(optional)". */
   optionalLabel?: string;
+  /** Short help under the label; pass `hasHint` to `fieldAria` so it is announced. */
+  hint?: string;
   error?: string | null;
   children: ReactNode;
 }
 
 /** Label, control and error message, wired together for screen readers. */
-export function FormField({ id, label, optionalLabel, error, children }: FormFieldProps) {
+export function FormField({ id, label, optionalLabel, hint, error, children }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={id} className="text-base font-semibold">
@@ -35,6 +43,11 @@ export function FormField({ id, label, optionalLabel, error, children }: FormFie
           <span className="font-normal text-muted-foreground">({optionalLabel})</span>
         ) : null}
       </Label>
+      {hint ? (
+        <p id={`${id}-hint`} className="-mt-1 text-sm text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
       {children}
       {error ? (
         <p id={`${id}-error`} className="text-sm font-medium text-destructive">

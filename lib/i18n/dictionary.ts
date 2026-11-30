@@ -2,6 +2,13 @@ import type { BookingFieldError } from "@/lib/booking/schema";
 import type { ServiceKey } from "@/lib/business";
 import type { GalleryCategory, GalleryPhotoId } from "@/lib/gallery";
 import type { ContactFieldError } from "@/lib/contact/schema";
+import type {
+  DestinationKind,
+  PaymentMethod,
+  Situation,
+  VehicleType,
+} from "@/lib/tow-request/options";
+import type { TowRequestFieldError } from "@/lib/tow-request/schema";
 
 import type { Locale } from "./config";
 
@@ -203,6 +210,56 @@ export interface Dictionary {
       sendAnother: string;
       errors: Record<BookingFieldError, string>;
     };
+  };
+  requestPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    /** Contains `{current}` and `{total}` placeholders. */
+    stepLabel: string;
+    back: string;
+    continue: string;
+    /** Link from the summary back to one step. */
+    change: string;
+    loading: string;
+    steps: Record<"pickup" | "details" | "destination" | "contact" | "review", string>;
+    pickup: { address: string; addressHint: string; note: string };
+    details: {
+      situationLabel: string;
+      situations: Record<Situation, string>;
+      vehicleLabel: string;
+      vehicles: Record<VehicleType, string>;
+      plate: string;
+      accidentWarning: string;
+    };
+    destination: {
+      kinds: Record<DestinationKind, TitledText>;
+      address: string;
+    };
+    contact: {
+      name: string;
+      phone: string;
+      phoneHint: string;
+      email: string;
+      payment: string;
+      payments: Record<PaymentMethod, string>;
+      /** Shown instead of the choice while only cash is offered. */
+      cashOnly: string;
+      notes: string;
+    };
+    review: {
+      priceNote: string;
+      privacy: string;
+      submit: string;
+    };
+    success: {
+      title: string;
+      /** Contains `{reference}` and `{phone}` placeholders. */
+      text: string;
+      urgent: string;
+      newRequest: string;
+    };
+    errors: Record<TowRequestFieldError, string>;
   };
   privacyPage: {
     meta: { title: string; description: string };

@@ -19,6 +19,7 @@ export type SitePath =
   | ""
   | "/services"
   | `/services/${ServiceSlug}`
+  | "/request"
   | "/booking"
   | "/how-it-works"
   | "/about"
@@ -32,6 +33,7 @@ export const sitePaths: SitePath[] = [
   "",
   "/services",
   ...serviceKeys.map((key) => `/services/${serviceSlugs[key]}` as const),
+  "/request",
   "/booking",
   "/how-it-works",
   "/about",

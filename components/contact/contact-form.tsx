@@ -12,6 +12,7 @@ import {
   FormPrivacyNote,
   FormSuccess,
   HoneypotField,
+  inputClass,
 } from "@/components/forms/form-parts";
 import { useFormSubmission } from "@/components/forms/use-form-submission";
 import { Button } from "@/components/ui/button";
@@ -31,8 +32,6 @@ interface ContactFormProps {
   locale: Locale;
   labels: FormLabels;
 }
-
-const inputClass = "h-12 bg-background px-3 text-base md:text-base";
 
 export function ContactForm({ locale, labels }: ContactFormProps) {
   const idPrefix = useId();

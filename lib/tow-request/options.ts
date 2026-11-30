@@ -14,6 +14,11 @@ export const vehicleTypes = ["car", "van", "motorbike", "truck"] as const;
 
 export type VehicleType = (typeof vehicleTypes)[number];
 
+/** "advise": the customer wants a suggestion on where to take the vehicle. */
+export const destinationKinds = ["advise", "address"] as const;
+
+export type DestinationKind = (typeof destinationKinds)[number];
+
 /** Paid to the driver on site; there is no online payment. */
 export const paymentMethods = ["cash", "card"] as const;
 

@@ -2,6 +2,7 @@
 
 import { eq } from "drizzle-orm";
 
+import { business } from "@/lib/business";
 import { getDb } from "@/lib/db/client";
 import { towRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
@@ -17,17 +18,21 @@ interface TowRequestSubmission extends BotSignals {
 
 /** What the request flow learns from the server. Never includes system details. */
 export type TowRequestResult =
-  | { ok: true; id: string }
+  | { ok: true; id: string; reference: number }
   | { ok: false; error: "invalid" | "rateLimited" | "unavailable" | "failed" };
 
 export async function submitTowRequest(
   submission: TowRequestSubmission,
 ): Promise<TowRequestResult> {
   // Bots get a fake success so they learn nothing; the id leads to a not-found page.
-  if (looksLikeBot(submission)) return { ok: true, id: crypto.randomUUID() };
+  if (looksLikeBot(submission)) return { ok: true, id: crypto.randomUUID(), reference: 0 };
 
   const parsed = towRequestSchema.safeParse(submission.fields);
   if (!parsed.success) return { ok: false, error: "invalid" };
+  // The flow only offers card when drivers take it.
+  if (parsed.data.contact.payment === "card" && !business.cardOnSite) {
+    return { ok: false, error: "invalid" };
+  }
 
   if (await isOverRateLimit("tow-request")) {
     return { ok: false, error: "rateLimited" };
@@ -72,7 +77,7 @@ export async function submitTowRequest(
         .where(eq(towRequests.id, row.id));
     }
 
-    return { ok: true, id: row.id };
+    return { ok: true, id: row.id, reference: row.reference };
   } catch (cause) {
     console.error("Saving the tow request failed:", cause);
     return { ok: false, error: "failed" };
@@ -93,9 +98,13 @@ function toRow(
     situation: details.situation,
     vehicleType: details.vehicle,
     plate: details.plate || null,
-    destinationAddress: destination.address || null,
-    destinationLat: destination.position?.lat ?? null,
-    destinationLng: destination.position?.lng ?? null,
+    ...(destination.kind === "address"
+      ? {
+          destinationAddress: destination.address,
+          destinationLat: destination.position?.lat ?? null,
+          destinationLng: destination.position?.lng ?? null,
+        }
+      : {}),
     customerName: contact.name,
     customerPhone: contact.phone,
     customerEmail: contact.email || null,
@@ -132,7 +141,7 @@ function alertText(
     `Pickup map: ${mapLink(pickup.position)}`,
     `Pickup note: ${pickup.note || "-"}`,
     "",
-    destination.address
+    destination.kind === "address"
       ? `Destination: ${destination.address}\nDestination map: ${mapLink(destination.position)}`
       : "Destination: customer wants advice",
     "",

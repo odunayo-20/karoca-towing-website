@@ -2,12 +2,13 @@ import { z } from "zod";
 
 import { requiredPhone } from "@/lib/forms/fields";
 
-import { paymentMethods, situations, vehicleTypes } from "./options";
+import { destinationKinds, paymentMethods, situations, vehicleTypes } from "./options";
 
 export type TowRequestFieldError =
   | "pickupRequired"
   | "situationRequired"
   | "vehicleRequired"
+  | "destinationRequired"
   | "textLong"
   | "nameRequired"
   | "phoneRequired"
@@ -48,11 +49,17 @@ export const towRequestSchema = z.object({
     vehicle: z.enum(vehicleTypes, { error: "vehicleRequired" satisfies TowRequestFieldError }),
     plate: optionalText(15),
   }),
-  /** Empty address: the customer wants advice on where to take the vehicle. */
-  destination: z.object({
-    address: optionalText(200),
-    position,
-  }),
+  /** "advise": the customer wants advice on where to take the vehicle; the address is ignored. */
+  destination: z
+    .object({
+      kind: z.enum(destinationKinds),
+      address: optionalText(200),
+      position,
+    })
+    .refine((destination) => destination.kind === "advise" || destination.address.length >= 3, {
+      error: "destinationRequired" satisfies TowRequestFieldError,
+      path: ["address"],
+    }),
   contact: z.object({
     name: z
       .string()
