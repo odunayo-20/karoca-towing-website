@@ -272,12 +272,53 @@ const it: Dictionary = {
   gallery: {
     meta: {
       title: "Galleria – Surać Towing",
-      description: "Foto dei mezzi e degli interventi di Surać Towing.",
+      description: "Foto dei mezzi, dei trasporti e degli interventi di soccorso stradale di Surać Towing a Zara.",
     },
     title: "I nostri mezzi al lavoro",
-    intro: "Foto dei nostri mezzi e dei nostri interventi.",
+    intro: "Uno sguardo ai nostri carro attrezzi, agli interventi di soccorso stradale e ai recuperi tra Zara e la Dalmazia.",
+    categories: {
+      all: "Tutte le foto",
+      towing: "Traino e trasporto",
+      recovery: "Recupero con verricello",
+      roadside: "Soccorso stradale",
+    },
+    lightbox: {
+      close: "Chiudi foto",
+      previous: "Foto precedente",
+      next: "Foto successiva",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
+      truckCoast: {
+        alt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
+        title: "Trasporto furgone lungo la costa",
+        location: "Costa di Zara",
+      },
+      fleetHighway: {
+        alt: "Carro attrezzi giallo Surać che trasporta una berlina argento sull'autostrada A1 al tramonto vicino al ponte di Maslenica",
+        title: "Trasporto veicoli sull'autostrada A1",
+        location: "Autostrada A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Intervento notturno su strada costiera con carro attrezzi giallo e lampeggianti ambra",
+        title: "Recupero notturno sulla litoranea",
+        location: "Strada costiera D8",
+      },
+      winchRecovery: {
+        alt: "Carro attrezzi giallo che recupera un SUV bianco dal ciglio sterrato di una strada dalmata",
+        title: "Recupero con verricello fuori carreggiata",
+        location: "Entroterra di Zara",
+      },
+      roadsideBattery: {
+        alt: "Tecnico del soccorso stradale che avvia la batteria di un'auto blu con avviatore portatile a Zara",
+        title: "Avviamento batteria sul posto",
+        location: "Zara",
+      },
+      urbanTowing: {
+        alt: "Carro attrezzi giallo che fissa un SUV grigio con cinghie sul molo vicino al porto traghetti di Zara",
+        title: "Carico al porto e in centro",
+        location: "Porto traghetti di Zara",
+      },
     },
   },
   shareLocation: {

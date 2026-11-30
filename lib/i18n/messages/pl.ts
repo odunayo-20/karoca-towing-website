@@ -272,12 +272,53 @@ const pl: Dictionary = {
   gallery: {
     meta: {
       title: "Galeria – Surać Towing",
-      description: "Zdjęcia pojazdów i zleceń Surać Towing.",
+      description: "Zdjęcia lawet, holowania i pomocy drogowej Surać Towing w okolicach Zadaru.",
     },
     title: "Nasze pojazdy w akcji",
-    intro: "Zdjęcia naszych pojazdów i zleceń.",
+    intro: "Zobacz nasze lawety, interwencje pomocy drogowej i wyciąganie pojazdów w Zadarze i Dalmacji.",
+    categories: {
+      all: "Wszystkie zdjęcia",
+      towing: "Holowanie i transport",
+      recovery: "Wyciąganie pojazdów",
+      roadside: "Pomoc drogowa",
+    },
+    lightbox: {
+      close: "Zamknij zdjęcie",
+      previous: "Poprzednie zdjęcie",
+      next: "Następne zdjęcie",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
+      truckCoast: {
+        alt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
+        title: "Transport busa wzdłuż wybrzeża",
+        location: "Wybrzeże Zadaru",
+      },
+      fleetHighway: {
+        alt: "Żółta laweta Surać przewożąca srebrnego sedana autostradą A1 o zachodzie słońca w pobliżu mostu Maslenica",
+        title: "Transport pojazdu autostradą A1",
+        location: "Autostrada A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Nocna interwencja na nadmorskiej drodze: żółta laweta z kogutami wciąga samochód na platformę",
+        title: "Nocna akcja na trasie nadmorskiej",
+        location: "Droga nadmorska D8",
+      },
+      winchRecovery: {
+        alt: "Żółta laweta wyciąga białego SUV-a wciągarką ze żwirowego pobocza dalmatyńskiej drogi",
+        title: "Wyciąganie wciągarką z pobocza",
+        location: "Okolice Zadaru",
+      },
+      roadsideBattery: {
+        alt: "Technik pomocy drogowej uruchamia akumulator niebieskiego auta przenośnym boosterem na parkingu w Zadarze",
+        title: "Awaryjne odpalanie akumulatora",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Żółta laweta zabezpieczająca szarego SUV-a pasami na kamiennym nabrzeżu przy porcie promowym w Zadarze",
+        title: "Załadunek w porcie i centrum",
+        location: "Port promowy Zadar",
+      },
     },
   },
   shareLocation: {

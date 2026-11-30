@@ -272,12 +272,53 @@ const sl: Dictionary = {
   gallery: {
     meta: {
       title: "Galerija – Surać Towing",
-      description: "Fotografije vozil in intervencij podjetja Surać Towing.",
+      description: "Fotografije vlečnih vozil, reševanja in pomoči na cesti podjetja Surać Towing v okolici Zadra.",
     },
     title: "Naša vozila na terenu",
-    intro: "Fotografije naših vozil in intervencij.",
+    intro: "Oglejte si naša vlečna vozila, intervencije pomoči na cesti in reševanja po Zadru in Dalmaciji.",
+    categories: {
+      all: "Vse fotografije",
+      towing: "Vleka in prevoz",
+      recovery: "Reševanje z vitlom",
+      roadside: "Pomoč na cesti",
+    },
+    lightbox: {
+      close: "Zapri fotografijo",
+      previous: "Prejšnja fotografija",
+      next: "Naslednja fotografija",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
+      truckCoast: {
+        alt: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
+        title: "Prevoz kombija ob obali",
+        location: "Zadarska obala",
+      },
+      fleetHighway: {
+        alt: "Rumeno vlečno vozilo Surać prevaža srebrno limuzino po avtocesti A1 ob sončnem zahodu pri mostu Maslenica",
+        title: "Prevoz vozila po avtocesti A1",
+        location: "Avtocesta A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Nočno reševanje avtomobila na nakladalno ploščad vlečnega vozila z rumenimi utripalkami ob obalni cesti",
+        title: "Nočna intervencija na magistrali",
+        location: "Jadranska magistrala D8",
+      },
+      winchRecovery: {
+        alt: "Rumeno vlečno vozilo z vitlom vleče bel SUV z makadamskega roba dalmatinske ceste",
+        title: "Izvlek z vitlom z bankine",
+        location: "Zadarsko zaledje",
+      },
+      roadsideBattery: {
+        alt: "Tehnik pomoči na cesti z zaganjalnikom polni akumulator modrega avtomobila na parkirišču v Zadru",
+        title: "Pomoč pri zagonu akumulatorja",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Rumeno vlečno vozilo s trakovi pritrjuje sivi SUV na kamniti rivi pri trajektnem pristanišču v Zadru",
+        title: "Nakladanje v pristanišču in centru",
+        location: "Trajektno pristanišče Zadar",
+      },
     },
   },
   shareLocation: {

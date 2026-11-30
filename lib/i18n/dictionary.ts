@@ -1,6 +1,6 @@
 import type { BookingFieldError } from "@/lib/booking/schema";
 import type { ServiceKey } from "@/lib/business";
-import type { GalleryPhotoId } from "@/lib/gallery";
+import type { GalleryCategory, GalleryPhotoId } from "@/lib/gallery";
 import type { ContactFieldError } from "@/lib/contact/schema";
 
 import type { Locale } from "./config";
@@ -149,8 +149,19 @@ export interface Dictionary {
     meta: { title: string; description: string };
     title: string;
     intro: string;
-    /** Alt text: what each photo in `lib/gallery.ts` shows. */
-    photos: Record<GalleryPhotoId, string>;
+    categories: Record<GalleryCategory, string>;
+    lightbox: {
+      close: string;
+      previous: string;
+      next: string;
+      /** Contains `{current}` and `{total}` placeholders. */
+      counter: string;
+    };
+    /** Alt text, title, and location for each photo in `lib/gallery.ts`. */
+    photos: Record<
+      GalleryPhotoId,
+      { alt: string; title: string; location: string }
+    >;
   };
   shareLocation: {
     button: string;

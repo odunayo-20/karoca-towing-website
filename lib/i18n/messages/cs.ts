@@ -272,12 +272,53 @@ const cs: Dictionary = {
   gallery: {
     meta: {
       title: "Galerie – Surać Towing",
-      description: "Fotografie vozidel a zásahů společnosti Surać Towing.",
+      description: "Fotografie odtahových vozů, vyprošťování a silniční asistence Surać Towing v okolí Zadaru.",
     },
     title: "Naše vozidla v akci",
-    intro: "Fotografie našich vozidel a zásahů.",
+    intro: "Podívejte se na naše odtahové vozy, silniční asistenci a vyprošťování v Zadaru a Dalmácii.",
+    categories: {
+      all: "Všechny fotky",
+      towing: "Odtah a přeprava",
+      recovery: "Vyprošťování",
+      roadside: "Silniční asistence",
+    },
+    lightbox: {
+      close: "Zavřít fotografii",
+      previous: "Předchozí fotografie",
+      next: "Další fotografie",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
+      truckCoast: {
+        alt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
+        title: "Přeprava dodávky po pobřeží",
+        location: "Zadarské pobřeží",
+      },
+      fleetHighway: {
+        alt: "Žlutý odtahový vůz Surać převáží stříbrný sedan po dálnici A1 při západu slunce u mostu Maslenica",
+        title: "Přeprava vozidla po dálnici A1",
+        location: "Dálnice A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Noční zásah na pobřežní silnici: žlutý odtahový vůz s majáky nakládá osobní auto",
+        title: "Noční vyproštění na magistrále",
+        location: "Pobřežní silnice D8",
+      },
+      winchRecovery: {
+        alt: "Žlutý odtahový vůz vyprošťuje bílé SUV navijákem ze štěrkové krajnice v Dalmácii",
+        title: "Vyproštění navijákem z krajnice",
+        location: "Zadarské vnitrozemí",
+      },
+      roadsideBattery: {
+        alt: "Technik silniční asistence startuje baterii modrého vozu přenosným boosterem na parkovišti v Zadaru",
+        title: "Startování baterie na místě",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Žlutý odtahový vůz upevňuje šedé SUV popruhy na kamenném nábřeží u trajektového přístavu v Zadaru",
+        title: "Nakládka v přístavu a centru",
+        location: "Trajektový přístav Zadar",
+      },
     },
   },
   shareLocation: {

@@ -36,8 +36,8 @@ export default async function GalleryPage({
         intro={gallery.intro}
         callLabel={dictionary.hero.callCta}
       />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-        <GalleryGrid photos={gallery.photos} />
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+        <GalleryGrid gallery={gallery} />
       </div>
       <CtaSection dictionary={dictionary} />
     </>

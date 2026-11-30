@@ -272,12 +272,53 @@ const en: Dictionary = {
   gallery: {
     meta: {
       title: "Gallery – Surać Towing",
-      description: "Photos of Surać Towing’s trucks and jobs.",
+      description: "Photos of Surać Towing’s trucks, recovery operations, and roadside assistance around Zadar.",
     },
     title: "Our trucks at work",
-    intro: "Photos of our trucks and jobs.",
+    intro: "A closer look at our flatbed fleet, roadside assistance, and vehicle recoveries across Zadar and Dalmatia.",
+    categories: {
+      all: "All photos",
+      towing: "Towing & Transport",
+      recovery: "Recovery & Winch",
+      roadside: "Roadside Assistance",
+    },
+    lightbox: {
+      close: "Close photo",
+      previous: "Previous photo",
+      next: "Next photo",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Surać tow truck carrying a damaged van along a coastal road",
+      truckCoast: {
+        alt: "Surać tow truck carrying a damaged van along a coastal road",
+        title: "Coastal van transport",
+        location: "Zadar Coast",
+      },
+      fleetHighway: {
+        alt: "Yellow Surać flatbed tow truck transporting a silver sedan on the A1 highway at sunset near Maslenica bridge",
+        title: "A1 highway vehicle transport",
+        location: "A1 Dalmatina · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Surać flatbed tow truck with amber beacons winching a car onto the tilted bed at night on a coastal road",
+        title: "Nighttime coastal recovery",
+        location: "D8 Coastal Road",
+      },
+      winchRecovery: {
+        alt: "Yellow flatbed tow truck recovering a white SUV from a rocky gravel roadside in Dalmatia",
+        title: "Off-shoulder winch recovery",
+        location: "Zadar Hinterland",
+      },
+      roadsideBattery: {
+        alt: "Roadside technician jump-starting a blue car battery with a portable booster pack in a sunny Zadar parking lot",
+        title: "On-site battery jump-start",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Yellow flatbed tow truck securing a grey SUV with wheel straps along the stone quayside near the Zadar ferry port",
+        title: "Port & city-centre loading",
+        location: "Zadar Ferry Port",
+      },
     },
   },
   shareLocation: {

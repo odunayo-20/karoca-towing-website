@@ -272,12 +272,53 @@ const es: Dictionary = {
   gallery: {
     meta: {
       title: "Galería – Surać Towing",
-      description: "Fotos de las grúas y los trabajos de Surać Towing.",
+      description: "Fotos de las grúas, rescates y asistencia en carretera de Surać Towing en Zadar.",
     },
     title: "Nuestras grúas en acción",
-    intro: "Fotos de nuestras grúas y trabajos.",
+    intro: "Un vistazo a nuestra flota de plataforma, asistencia en carretera y rescates en Zadar y Dalmacia.",
+    categories: {
+      all: "Todas las fotos",
+      towing: "Grúa y transporte",
+      recovery: "Rescate con cabrestante",
+      roadside: "Asistencia en carretera",
+    },
+    lightbox: {
+      close: "Cerrar foto",
+      previous: "Foto anterior",
+      next: "Foto siguiente",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Grúa de Surać transportando una furgoneta dañada por una carretera costera",
+      truckCoast: {
+        alt: "Grúa de Surać transportando una furgoneta dañada por una carretera costera",
+        title: "Transporte de furgoneta en la costa",
+        location: "Costa de Zadar",
+      },
+      fleetHighway: {
+        alt: "Grúa amarilla Surać transportando un sedán plateado por la autopista A1 al atardecer cerca del puente de Maslenica",
+        title: "Transporte de vehículos en la A1",
+        location: "Autopista A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Rescate nocturno en carretera costera: grúa amarilla con luces ámbar subiendo un coche a la plataforma",
+        title: "Intervención nocturna en carretera",
+        location: "Carretera costera D8",
+      },
+      winchRecovery: {
+        alt: "Grúa amarilla rescatando con cabrestante un SUV blanco del arcén de grava en Dalmacia",
+        title: "Rescate con cabrestante fuera de calzada",
+        location: "Interior de Zadar",
+      },
+      roadsideBattery: {
+        alt: "Técnico de asistencia en carretera arrancando la batería de un coche azul con arrancador portátil en Zadar",
+        title: "Arranque de batería in situ",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Grúa amarilla asegurando un SUV gris con cinchas en el muelle junto al puerto de ferris de Zadar",
+        title: "Carga en el puerto y centro",
+        location: "Puerto de ferris de Zadar",
+      },
     },
   },
   shareLocation: {

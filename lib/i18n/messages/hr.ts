@@ -272,12 +272,53 @@ const hr: Dictionary = {
   gallery: {
     meta: {
       title: "Galerija – Surać Towing",
-      description: "Fotografije vozila i intervencija Surać Towinga.",
+      description: "Fotografije vozila, vuče i intervencija pomoći na cesti Surać Towinga na području Zadra.",
     },
     title: "Naša vozila na terenu",
-    intro: "Fotografije naših vozila i intervencija.",
+    intro: "Pogledajte naša šlep vozila, intervencije pomoći na cesti i izvlačenja diljem Zadra i Dalmacije.",
+    categories: {
+      all: "Sve fotografije",
+      towing: "Vuča i prijevoz",
+      recovery: "Izvlačenje vozila",
+      roadside: "Pomoć na cesti",
+    },
+    lightbox: {
+      close: "Zatvori fotografiju",
+      previous: "Prethodna fotografija",
+      next: "Sljedeća fotografija",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Surać šlep vozilo prevozi oštećeni kombi uz obalnu cestu",
+      truckCoast: {
+        alt: "Surać šlep vozilo prevozi oštećeni kombi uz obalnu cestu",
+        title: "Prijevoz kombija uz obalu",
+        location: "Zadarska obala",
+      },
+      fleetHighway: {
+        alt: "Žuto šlep vozilo Surać prevozi srebrnu limuzinu autocestom A1 u sumrak pokraj Masleničkog mosta",
+        title: "Prijevoz vozila autocestom A1",
+        location: "Autocesta A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Noćno izvlačenje automobila na navoz šlep vozila s upaljenim žutim rotirkama uz jadransku magistralu",
+        title: "Noćna intervencija na magistrali",
+        location: "Jadranska magistrala D8",
+      },
+      winchRecovery: {
+        alt: "Šlep vozilo s vitlom izvlači bijeli SUV sa šljunčanog ruba dalmatinske ceste",
+        title: "Izvlačenje vitlom s bankine",
+        location: "Zadarsko zaleđe",
+      },
+      roadsideBattery: {
+        alt: "Tehničar pomoći na cesti pokreće akumulator plavog automobila prijenosnim boosterom na parkiralištu u Zadru",
+        title: "Pokretanje akumulatora na terenu",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Utovar sivog SUV-a na žutu platformu šlep vozila uz kamenu rivu kod trajektne luke u Zadru",
+        title: "Utovar u gradskoj jezgri i luci",
+        location: "Trajektna luka Zadar",
+      },
     },
   },
   shareLocation: {

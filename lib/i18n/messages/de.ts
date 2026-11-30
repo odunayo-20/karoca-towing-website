@@ -272,12 +272,53 @@ const de: Dictionary = {
   gallery: {
     meta: {
       title: "Galerie – Surać Towing",
-      description: "Fotos der Fahrzeuge und Einsätze von Surać Towing.",
+      description: "Fotos der Fahrzeuge, Abschleppfahrten und Pannenhilfe-Einsätze von Surać Towing rund um Zadar.",
     },
     title: "Unsere Fahrzeuge im Einsatz",
-    intro: "Fotos unserer Fahrzeuge und Einsätze.",
+    intro: "Einblicke in unsere Abschleppflotte, Pannenhilfe und Bergungseinsätze in Zadar und Dalmatien.",
+    categories: {
+      all: "Alle Fotos",
+      towing: "Abschleppen & Transport",
+      recovery: "Bergung & Seilwinde",
+      roadside: "Pannenhilfe",
+    },
+    lightbox: {
+      close: "Foto schließen",
+      previous: "Vorheriges Foto",
+      next: "Nächstes Foto",
+      counter: "{current} / {total}",
+    },
     photos: {
-      truckCoast: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
+      truckCoast: {
+        alt: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
+        title: "Transporter-Bergung an der Küste",
+        location: "Küste bei Zadar",
+      },
+      fleetHighway: {
+        alt: "Gelber Surać-Abschleppwagen transportiert eine silberne Limousine bei Sonnenuntergang auf der Autobahn A1 nahe der Maslenica-Brücke",
+        title: "Fahrzeugtransport auf der A1",
+        location: "Autobahn A1 · Maslenica",
+      },
+      nightRecovery: {
+        alt: "Nachteinsatz auf der Küstenstraße: gelber Abschleppwagen mit Warnleuchten lädt einen Pkw auf die Ladefläche",
+        title: "Nächtlicher Einsatz an der Küste",
+        location: "Küstenstraße D8",
+      },
+      winchRecovery: {
+        alt: "Gelber Abschleppwagen zieht einen weißen SUV mit der Seilwinde vom Schotterrand einer dalmatinischen Straße",
+        title: "Seilwinden-Bergung abseits der Fahrbahn",
+        location: "Hinterland von Zadar",
+      },
+      roadsideBattery: {
+        alt: "Pannendienst-Techniker gibt einem blauen Pkw in Zadar Starthilfe mit einem tragbaren Booster",
+        title: "Starthilfe vor Ort",
+        location: "Zadar",
+      },
+      urbanTowing: {
+        alt: "Gelber Abschleppwagen sichert einen grauen SUV mit Spanngurten am Kai nahe dem Fährhafen von Zadar",
+        title: "Verladung am Hafen & Zentrum",
+        location: "Fährhafen Zadar",
+      },
     },
   },
   shareLocation: {
