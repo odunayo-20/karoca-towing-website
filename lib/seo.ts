@@ -23,6 +23,7 @@ export const sitePaths = [
   "/about",
   "/help",
   "/contact",
+  "/privacy",
 ] as const;
 
 export type SitePath = (typeof sitePaths)[number];

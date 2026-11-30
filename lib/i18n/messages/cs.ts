@@ -248,6 +248,7 @@ const cs: Dictionary = {
       optional: "nepovinné",
       message: "Zpráva",
       privacy: "Vaše údaje použijeme jen k odpovědi na vaši zprávu.",
+      privacyLink: "Zásady ochrany osobních údajů",
       submit: "Odeslat zprávu",
       submitting: "Odesíláme…",
       successTitle: "Zpráva odeslána",
@@ -265,10 +266,77 @@ const cs: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Zásady ochrany osobních údajů – Surać Towing",
+      description: "Jak Surać Towing zpracovává osobní údaje na tomto webu: kontaktní formulář, hosting, statistiky a vaše práva.",
+    },
+    title: "Zásady ochrany osobních údajů",
+    intro: "Jaké osobní údaje tento web zpracovává, proč a jaká máte práva.",
+    sections: [
+      {
+        title: "Kdo je správcem",
+        paragraphs: [
+          "Správcem osobních údajů zpracovávaných na tomto webu je {name}, {city}, Chorvatsko. Kontaktovat nás můžete telefonicky na čísle {phone}.",
+        ],
+      },
+      {
+        title: "Kontaktní formulář",
+        paragraphs: [
+          "Když odešlete zprávu, obdržíme vaše jméno, e-mailovou adresu, telefonní číslo (pokud ho uvedete), vaši zprávu a jazyk použité stránky. Formulář nám je pošle e-mailem prostřednictvím služby pro doručování e-mailů Resend. Neukládají se do databáze na tomto webu.",
+          "Tyto údaje používáme pouze k odpovědi na vaši zprávu. Právním základem je vaše žádost (čl. 6 odst. 1 písm. b) GDPR) a náš oprávněný zájem odpovídat na dotazy (čl. 6 odst. 1 písm. f) GDPR). Zprávy uchováváme jen po dobu nezbytnou k vyřízení vašeho dotazu, pokud zákon nevyžaduje delší uchování.",
+        ],
+      },
+      {
+        title: "Telefonní hovory",
+        paragraphs: [
+          "Když nám zavoláte, vidíme vaše telefonní číslo a údaje, které nám sdělíte, například polohu a vozidlo, používáme k tomu, abychom vám pomohli.",
+        ],
+      },
+      {
+        title: "Hosting a zabezpečení",
+        paragraphs: [
+          "Tento web je hostován u služby Vercel. Jako každý webový server zpracovává vaši IP adresu a technické údaje o každém požadavku, aby mohl zobrazit stránky a udržet web v bezpečí. Abychom omezili zneužití kontaktního formuláře, vaše IP adresa se krátce drží v paměti serveru a neukládá se.",
+        ],
+      },
+      {
+        title: "Statistiky",
+        paragraphs: [
+          "Používáme Vercel Web Analytics a Speed Insights k počítání návštěv, ke zjištění, které stránky a tlačítka se používají, a k měření rychlosti načítání. Nepoužívají soubory cookie a neidentifikují vás osobně.",
+        ],
+      },
+      {
+        title: "Soubory cookie",
+        paragraphs: [
+          "Tento web nepoužívá soubory cookie.",
+        ],
+      },
+      {
+        title: "Předávání mimo EU",
+        paragraphs: [
+          "Vercel a Resend mohou zpracovávat údaje mimo Evropskou unii. Takové předávání se opírá o záruky vyžadované GDPR, například o standardní smluvní doložky Evropské komise.",
+        ],
+      },
+      {
+        title: "Písma a odkazy na jiné weby",
+        paragraphs: [
+          "Písma se načítají z tohoto webu, takže se poskytovatelům písem neposílají žádné údaje. Jiné weby, na které odkazujeme, například HAK, mají vlastní zásady ochrany osobních údajů.",
+        ],
+      },
+      {
+        title: "Vaše práva",
+        paragraphs: [
+          "Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku a právo na přenositelnost údajů. Chcete-li tato práva uplatnit, zavolejte nám na {phone}.",
+          "Stížnost můžete podat také chorvatskému Úřadu pro ochranu osobních údajů (AZOP) na azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Všechna práva vyhrazena.",
     languages: "Jazyk",
     pagesTitle: "Stránky",
+    privacy: "Ochrana osobních údajů",
   },
 };
 

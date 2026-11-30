@@ -248,6 +248,7 @@ const en: Dictionary = {
       optional: "optional",
       message: "Message",
       privacy: "We use your details only to reply to your message.",
+      privacyLink: "Privacy policy",
       submit: "Send message",
       submitting: "Sending…",
       successTitle: "Message sent",
@@ -265,10 +266,77 @@ const en: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Privacy policy – Surać Towing",
+      description: "How Surać Towing handles personal data on this website: contact form, hosting, statistics and your rights.",
+    },
+    title: "Privacy policy",
+    intro: "What personal data this website processes, why, and what rights you have.",
+    sections: [
+      {
+        title: "Who is responsible",
+        paragraphs: [
+          "{name}, {city}, Croatia, is responsible for the personal data processed on this website. You can reach us by phone at {phone}.",
+        ],
+      },
+      {
+        title: "Contact form",
+        paragraphs: [
+          "When you send a message, we receive your name, email address, phone number (if you give it), your message and the language of the page you used. The form sends this to us by email through Resend, an email delivery service. It is not saved in a database on this website.",
+          "We use these details only to reply to you. The legal basis is your request (Art. 6(1)(b) GDPR) and our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR). We keep messages only as long as we need them to handle your request, unless the law requires us to keep them longer.",
+        ],
+      },
+      {
+        title: "Phone calls",
+        paragraphs: [
+          "When you call us, we see your phone number and use the details you give us, such as your location and vehicle, to help you.",
+        ],
+      },
+      {
+        title: "Hosting and security",
+        paragraphs: [
+          "This website is hosted by Vercel. Like any web server, it processes your IP address and technical details of each request to deliver pages and keep the site secure. To limit abuse of the contact form, your IP address is held briefly in server memory and is not stored.",
+        ],
+      },
+      {
+        title: "Statistics",
+        paragraphs: [
+          "We use Vercel Web Analytics and Speed Insights to count visits, see which pages and buttons are used, and measure loading speed. They do not use cookies and do not identify you personally.",
+        ],
+      },
+      {
+        title: "Cookies",
+        paragraphs: [
+          "This website does not use cookies.",
+        ],
+      },
+      {
+        title: "Transfers outside the EU",
+        paragraphs: [
+          "Vercel and Resend may process data outside the European Union. Such transfers rely on the safeguards required by the GDPR, such as the European Commission’s standard contractual clauses.",
+        ],
+      },
+      {
+        title: "Fonts and links to other websites",
+        paragraphs: [
+          "Fonts are served from this website, so no data is sent to font providers. Other websites we link to, such as HAK, have their own privacy policies.",
+        ],
+      },
+      {
+        title: "Your rights",
+        paragraphs: [
+          "You have the right to access, correct or delete your data, to restrict or object to its processing, and to data portability. To use these rights, call us at {phone}.",
+          "You can also lodge a complaint with the Croatian Personal Data Protection Agency (AZOP) at azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "All rights reserved.",
     languages: "Language",
     pagesTitle: "Pages",
+    privacy: "Privacy policy",
   },
 };
 

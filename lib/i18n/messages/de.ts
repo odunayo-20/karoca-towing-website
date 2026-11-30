@@ -248,6 +248,7 @@ const de: Dictionary = {
       optional: "optional",
       message: "Nachricht",
       privacy: "Wir verwenden Ihre Angaben nur, um auf Ihre Nachricht zu antworten.",
+      privacyLink: "Datenschutzerklärung",
       submit: "Nachricht senden",
       submitting: "Wird gesendet…",
       successTitle: "Nachricht gesendet",
@@ -265,10 +266,77 @@ const de: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Datenschutzerklärung – Surać Towing",
+      description: "Wie Surać Towing personenbezogene Daten auf dieser Website verarbeitet: Kontaktformular, Hosting, Statistik und Ihre Rechte.",
+    },
+    title: "Datenschutzerklärung",
+    intro: "Welche personenbezogenen Daten diese Website verarbeitet, warum, und welche Rechte Sie haben.",
+    sections: [
+      {
+        title: "Verantwortlicher",
+        paragraphs: [
+          "Verantwortlich für die auf dieser Website verarbeiteten personenbezogenen Daten ist {name}, {city}, Kroatien. Sie erreichen uns telefonisch unter {phone}.",
+        ],
+      },
+      {
+        title: "Kontaktformular",
+        paragraphs: [
+          "Wenn Sie eine Nachricht senden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer (falls angegeben), Ihre Nachricht und die Sprache der verwendeten Seite. Das Formular sendet uns diese Daten per E-Mail über den E-Mail-Versanddienst Resend. Sie werden nicht in einer Datenbank auf dieser Website gespeichert.",
+          "Wir verwenden diese Daten nur, um Ihnen zu antworten. Rechtsgrundlage ist Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Wir bewahren Nachrichten nur so lange auf, wie wir sie zur Bearbeitung Ihrer Anfrage benötigen, sofern das Gesetz keine längere Aufbewahrung vorschreibt.",
+        ],
+      },
+      {
+        title: "Telefonanrufe",
+        paragraphs: [
+          "Wenn Sie uns anrufen, sehen wir Ihre Telefonnummer und nutzen Ihre Angaben, etwa Standort und Fahrzeug, um Ihnen zu helfen.",
+        ],
+      },
+      {
+        title: "Hosting und Sicherheit",
+        paragraphs: [
+          "Diese Website wird bei Vercel gehostet. Wie jeder Webserver verarbeitet sie Ihre IP-Adresse und technische Daten jeder Anfrage, um Seiten auszuliefern und die Sicherheit zu gewährleisten. Um Missbrauch des Kontaktformulars zu begrenzen, wird Ihre IP-Adresse kurzzeitig im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert.",
+        ],
+      },
+      {
+        title: "Statistik",
+        paragraphs: [
+          "Wir nutzen Vercel Web Analytics und Speed Insights, um Besuche zu zählen, zu sehen, welche Seiten und Schaltflächen genutzt werden, und die Ladegeschwindigkeit zu messen. Sie verwenden keine Cookies und identifizieren Sie nicht persönlich.",
+        ],
+      },
+      {
+        title: "Cookies",
+        paragraphs: [
+          "Diese Website verwendet keine Cookies.",
+        ],
+      },
+      {
+        title: "Übermittlung außerhalb der EU",
+        paragraphs: [
+          "Vercel und Resend können Daten außerhalb der Europäischen Union verarbeiten. Solche Übermittlungen stützen sich auf die von der DSGVO vorgeschriebenen Garantien, etwa die Standardvertragsklauseln der Europäischen Kommission.",
+        ],
+      },
+      {
+        title: "Schriften und Links zu anderen Websites",
+        paragraphs: [
+          "Schriften werden von dieser Website geladen, daher werden keine Daten an Schriftanbieter übermittelt. Andere Websites, auf die wir verlinken, etwa HAK, haben eigene Datenschutzerklärungen.",
+        ],
+      },
+      {
+        title: "Ihre Rechte",
+        paragraphs: [
+          "Sie haben das Recht auf Auskunft, Berichtigung oder Löschung Ihrer Daten, auf Einschränkung der Verarbeitung, auf Widerspruch und auf Datenübertragbarkeit. Um diese Rechte auszuüben, rufen Sie uns unter {phone} an.",
+          "Sie können sich außerdem bei der kroatischen Datenschutzbehörde (AZOP) unter azop.hr beschweren.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Alle Rechte vorbehalten.",
     languages: "Sprache",
     pagesTitle: "Seiten",
+    privacy: "Datenschutz",
   },
 };
 

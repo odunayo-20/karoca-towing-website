@@ -248,6 +248,7 @@ const sl: Dictionary = {
       optional: "neobvezno",
       message: "Sporočilo",
       privacy: "Vaše podatke uporabimo samo za odgovor na sporočilo.",
+      privacyLink: "Politika zasebnosti",
       submit: "Pošlji sporočilo",
       submitting: "Pošiljanje …",
       successTitle: "Sporočilo je poslano",
@@ -265,10 +266,77 @@ const sl: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Politika zasebnosti – Surać Towing",
+      description: "Kako Surać Towing obdeluje osebne podatke na tej spletni strani: kontaktni obrazec, gostovanje, statistika in vaše pravice.",
+    },
+    title: "Politika zasebnosti",
+    intro: "Katere osebne podatke obdeluje ta spletna stran, zakaj in kakšne pravice imate.",
+    sections: [
+      {
+        title: "Upravljavec",
+        paragraphs: [
+          "Upravljavec osebnih podatkov, ki se obdelujejo na tej spletni strani, je {name}, {city}, Hrvaška. Dosegljivi smo po telefonu na številki {phone}.",
+        ],
+      },
+      {
+        title: "Kontaktni obrazec",
+        paragraphs: [
+          "Ko pošljete sporočilo, prejmemo vaše ime, e-poštni naslov, telefonsko številko (če jo navedete), sporočilo in jezik uporabljene strani. Obrazec nam jih pošlje po e-pošti prek storitve za pošiljanje e-pošte Resend. Ne shranjujejo se v podatkovno bazo na tej spletni strani.",
+          "Te podatke uporabljamo le za odgovor na vaše sporočilo. Pravna podlaga je vaša zahteva (člen 6(1)(b) GDPR) in naš zakoniti interes, da odgovarjamo na povpraševanja (člen 6(1)(f) GDPR). Sporočila hranimo le toliko časa, kolikor jih potrebujemo za obravnavo vašega povpraševanja, razen če zakon zahteva daljšo hrambo.",
+        ],
+      },
+      {
+        title: "Telefonski klici",
+        paragraphs: [
+          "Ko nas pokličete, vidimo vašo telefonsko številko in podatke, ki nam jih poveste, na primer lokacijo in vozilo, uporabimo za pomoč.",
+        ],
+      },
+      {
+        title: "Gostovanje in varnost",
+        paragraphs: [
+          "Ta spletna stran gostuje pri storitvi Vercel. Kot vsak spletni strežnik obdeluje vaš naslov IP in tehnične podatke vsake zahteve, da prikaže strani in ohranja varnost. Da omejimo zlorabo kontaktnega obrazca, se vaš naslov IP za kratek čas hrani v pomnilniku strežnika in se ne shranjuje.",
+        ],
+      },
+      {
+        title: "Statistika",
+        paragraphs: [
+          "Uporabljamo Vercel Web Analytics in Speed Insights, da štejemo obiske, vidimo, katere strani in gumbi se uporabljajo, ter merimo hitrost nalaganja. Ne uporabljajo piškotkov in vas osebno ne prepoznajo.",
+        ],
+      },
+      {
+        title: "Piškotki",
+        paragraphs: [
+          "Ta spletna stran ne uporablja piškotkov.",
+        ],
+      },
+      {
+        title: "Prenos zunaj EU",
+        paragraphs: [
+          "Vercel in Resend lahko obdelujeta podatke zunaj Evropske unije. Takšni prenosi temeljijo na zaščitnih ukrepih, ki jih zahteva GDPR, na primer na standardnih pogodbenih klavzulah Evropske komisije.",
+        ],
+      },
+      {
+        title: "Pisave in povezave na druge strani",
+        paragraphs: [
+          "Pisave se nalagajo s te spletne strani, zato se ponudnikom pisav ne pošiljajo nobeni podatki. Druge strani, na katere se povezujemo, na primer HAK, imajo lastne politike zasebnosti.",
+        ],
+      },
+      {
+        title: "Vaše pravice",
+        paragraphs: [
+          "Imate pravico do dostopa do svojih podatkov, do njihovega popravka ali izbrisa, do omejitve obdelave, do ugovora in do prenosljivosti podatkov. Za uveljavljanje teh pravic nas pokličite na {phone}.",
+          "Pritožbo lahko vložite tudi pri hrvaški Agenciji za varstvo osebnih podatkov (AZOP) na azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Vse pravice pridržane.",
     languages: "Jezik",
     pagesTitle: "Strani",
+    privacy: "Politika zasebnosti",
   },
 };
 

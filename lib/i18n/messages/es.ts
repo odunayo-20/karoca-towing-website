@@ -248,6 +248,7 @@ const es: Dictionary = {
       optional: "opcional",
       message: "Mensaje",
       privacy: "Usamos tus datos solo para responder a tu mensaje.",
+      privacyLink: "Política de privacidad",
       submit: "Enviar mensaje",
       submitting: "Enviando…",
       successTitle: "Mensaje enviado",
@@ -265,10 +266,77 @@ const es: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Política de privacidad – Surać Towing",
+      description: "Cómo trata Surać Towing los datos personales en este sitio web: formulario de contacto, alojamiento, estadísticas y tus derechos.",
+    },
+    title: "Política de privacidad",
+    intro: "Qué datos personales trata este sitio web, por qué y qué derechos tienes.",
+    sections: [
+      {
+        title: "Responsable del tratamiento",
+        paragraphs: [
+          "El responsable de los datos personales tratados en este sitio web es {name}, {city}, Croacia. Puedes contactarnos por teléfono en el {phone}.",
+        ],
+      },
+      {
+        title: "Formulario de contacto",
+        paragraphs: [
+          "Cuando envías un mensaje, recibimos tu nombre, dirección de correo electrónico, número de teléfono (si lo indicas), tu mensaje y el idioma de la página que usaste. El formulario nos los envía por correo electrónico a través de Resend, un servicio de envío de correo. No se guardan en ninguna base de datos de este sitio web.",
+          "Usamos estos datos solo para responderte. La base jurídica es tu solicitud (art. 6.1.b del RGPD) y nuestro interés legítimo en responder consultas (art. 6.1.f del RGPD). Conservamos los mensajes solo el tiempo necesario para atender tu solicitud, salvo que la ley exija conservarlos más tiempo.",
+        ],
+      },
+      {
+        title: "Llamadas telefónicas",
+        paragraphs: [
+          "Cuando nos llamas, vemos tu número de teléfono y usamos los datos que nos das, como tu ubicación y tu vehículo, para ayudarte.",
+        ],
+      },
+      {
+        title: "Alojamiento y seguridad",
+        paragraphs: [
+          "Este sitio web está alojado en Vercel. Como cualquier servidor web, trata tu dirección IP y los datos técnicos de cada solicitud para mostrar las páginas y mantener el sitio seguro. Para limitar el abuso del formulario de contacto, tu dirección IP se guarda brevemente en la memoria del servidor y no se almacena.",
+        ],
+      },
+      {
+        title: "Estadísticas",
+        paragraphs: [
+          "Usamos Vercel Web Analytics y Speed Insights para contar visitas, ver qué páginas y botones se usan y medir la velocidad de carga. No usan cookies y no te identifican personalmente.",
+        ],
+      },
+      {
+        title: "Cookies",
+        paragraphs: [
+          "Este sitio web no usa cookies.",
+        ],
+      },
+      {
+        title: "Transferencias fuera de la UE",
+        paragraphs: [
+          "Vercel y Resend pueden tratar datos fuera de la Unión Europea. Estas transferencias se basan en las garantías exigidas por el RGPD, como las cláusulas contractuales tipo de la Comisión Europea.",
+        ],
+      },
+      {
+        title: "Fuentes y enlaces a otros sitios",
+        paragraphs: [
+          "Las fuentes se cargan desde este sitio web, por lo que no se envían datos a proveedores de fuentes. Otros sitios a los que enlazamos, como HAK, tienen sus propias políticas de privacidad.",
+        ],
+      },
+      {
+        title: "Tus derechos",
+        paragraphs: [
+          "Tienes derecho a acceder a tus datos, rectificarlos o suprimirlos, a limitar su tratamiento u oponerte a él, y a la portabilidad de los datos. Para ejercer estos derechos, llámanos al {phone}.",
+          "También puedes presentar una reclamación ante la Agencia croata de Protección de Datos Personales (AZOP) en azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Todos los derechos reservados.",
     languages: "Idioma",
     pagesTitle: "Páginas",
+    privacy: "Privacidad",
   },
 };
 

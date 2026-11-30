@@ -123,6 +123,8 @@ export interface Dictionary {
       optional: string;
       message: string;
       privacy: string;
+      /** Link text to the privacy page, shown after `privacy`. */
+      privacyLink: string;
       submit: string;
       submitting: string;
       successTitle: string;
@@ -135,7 +137,19 @@ export interface Dictionary {
       };
     };
   };
-  footer: { rights: string; languages: string; pagesTitle: string };
+  privacyPage: {
+    meta: { title: string; description: string };
+    title: string;
+    intro: string;
+    /** Paragraphs may contain `{name}`, `{city}` and `{phone}` placeholders. */
+    sections: { title: string; paragraphs: string[] }[];
+  };
+  footer: {
+    rights: string;
+    languages: string;
+    pagesTitle: string;
+    privacy: string;
+  };
 }
 
 const loaders: Record<Locale, () => Promise<{ default: Dictionary }>> = {

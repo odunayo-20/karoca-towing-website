@@ -95,9 +95,17 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
       <div className="border-t border-ink-foreground/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-5 pb-28 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:pb-5">
           <LanguageLinks locale={locale} label={footer.languages} inline />
-          <p className="text-sm text-ink-muted">
-            © {business.name}. {footer.rights}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+            <Link
+              href={`/${locale}/privacy`}
+              className="inline-flex min-h-10 items-center underline underline-offset-4 hover:text-ink-foreground"
+            >
+              {footer.privacy}
+            </Link>
+            <p>
+              © {business.name}. {footer.rights}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

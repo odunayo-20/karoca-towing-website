@@ -248,6 +248,7 @@ const pl: Dictionary = {
       optional: "opcjonalnie",
       message: "Wiadomość",
       privacy: "Twoich danych używamy wyłącznie, aby odpowiedzieć na wiadomość.",
+      privacyLink: "Polityka prywatności",
       submit: "Wyślij wiadomość",
       submitting: "Wysyłanie…",
       successTitle: "Wiadomość wysłana",
@@ -265,10 +266,77 @@ const pl: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Polityka prywatności – Surać Towing",
+      description: "Jak Surać Towing przetwarza dane osobowe na tej stronie: formularz kontaktowy, hosting, statystyki i Twoje prawa.",
+    },
+    title: "Polityka prywatności",
+    intro: "Jakie dane osobowe przetwarza ta strona, w jakim celu i jakie masz prawa.",
+    sections: [
+      {
+        title: "Administrator danych",
+        paragraphs: [
+          "Administratorem danych osobowych przetwarzanych na tej stronie jest {name}, {city}, Chorwacja. Możesz skontaktować się z nami telefonicznie pod numerem {phone}.",
+        ],
+      },
+      {
+        title: "Formularz kontaktowy",
+        paragraphs: [
+          "Gdy wysyłasz wiadomość, otrzymujemy Twoje imię, adres e-mail, numer telefonu (jeśli go podasz), treść wiadomości i język używanej strony. Formularz przesyła nam te dane e-mailem za pośrednictwem usługi wysyłki e-maili Resend. Nie są one zapisywane w bazie danych na tej stronie.",
+          "Wykorzystujemy te dane wyłącznie po to, aby Ci odpowiedzieć. Podstawą prawną jest Twoje zapytanie (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes w odpowiadaniu na zapytania (art. 6 ust. 1 lit. f RODO). Przechowujemy wiadomości tylko tak długo, jak jest to potrzebne do obsługi Twojego zapytania, chyba że prawo wymaga dłuższego przechowywania.",
+        ],
+      },
+      {
+        title: "Rozmowy telefoniczne",
+        paragraphs: [
+          "Gdy do nas dzwonisz, widzimy Twój numer telefonu i wykorzystujemy przekazane informacje, takie jak lokalizacja i pojazd, aby Ci pomóc.",
+        ],
+      },
+      {
+        title: "Hosting i bezpieczeństwo",
+        paragraphs: [
+          "Ta strona jest hostowana przez Vercel. Jak każdy serwer WWW przetwarza Twój adres IP i dane techniczne każdego żądania, aby wyświetlać strony i dbać o bezpieczeństwo. Aby ograniczyć nadużycia formularza kontaktowego, Twój adres IP jest krótko przechowywany w pamięci serwera i nie jest zapisywany.",
+        ],
+      },
+      {
+        title: "Statystyki",
+        paragraphs: [
+          "Korzystamy z Vercel Web Analytics i Speed Insights, aby liczyć wizyty, sprawdzać, które strony i przyciski są używane, oraz mierzyć szybkość ładowania. Nie używają one plików cookie i nie identyfikują Cię osobiście.",
+        ],
+      },
+      {
+        title: "Pliki cookie",
+        paragraphs: [
+          "Ta strona nie używa plików cookie.",
+        ],
+      },
+      {
+        title: "Przekazywanie danych poza UE",
+        paragraphs: [
+          "Vercel i Resend mogą przetwarzać dane poza Unią Europejską. Takie przekazywanie opiera się na zabezpieczeniach wymaganych przez RODO, takich jak standardowe klauzule umowne Komisji Europejskiej.",
+        ],
+      },
+      {
+        title: "Czcionki i linki do innych stron",
+        paragraphs: [
+          "Czcionki są ładowane z tej strony, więc żadne dane nie są wysyłane do dostawców czcionek. Inne strony, do których prowadzą nasze linki, na przykład HAK, mają własne polityki prywatności.",
+        ],
+      },
+      {
+        title: "Twoje prawa",
+        paragraphs: [
+          "Masz prawo dostępu do swoich danych, ich sprostowania lub usunięcia, ograniczenia przetwarzania, wniesienia sprzeciwu oraz przenoszenia danych. Aby skorzystać z tych praw, zadzwoń do nas pod numer {phone}.",
+          "Możesz również złożyć skargę do chorwackiej Agencji Ochrony Danych Osobowych (AZOP) na stronie azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Wszelkie prawa zastrzeżone.",
     languages: "Język",
     pagesTitle: "Strony",
+    privacy: "Polityka prywatności",
   },
 };
 

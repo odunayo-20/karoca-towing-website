@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { useForm, type FieldError } from "react-hook-form";
 
 import { sendContactMessage } from "@/app/[lang]/contact/actions";
@@ -195,7 +196,15 @@ export function ContactForm({ locale, labels }: ContactFormProps) {
         />
       </div>
 
-      <p className="text-sm text-muted-foreground">{labels.privacy}</p>
+      <p className="text-sm text-muted-foreground">
+        {labels.privacy}{" "}
+        <Link
+          href={`/${locale}/privacy`}
+          className="font-medium text-foreground underline underline-offset-4"
+        >
+          {labels.privacyLink}
+        </Link>
+      </p>
 
       {serverError ? (
         <p

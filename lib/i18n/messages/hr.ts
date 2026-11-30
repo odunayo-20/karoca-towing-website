@@ -248,6 +248,7 @@ const hr: Dictionary = {
       optional: "neobavezno",
       message: "Poruka",
       privacy: "Vaše podatke koristimo samo kako bismo odgovorili na poruku.",
+      privacyLink: "Pravila privatnosti",
       submit: "Pošalji poruku",
       submitting: "Šaljemo…",
       successTitle: "Poruka je poslana",
@@ -265,10 +266,77 @@ const hr: Dictionary = {
       },
     },
   },
+  privacyPage: {
+    meta: {
+      title: "Pravila privatnosti – Surać Towing",
+      description: "Kako Surać Towing postupa s osobnim podacima na ovoj web stranici: kontakt obrazac, hosting, statistika i vaša prava.",
+    },
+    title: "Pravila privatnosti",
+    intro: "Koje osobne podatke ova web stranica obrađuje, zašto i koja su vaša prava.",
+    sections: [
+      {
+        title: "Tko je odgovoran",
+        paragraphs: [
+          "Za osobne podatke koji se obrađuju na ovoj web stranici odgovoran je {name}, {city}, Hrvatska. Možete nas kontaktirati telefonom na {phone}.",
+        ],
+      },
+      {
+        title: "Kontakt obrazac",
+        paragraphs: [
+          "Kada pošaljete poruku, primamo vaše ime, adresu e-pošte, broj telefona (ako ga navedete), vašu poruku i jezik stranice koju ste koristili. Obrazac nam to šalje e-poštom putem usluge za dostavu e-pošte Resend. Podaci se ne spremaju u bazu podataka na ovoj web stranici.",
+          "Te podatke koristimo samo kako bismo vam odgovorili. Pravna osnova je vaš zahtjev (čl. 6. st. 1. t. (b) GDPR-a) i naš legitimni interes da odgovaramo na upite (čl. 6. st. 1. t. (f) GDPR-a). Poruke čuvamo samo dok su nam potrebne za rješavanje vašeg upita, osim ako zakon ne zahtijeva duže čuvanje.",
+        ],
+      },
+      {
+        title: "Telefonski pozivi",
+        paragraphs: [
+          "Kada nas nazovete, vidimo vaš broj telefona i koristimo podatke koje nam date, poput vaše lokacije i vozila, kako bismo vam pomogli.",
+        ],
+      },
+      {
+        title: "Hosting i sigurnost",
+        paragraphs: [
+          "Ova web stranica smještena je kod usluge Vercel. Kao i svaki web poslužitelj, obrađuje vašu IP adresu i tehničke podatke o svakom zahtjevu kako bi prikazala stranice i održala sigurnost. Kako bismo spriječili zlouporabu kontakt obrasca, vaša se IP adresa kratko drži u memoriji poslužitelja i ne sprema se.",
+        ],
+      },
+      {
+        title: "Statistika",
+        paragraphs: [
+          "Koristimo Vercel Web Analytics i Speed Insights kako bismo brojali posjete, vidjeli koje se stranice i gumbi koriste te mjerili brzinu učitavanja. Ne koriste kolačiće i ne identificiraju vas osobno.",
+        ],
+      },
+      {
+        title: "Kolačići",
+        paragraphs: [
+          "Ova web stranica ne koristi kolačiće.",
+        ],
+      },
+      {
+        title: "Prijenos izvan EU-a",
+        paragraphs: [
+          "Vercel i Resend mogu obrađivati podatke izvan Europske unije. Takvi se prijenosi temelje na zaštitnim mjerama koje zahtijeva GDPR, poput standardnih ugovornih klauzula Europske komisije.",
+        ],
+      },
+      {
+        title: "Fontovi i poveznice na druge stranice",
+        paragraphs: [
+          "Fontovi se učitavaju s ove web stranice, pa se podaci ne šalju pružateljima fontova. Druge stranice na koje upućujemo, poput HAK-a, imaju vlastita pravila privatnosti.",
+        ],
+      },
+      {
+        title: "Vaša prava",
+        paragraphs: [
+          "Imate pravo na pristup, ispravak ili brisanje svojih podataka, na ograničenje obrade ili prigovor na obradu te na prenosivost podataka. Za ostvarivanje tih prava nazovite nas na {phone}.",
+          "Pritužbu možete podnijeti i Agenciji za zaštitu osobnih podataka (AZOP) na azop.hr.",
+        ],
+      },
+    ],
+  },
   footer: {
     rights: "Sva prava pridržana.",
     languages: "Jezik",
     pagesTitle: "Stranice",
+    privacy: "Pravila privatnosti",
   },
 };
 

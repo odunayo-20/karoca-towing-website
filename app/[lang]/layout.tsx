@@ -1,12 +1,17 @@
-import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import "../globals.css";
 
+import { brandColors } from "@/components/brand-mark";
+import { CallTracking } from "@/components/call-tracking";
 import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { LocalBusinessJsonLd } from "@/components/local-business-json-ld";
 import { business } from "@/lib/business";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -26,6 +31,9 @@ const plexCondensed = IBM_Plex_Sans_Condensed({
   display: "swap",
 });
 
+/** Colours the phone browser bar to match the dark header. */
+export const viewport: Viewport = { themeColor: brandColors.ink };
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
@@ -41,6 +49,9 @@ export async function generateMetadata({
     metadataBase: siteUrl,
     title: meta.title.replace("{city}", business.city),
     description: meta.description.replace("{city}", business.city),
+    // The share image itself comes from opengraph-image.tsx.
+    openGraph: { type: "website", siteName: business.name },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -62,6 +73,10 @@ export default async function LocaleLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter locale={lang} dictionary={dictionary} />
         <MobileCallBar label={dictionary.hero.callCta} />
+        <LocalBusinessJsonLd locale={lang} dictionary={dictionary} />
+        <CallTracking />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
