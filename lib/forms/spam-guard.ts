@@ -3,7 +3,7 @@ import "server-only";
 import { headers } from "next/headers";
 
 import type { BotSignals } from "@/lib/forms/result";
-import { isRateLimited } from "@/lib/rate-limit";
+import { isRateLimitedDb } from "@/lib/rate-limit-db";
 
 /** Submissions faster than this are treated as bots. */
 const MIN_FILL_TIME_MS = 3000;
@@ -16,13 +16,34 @@ export function looksLikeBot({ website, fillTimeMs }: BotSignals): boolean {
   return Boolean(website) || fillTimeMs < MIN_FILL_TIME_MS;
 }
 
-/** The visitor's IP address as reported by the host's proxy. */
+/**
+ * The visitor's IP address as the host's proxy saw it. The first value of
+ * `x-forwarded-for` is whatever the visitor sent, so it is never used: the
+ * platform's own headers come first, then the LAST forwarded value, which is the
+ * one our nearest proxy added.
+ */
 export async function clientIp(): Promise<string> {
   const requestHeaders = await headers();
-  return requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const forwarded = requestHeaders.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return (
+    requestHeaders.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    requestHeaders.get("x-real-ip")?.trim() ||
+    forwarded ||
+    "unknown"
+  );
 }
 
-/** Counts a submission for this form and connection; true once over the limit. */
+/** Counts a submission for this form and connection; true once over the limit. Kept in the database. */
 export async function isOverRateLimit(form: string): Promise<boolean> {
-  return isRateLimited(`${form}:${await clientIp()}`, RATE_LIMIT);
+  return isRateLimitedDb(`${form}:${await clientIp()}`, RATE_LIMIT);
+}
+
+/**
+ * Limits what one form can do overall and to one email address, so it cannot be
+ * used to flood the inbox or to mail-bomb a third party with confirmation emails.
+ */
+export async function isOverAbuseLimit(form: string, email?: string): Promise<boolean> {
+  const hour = 60 * 60 * 1000;
+  if (await isRateLimitedDb(`${form}:all`, { limit: 300, windowMs: hour })) return true;
+  return email ? isRateLimitedDb(`${form}:to:${email.toLowerCase()}`, { limit: 3, windowMs: hour }) : false;
 }

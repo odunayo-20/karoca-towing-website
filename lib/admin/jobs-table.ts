@@ -4,6 +4,7 @@ import { and, asc, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from "
 
 import { getDb } from "@/lib/db/client";
 import { organisations, towRequests } from "@/lib/db/schema";
+import { isUuid } from "@/lib/uuid";
 
 import { zagrebLocalToDate } from "./format";
 import { jobSources, jobStatuses, type JobSource, type JobStatus } from "./options";
@@ -27,7 +28,12 @@ export interface JobFilters {
 }
 
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";
-const isoDate = (value: string) => (/^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null);
+/** An ISO date that is also a real calendar day ("2026-99-99" and "2026-02-30" are rejected). */
+const isoDate = (value: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const parsed = new Date(`${value}T12:00:00Z`);
+  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value ? null : value;
+};
 
 /** Reads the filters from the page's search params, ignoring anything invalid. */
 export function readFilters(query: Record<string, string | string[] | undefined>): JobFilters {
@@ -40,13 +46,14 @@ export function readFilters(query: Record<string, string | string[] | undefined>
   return {
     statuses,
     source: (jobSources as readonly string[]).includes(source) ? (source as JobSource) : null,
-    organisationId: /^[0-9a-f-]{36}$/i.test(organisationId) ? organisationId : null,
+    organisationId: isUuid(organisationId) ? organisationId : null,
     search: first(query.q).trim().slice(0, 80),
     from: isoDate(first(query.from)),
     to: isoDate(first(query.to)),
     sort: (sortKeys as readonly string[]).includes(first(query.sort)) ? (first(query.sort) as SortKey) : "created",
     dir: first(query.dir) === "asc" ? "asc" : "desc",
-    page: Math.max(1, Number.parseInt(first(query.page), 10) || 1),
+    // A page number is clamped so a huge value cannot overflow the offset.
+    page: Math.min(10000, Math.max(1, Number.parseInt(first(query.page), 10) || 1)),
   };
 }
 

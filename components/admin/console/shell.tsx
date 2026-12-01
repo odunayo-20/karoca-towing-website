@@ -2,6 +2,7 @@ import {
   Building2,
   Inbox,
   KanbanSquare,
+  Truck,
   LayoutDashboard,
   ListChecks,
   LogOut,
@@ -27,6 +28,7 @@ export type ConsolePage =
   | "overview"
   | "jobs"
   | "board"
+  | "drivers"
   | "businesses"
   | "leads"
   | "invoices"
@@ -64,6 +66,7 @@ async function Navigation({ user, page }: { user: SessionUser; page: ConsolePage
         { page: "overview", href: "/admin", label: "Overview", icon: LayoutDashboard },
         { page: "jobs", href: "/admin/jobs", label: "Jobs", icon: ListChecks, badge: waiting },
         { page: "board", href: "/admin/board", label: "Dispatch board", icon: KanbanSquare },
+        { page: "drivers", href: "/admin/drivers", label: "Drivers", icon: Truck },
       ],
     },
     {

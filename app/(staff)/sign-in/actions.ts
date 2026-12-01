@@ -38,7 +38,9 @@ export async function signIn(_state: SignInState, formData: FormData): Promise<S
   const email = parsed.success ? parsed.data.email : "invalid";
   if (
     (await isRateLimitedDb(`sign-in:${ip}:${email}`, { limit: 8, windowMs: window })) ||
-    (await isRateLimitedDb(`sign-in-ip:${ip}`, { limit: 30, windowMs: window }))
+    (await isRateLimitedDb(`sign-in-ip:${ip}`, { limit: 30, windowMs: window })) ||
+    // Whatever address the guesses come from, one account only gets so many tries an hour.
+    (await isRateLimitedDb(`sign-in-email:${email}`, { limit: 20, windowMs: 60 * 60 * 1000 }))
   ) {
     return { error: "Too many attempts. Wait a few minutes and try again." };
   }

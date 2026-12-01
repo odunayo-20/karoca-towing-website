@@ -16,6 +16,7 @@ import {
   timeAgo,
   vehicleLabels,
 } from "@/lib/admin/format";
+import { activeDrivers } from "@/lib/admin/drivers";
 import { getJob, getJobEvents, isLate, listOrganisations } from "@/lib/admin/jobs";
 import { jobsHref, pageSize, queryJobs, readFilters, type SortKey } from "@/lib/admin/jobs-table";
 import { jobSources, jobStatuses, sourceLabels, statusLabels } from "@/lib/admin/options";
@@ -41,10 +42,11 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
   const filters = readFilters(query);
   const selectedId = (Array.isArray(query.job) ? query.job[0] : query.job) ?? "";
 
-  const [{ rows, total }, organisations, selected] = await Promise.all([
+  const [{ rows, total }, organisations, selected, drivers] = await Promise.all([
     queryJobs(filters),
     listOrganisations(),
     getJob(selectedId, undefined),
+    activeDrivers(),
   ]);
   const events = selected ? await getJobEvents(selected.id) : [];
   const now = currentTime();
@@ -85,7 +87,7 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
       user={user}
       page="jobs"
       title="Jobs"
-      description={`${total} ${total === 1 ? "job" : "jobs"}${hasFilters ? " match these filters" : " in total"}.`}
+      description={`${total} ${total === 1 ? "job" : "jobs"}${hasFilters ? (total === 1 ? " matches" : " match") + " these filters" : " in total"}.`}
       actions={
         <>
           <AutoRefresh />
@@ -265,6 +267,8 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
                     priceText={selected.priceCents === null ? "" : String(selected.priceCents / 100)}
                     hasPrice={selected.priceCents !== null}
                     priceLocked={selected.invoiceId !== null}
+                    drivers={drivers}
+                    driverId={selected.driverId}
                     driverName={selected.driverName ?? ""}
                     canDelete={user.role === "admin"}
                   />

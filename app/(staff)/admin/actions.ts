@@ -16,7 +16,8 @@ import { formatMoney } from "@/lib/admin/format";
 import { jobStatuses, nextStatus, statusLabels, type JobStatus } from "@/lib/admin/options";
 import { actingUser, canEditJobs, isStaff } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
-import { jobEvents, towRequests } from "@/lib/db/schema";
+import { drivers, jobEvents, towRequests } from "@/lib/db/schema";
+import { isUuid } from "@/lib/uuid";
 import { notifyCustomer } from "@/lib/tow-request/notify";
 
 const jobId = z.uuid();
@@ -121,10 +122,16 @@ export async function cancelJob(id: string, reason: string): Promise<ActionResul
   if (!job || job.status === "completed" || job.status === "cancelled") {
     return failed("This job is already finished.");
   }
-  await db
+  const cancelled = await db
     .update(towRequests)
     .set({ status: "cancelled", cancelledAt: new Date() })
-    .where(and(eq(towRequests.id, id), eq(towRequests.status, job.status)));
+    .where(and(eq(towRequests.id, id), eq(towRequests.status, job.status)))
+    .returning({ id: towRequests.id });
+  // Someone moved the job on in the meantime: say so, rather than log a cancellation that did not happen.
+  if (cancelled.length === 0) {
+    refresh();
+    return failed("Someone else just changed this job. Refreshed.");
+  }
   await db.insert(jobEvents).values({
     jobId: id,
     userId: user.id,
@@ -139,7 +146,8 @@ export async function cancelJob(id: string, reason: string): Promise<ActionResul
 const detailsInput = z.object({
   id: jobId,
   price: z.string().max(12),
-  driver: z.string().trim().max(80),
+  /** A driver's id, "" for nobody, or "keep" to leave a name typed before drivers existed. */
+  driverId: z.string().max(40),
   reason: z.string().trim().max(300),
 });
 
@@ -163,13 +171,25 @@ export async function saveJobDetails(input: z.input<typeof detailsInput>): Promi
   if (priceChanged && job.priceCents !== null && parsed.data.reason.length < 3) {
     return failed("Say why the price changes. It is kept in the audit trail.");
   }
-  const driver = parsed.data.driver || null;
-  const driverChanged = driver !== job.driverName;
+  let driverIdNext = job.driverId;
+  let driverNameNext = job.driverName;
+  if (parsed.data.driverId === "") {
+    driverIdNext = null;
+    driverNameNext = null;
+  } else if (parsed.data.driverId !== "keep") {
+    if (!isUuid(parsed.data.driverId)) return failed("Choose a driver from the list.");
+    const [driver] = await db.select().from(drivers).where(eq(drivers.id, parsed.data.driverId)).limit(1);
+    if (!driver) return failed("Choose a driver from the list.");
+    if (!driver.active && driver.id !== job.driverId) return failed("This driver is turned off.");
+    driverIdNext = driver.id;
+    driverNameNext = driver.name;
+  }
+  const driverChanged = driverIdNext !== job.driverId || driverNameNext !== job.driverName;
   if (!priceChanged && !driverChanged) return done;
 
   await db
     .update(towRequests)
-    .set({ priceCents, driverName: driver })
+    .set({ priceCents, driverId: driverIdNext, driverName: driverNameNext })
     .where(eq(towRequests.id, job.id));
 
   const events: (typeof jobEvents.$inferInsert)[] = [];
@@ -188,7 +208,7 @@ export async function saveJobDetails(input: z.input<typeof detailsInput>): Promi
       jobId: job.id,
       userId: user.id,
       kind: "driver",
-      detail: driver ? `Driver: ${driver}` : "Driver removed",
+      detail: driverNameNext ? `Driver: ${driverNameNext}` : "Driver removed",
     });
   }
   await db.insert(jobEvents).values(events);
@@ -206,6 +226,8 @@ export async function addJobNote(id: string, note: string): Promise<ActionResult
   if (!db) return databaseUnavailable;
   const parsed = noteInput.safeParse({ id, note });
   if (!parsed.success) return failed("Write a note first.");
+  const [exists] = await db.select({ id: towRequests.id }).from(towRequests).where(eq(towRequests.id, parsed.data.id)).limit(1);
+  if (!exists) return failed("This job was not found.");
   await db.insert(jobEvents).values({
     jobId: parsed.data.id,
     userId: user.id,

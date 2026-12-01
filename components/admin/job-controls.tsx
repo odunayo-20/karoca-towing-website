@@ -25,20 +25,27 @@ interface JobControlsProps {
   priceText: string;
   hasPrice: boolean;
   priceLocked: boolean;
+  /** Drivers who can be assigned. */
+  drivers: { id: string; name: string }[];
+  /** The assigned driver, or null. */
+  driverId: string | null;
+  /** A name typed before drivers existed, with no driver record behind it. */
   driverName: string;
   /** An administrator may delete a new or cancelled job that is not on an invoice. */
   canDelete?: boolean;
 }
 
 /** What the dispatcher can do with the chosen job: move it on, price it, assign a driver, cancel. */
-export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, driverName, canDelete = false }: JobControlsProps) {
+export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, drivers, driverId, driverName, canDelete = false }: JobControlsProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [confirmingCancel, setConfirmingCancel] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [price, setPrice] = useState(priceText);
-  const [driver, setDriver] = useState(driverName);
+  // "keep" leaves a name that was typed before drivers were records.
+  const typedOnly = driverId === null && driverName !== "";
+  const [driver, setDriver] = useState(driverId ?? (typedOnly ? "keep" : ""));
   const [reason, setReason] = useState("");
   const [note, setNote] = useState("");
   const [cancelReason, setCancelReason] = useState("");
@@ -74,7 +81,7 @@ export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, d
           className="flex flex-col gap-3"
           onSubmit={(event) => {
             event.preventDefault();
-            run(() => saveJobDetails({ id: jobId, price, driver, reason }), () => setReason(""));
+            run(() => saveJobDetails({ id: jobId, price, driverId: driver, reason }), () => setReason(""));
           }}
         >
           <div className="grid grid-cols-2 gap-3">
@@ -89,13 +96,20 @@ export function JobControls({ jobId, status, priceText, hasPrice, priceLocked, d
               />
             </FormField>
             <FormField id={`driver-${jobId}`} label="Driver">
-              <Input
+              <select
                 {...fieldAria(`driver-${jobId}`, false)}
                 value={driver}
                 onChange={(event) => setDriver(event.target.value)}
-                maxLength={80}
-                className={inputClass}
-              />
+                className="h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <option value="">No driver yet</option>
+                {typedOnly ? <option value="keep">{driverName} (typed name)</option> : null}
+                {drivers.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
+                  </option>
+                ))}
+              </select>
             </FormField>
           </div>
           {hasPrice && priceChanged ? (

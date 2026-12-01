@@ -15,7 +15,8 @@ import { userRoles } from "@/lib/admin/options";
 import { actingUser, isStaff } from "@/lib/auth/guard";
 import { hashPassword } from "@/lib/auth/password";
 import { getDb } from "@/lib/db/client";
-import { organisations, sessions, users } from "@/lib/db/schema";
+import { drivers, organisations, sessions, users } from "@/lib/db/schema";
+import { isUuid } from "@/lib/uuid";
 
 /** Only our own administrators manage customers and the team. */
 const staffAdmin = () => actingUser((user) => isStaff(user) && user.role === "admin");
@@ -150,6 +151,34 @@ export async function resetPassword(id: string, password: string): Promise<Actio
 
   await db.update(users).set({ passwordHash: await hashPassword(password) }).where(eq(users.id, id));
   await db.delete(sessions).where(eq(sessions.userId, id));
+  refresh();
+  return done;
+}
+
+const driverInput = z.object({
+  name: z.string().trim().min(2, "Enter the driver's name.").max(80),
+  phone: z.string().trim().max(30, "Keep the phone number under 30 characters."),
+});
+
+/** Adds a driver who can be assigned to jobs. */
+export async function createDriver(input: z.input<typeof driverInput>): Promise<ActionResult> {
+  if (!(await staffAdmin())) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  const parsed = driverInput.safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  await db.insert(drivers).values({ name: parsed.data.name, phone: parsed.data.phone || null });
+  refresh();
+  return done;
+}
+
+/** Turns a driver off or on. A driver who is off stays on their old jobs but cannot get new ones. */
+export async function setDriverActive(id: string, active: boolean): Promise<ActionResult> {
+  if (!(await staffAdmin())) return notAllowed;
+  const db = getDb();
+  if (!db) return databaseUnavailable;
+  if (!isUuid(id)) return failed("This driver was not found.");
+  await db.update(drivers).set({ active }).where(eq(drivers.id, id));
   refresh();
   return done;
 }

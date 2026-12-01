@@ -21,5 +21,5 @@ export const config = {
   // Skip Next.js internals, the staff and business areas (English only, no
   // language prefix), the generated app icons (served without an extension),
   // and any path that looks like a file (has an extension).
-  matcher: ["/((?!_next|api|account|admin|dispatch|business|sign-in|icon$|apple-icon$|.*\\..*).*)"],
+  matcher: ["/((?!_next|api$|api/|account$|account/|admin$|admin/|dispatch$|dispatch/|business$|business/|sign-in$|sign-in/|icon$|apple-icon$|.*\\..*).*)"],
 };

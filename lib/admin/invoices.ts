@@ -5,6 +5,7 @@ import { and, desc, eq, gte, sql, type SQL } from "drizzle-orm";
 import { isStaff } from "@/lib/auth/guard";
 import type { SessionUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
+import { isUuid } from "@/lib/uuid";
 import { invoices, organisations, towRequests, users } from "@/lib/db/schema";
 
 /** "INV-0004" */
@@ -56,7 +57,7 @@ export async function listInvoices(scope: SQL | undefined, since: Date): Promise
 
 export async function getInvoice(id: string, scope: SQL | undefined) {
   const db = getDb();
-  if (!db || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (!db || !isUuid(id)) return null;
   const [invoice] = await db
     .select({
       id: invoices.id,

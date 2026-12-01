@@ -8,7 +8,7 @@ import { towRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
 import { notifyCustomer } from "@/lib/tow-request/notify";
 import type { BotSignals } from "@/lib/forms/result";
-import { isOverRateLimit, looksLikeBot } from "@/lib/forms/spam-guard";
+import { isOverAbuseLimit, isOverRateLimit, looksLikeBot } from "@/lib/forms/spam-guard";
 import { isLocale } from "@/lib/i18n/config";
 import { towRequestSchema, type TowRequest } from "@/lib/tow-request/schema";
 
@@ -35,7 +35,10 @@ export async function submitTowRequest(
     return { ok: false, error: "invalid" };
   }
 
-  if (await isOverRateLimit("tow-request")) {
+  if (
+    (await isOverRateLimit("tow-request")) ||
+    (await isOverAbuseLimit("tow-request", parsed.data.contact.email || undefined))
+  ) {
     return { ok: false, error: "rateLimited" };
   }
 

@@ -5,6 +5,7 @@ import { and, desc, eq, gte, ilike, inArray, isNotNull, or, sql, type SQL } from
 import type { SessionUser } from "@/lib/auth/session";
 import { isStaff } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
+import { isUuid } from "@/lib/uuid";
 import { jobEvents, organisations, towRequests, users } from "@/lib/db/schema";
 
 import { currentTime, minutesBetween } from "./format";
@@ -83,7 +84,7 @@ export async function countJobsByTab(scope: SQL | undefined): Promise<Record<Job
 
 export async function getJob(id: string, scope: SQL | undefined): Promise<Job | null> {
   const db = getDb();
-  if (!db || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (!db || !isUuid(id)) return null;
   const [job] = await db
     .select()
     .from(towRequests)
@@ -100,10 +101,17 @@ export interface JobEventRow {
   userName: string | null;
 }
 
-export async function getJobEvents(jobId: string): Promise<JobEventRow[]> {
+/** What people outside our staff may read in a job's history. Internal notes, prices and driver changes stay private. */
+const customerVisibleKinds = ["created", "status", "dispute", "invoice"];
+
+/**
+ * A job's history. For staff it is everything with author names; for a business
+ * customer it is only the lines they should see, without staff names.
+ */
+export async function getJobEvents(jobId: string, viewer: "staff" | "customer" = "staff"): Promise<JobEventRow[]> {
   const db = getDb();
   if (!db) return [];
-  return db
+  const rows = await db
     .select({
       id: jobEvents.id,
       kind: jobEvents.kind,
@@ -113,9 +121,15 @@ export async function getJobEvents(jobId: string): Promise<JobEventRow[]> {
     })
     .from(jobEvents)
     .leftJoin(users, eq(users.id, jobEvents.userId))
-    .where(eq(jobEvents.jobId, jobId))
+    .where(
+      and(
+        eq(jobEvents.jobId, jobId),
+        viewer === "customer" ? inArray(jobEvents.kind, customerVisibleKinds) : undefined,
+      ),
+    )
     .orderBy(desc(jobEvents.createdAt))
     .limit(50);
+  return viewer === "customer" ? rows.map((row) => ({ ...row, userName: null })) : rows;
 }
 
 export async function listOrganisations() {

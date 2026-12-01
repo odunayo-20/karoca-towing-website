@@ -14,12 +14,14 @@ import {
   notAllowed,
   type ActionResult,
 } from "@/lib/admin/action-result";
-import { zagrebLocalToDate } from "@/lib/admin/format";
+import { zagrebLocalToDate, zagrebToday } from "@/lib/admin/format";
+import { invoiceLabel } from "@/lib/admin/invoices";
 import { jobFormSchema, type JobFormInput } from "@/lib/admin/job-schema";
 import { actingUser, canEditJobs, canManageInvoices, isStaff } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
 import { invoices, jobEvents, organisations, towRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
+import { isRateLimitedDb } from "@/lib/rate-limit-db";
 import { notifyCustomer } from "@/lib/tow-request/notify";
 
 export type CreateJobResult = ActionResult;
@@ -30,6 +32,11 @@ export async function createJob(input: JobFormInput): Promise<CreateJobResult> {
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
+
+  // Every booking can email a customer and the dispatch desk, so one login cannot book without limit.
+  if (await isRateLimitedDb(`create-job:${user.id}`, { limit: 40, windowMs: 60 * 60 * 1000 })) {
+    return failed("You have booked many jobs in the last hour. Wait a little, or call us.");
+  }
 
   const parsed = jobFormSchema.safeParse(input);
   if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
@@ -165,10 +172,12 @@ export async function resolveDispute(id: string): Promise<ActionResult> {
   if (!db) return databaseUnavailable;
   if (!z.uuid().safeParse(id).success) return failed("This job was not found.");
 
-  await db
+  const settled = await db
     .update(towRequests)
     .set({ disputedAt: null, disputeReason: null })
-    .where(and(eq(towRequests.id, id), isNotNull(towRequests.disputedAt)));
+    .where(and(eq(towRequests.id, id), isNotNull(towRequests.disputedAt)))
+    .returning({ id: towRequests.id });
+  if (settled.length === 0) return failed("This job has no dispute to settle.");
   await db.insert(jobEvents).values({ jobId: id, userId: user.id, kind: "dispute", detail: "Dispute settled" });
   revalidatePath("/business/invoices");
   revalidatePath("/admin", "layout");
@@ -223,9 +232,20 @@ export async function createInvoice(input: z.input<typeof invoiceInput>): Promis
     .values({ organisationId, periodStart, periodEnd, dueOn })
     .returning({ id: invoices.id, number: invoices.number });
   const ids = billable.map((job) => job.id);
-  await db.update(towRequests).set({ invoiceId: invoice.id }).where(inArray(towRequests.id, ids));
+  // Only jobs that are still unbilled: two administrators (or a double click) cannot bill the same job twice.
+  const taken = await db
+    .update(towRequests)
+    .set({ invoiceId: invoice.id })
+    .where(and(inArray(towRequests.id, ids), isNull(towRequests.invoiceId), eq(towRequests.status, "completed")))
+    .returning({ id: towRequests.id });
+  if (taken.length !== ids.length) {
+    // Somebody else billed some of these jobs first: undo, rather than leave a half-filled invoice.
+    await db.update(towRequests).set({ invoiceId: null }).where(eq(towRequests.invoiceId, invoice.id));
+    await db.delete(invoices).where(eq(invoices.id, invoice.id));
+    return failed("These jobs were just invoiced by someone else. Check the list and try again.");
+  }
   await db.insert(jobEvents).values(
-    ids.map((jobId) => ({ jobId, userId: user.id, kind: "invoice", detail: `Added to invoice INV-${invoice.number}` })),
+    ids.map((jobId) => ({ jobId, userId: user.id, kind: "invoice", detail: `Added to invoice ${invoiceLabel(invoice.number)}` })),
   );
   revalidatePath("/business/invoices");
   revalidatePath("/admin", "layout");
@@ -254,7 +274,7 @@ export async function markInvoicePaid(id: string, paidOn: string, reference: str
   const parsed = paymentInput.safeParse({ id, paidOn, reference });
   if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
   // A payment cannot have arrived tomorrow (one day of slack for time zones).
-  if (parsed.data.paidOn > new Date(Date.now() + 86400000).toISOString().slice(0, 10)) {
+  if (parsed.data.paidOn > zagrebToday()) {
     return failed("The payment day cannot be in the future.");
   }
 
@@ -270,7 +290,7 @@ export async function markInvoicePaid(id: string, paidOn: string, reference: str
     .where(and(eq(invoices.id, parsed.data.id), eq(invoices.status, "open")))
     .returning({ id: invoices.id, number: invoices.number });
   if (!invoice) return failed("This invoice is already paid.");
-  await noteOnInvoiceJobs(db, invoice.id, user.id, `Invoice INV-${String(invoice.number).padStart(4, "0")} paid on ${parsed.data.paidOn}`);
+  await noteOnInvoiceJobs(db, invoice.id, user.id, `Invoice ${invoiceLabel(invoice.number)} paid on ${parsed.data.paidOn}`);
   revalidatePath("/business/invoices");
   revalidatePath("/admin", "layout");
   return done;
@@ -290,7 +310,7 @@ export async function markInvoiceUnpaid(id: string): Promise<ActionResult> {
     .where(and(eq(invoices.id, id), eq(invoices.status, "paid")))
     .returning({ id: invoices.id, number: invoices.number });
   if (!invoice) return failed("This invoice is not marked paid.");
-  await noteOnInvoiceJobs(db, invoice.id, user.id, `Payment of invoice INV-${String(invoice.number).padStart(4, "0")} was undone`);
+  await noteOnInvoiceJobs(db, invoice.id, user.id, `Payment of invoice ${invoiceLabel(invoice.number)} was undone`);
   revalidatePath("/business/invoices");
   revalidatePath("/admin", "layout");
   return done;

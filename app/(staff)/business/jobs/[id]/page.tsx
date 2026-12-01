@@ -29,7 +29,7 @@ async function BusinessJobPageContent({ params }: Pick<PageProps<"/business/jobs
   const user = await requirePortalUser(`/admin/jobs?job=${id}`);
   const job = await getJob(id, jobScope(user, true));
   if (!job) notFound();
-  const [events, organisations] = await Promise.all([getJobEvents(job.id), listOrganisations()]);
+  const [events, organisations] = await Promise.all([getJobEvents(job.id, "customer"), listOrganisations()]);
   const organisation = organisations.find((item) => item.id === job.organisationId);
 
   let invoiceNumber: number | null = null;

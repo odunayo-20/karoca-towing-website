@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { formatDateTime, formatIsoDate, formatMoney, situationLabels, vehicleLabels } from "@/lib/admin/format";
+import { formatDate, formatDateTime, formatIsoDate, formatMoney, situationLabels, vehicleLabels } from "@/lib/admin/format";
 import { invoiceLabel } from "@/lib/admin/invoices";
 import { vatBreakdown } from "@/lib/admin/invoice-vat";
 import { business, formatAddress } from "@/lib/business";
@@ -45,7 +45,7 @@ export function InvoiceDocument({ invoice, lines, jobHref }: InvoiceDocumentProp
         </div>
         <div className="text-end">
           <p className="text-2xl font-semibold tracking-tight">{invoiceLabel(invoice.number)}</p>
-          <p className="text-sm text-muted-foreground">Issued {formatIsoDate(invoice.createdAt.toISOString().slice(0, 10))}</p>
+          <p className="text-sm text-muted-foreground">Issued {formatDate(invoice.createdAt)}</p>
           <p className="text-sm text-muted-foreground">Due {formatIsoDate(invoice.dueOn)}</p>
         </div>
       </header>

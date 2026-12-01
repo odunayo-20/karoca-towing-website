@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 
 import type { JobStatus } from "@/lib/admin/options";
 import { getDb } from "@/lib/db/client";
+import { isUuid } from "@/lib/uuid";
 import { towRequests } from "@/lib/db/schema";
 
 import type { Situation, VehicleType } from "./options";
@@ -23,7 +24,7 @@ export interface PublicJob {
 /** The job behind a status link. The id is a random UUID, so it is the secret. */
 export async function getPublicJob(id: string): Promise<PublicJob | null> {
   const db = getDb();
-  if (!db || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+  if (!db || !isUuid(id)) return null;
   const [job] = await db
     .select({
       reference: towRequests.reference,

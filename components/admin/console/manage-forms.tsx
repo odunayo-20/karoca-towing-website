@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 
 import {
+  createDriver,
   createOrganisation,
   createUser,
   resetPassword,
+  setDriverActive,
   setUserActive,
   updateOrganisationDetails,
   updateOrganisationTarget,
@@ -309,5 +311,47 @@ export function DetailsEditor({ id, address, taxId }: { id: string; address: str
       </span>
       {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
     </form>
+  );
+}
+
+export function DriverForm() {
+  const { run, pending, error, saved } = useAction();
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    run(
+      () => createDriver({ name: String(data.get("name") ?? ""), phone: String(data.get("phone") ?? "") }),
+      () => form.reset(),
+    );
+  };
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-4 p-4">
+      <Field label="Name">
+        <input name="name" required maxLength={80} autoComplete="off" className={control} />
+      </Field>
+      <Field label="Phone">
+        <input name="phone" type="tel" maxLength={30} autoComplete="off" className={control} />
+      </Field>
+      {error ? <FormError>{error}</FormError> : null}
+      {saved ? <p role="status" className="text-sm font-medium text-green-800">Driver added.</p> : null}
+      <Button type="submit" size="touch" disabled={pending}>
+        {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
+        Add driver
+      </Button>
+    </form>
+  );
+}
+
+/** Turns a driver off or on, from the drivers table. */
+export function DriverActiveButton({ id, active }: { id: string; active: boolean }) {
+  const { run, pending, error } = useAction();
+  return (
+    <span className="flex flex-col items-end gap-1">
+      <Button variant={active ? "outline" : "default"} size="sm" disabled={pending} onClick={() => run(() => setDriverActive(id, !active))}>
+        {active ? "Turn off" : "Turn on"}
+      </Button>
+      {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
+    </span>
   );
 }

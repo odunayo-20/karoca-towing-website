@@ -1,7 +1,10 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
+  check,
   date,
   doublePrecision,
+  index,
   integer,
   pgEnum,
   pgTable,
@@ -31,7 +34,9 @@ export const organisations = pgTable("organisations", {
   address: text("address"),
   taxId: text("tax_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [
+  check("organisations_target_range", sql`${table.targetArrivalMinutes} is null or ${table.targetArrivalMinutes} between 1 and 1440`),
+]);
 
 /** A person who signs in: our own staff (no organisation) or a business customer's user. */
 export const users = pgTable("users", {
@@ -45,7 +50,7 @@ export const users = pgTable("users", {
   organisationId: uuid("organisation_id").references(() => organisations.id),
   active: boolean("active").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [check("users_email_lower", sql`${table.email} = lower(${table.email})`)]);
 
 /** A signed-in browser. Only a hash of the cookie value is stored. */
 export const sessions = pgTable("sessions", {
@@ -55,7 +60,7 @@ export const sessions = pgTable("sessions", {
     .references(() => users.id, { onDelete: "cascade" }),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [index("sessions_user_idx").on(table.userId)]);
 
 /** One invoice per organisation and period; the lines are the jobs that point at it. */
 export const invoices = pgTable("invoices", {
@@ -75,6 +80,16 @@ export const invoices = pgTable("invoices", {
   paidBy: uuid("paid_by").references(() => users.id),
   /** Bank reference or note about the payment. */
   paymentReference: text("payment_reference"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A tow-truck driver who can be assigned to jobs. */
+export const drivers = pgTable("drivers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  phone: text("phone"),
+  /** Inactive drivers stay on old jobs but cannot be assigned to new ones. */
+  active: boolean("active").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -121,7 +136,9 @@ export const towRequests = pgTable("tow_requests", {
   costCentre: text("cost_centre"),
   /** Agreed price in euro cents, set by staff; null until agreed. */
   priceCents: integer("price_cents"),
-  /** Free text: the driver who took the job. */
+  /** The driver who took the job. */
+  driverId: uuid("driver_id").references(() => drivers.id),
+  /** The driver's name when assigned. Kept on the job, so old jobs still read right if a driver is renamed. */
   driverName: text("driver_name"),
   /** When the vehicle should be collected, for jobs booked ahead. */
   scheduledFor: timestamp("scheduled_for", { withTimezone: true }),
@@ -133,7 +150,11 @@ export const towRequests = pgTable("tow_requests", {
   disputedAt: timestamp("disputed_at", { withTimezone: true }),
   disputeReason: text("dispute_reason"),
   createdBy: uuid("created_by").references(() => users.id),
-});
+}, (table) => [
+  check("tow_requests_price_not_negative", sql`${table.priceCents} is null or ${table.priceCents} >= 0`),
+  index("tow_requests_org_status_idx").on(table.organisationId, table.status),
+  index("tow_requests_invoice_idx").on(table.invoiceId),
+]);
 
 /** The audit trail of a job: who changed what, and why. */
 export const jobEvents = pgTable("job_events", {
@@ -146,7 +167,7 @@ export const jobEvents = pgTable("job_events", {
   kind: text("kind").notNull(),
   detail: text("detail").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (table) => [index("job_events_job_idx").on(table.jobId)]);
 
 /** A company asking for a demo on the business page. */
 export const demoRequests = pgTable("demo_requests", {

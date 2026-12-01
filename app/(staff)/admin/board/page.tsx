@@ -1,4 +1,4 @@
-import { MapPin, Phone } from "lucide-react";
+import { MapPin, Phone, Truck } from "lucide-react";
 import Link from "next/link";
 
 import { AutoRefresh } from "@/components/admin/auto-refresh";
@@ -100,6 +100,12 @@ async function DispatchBoard() {
                           <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
                           <span className="line-clamp-2">{job.pickupAddress}</span>
                         </p>
+                        {job.driverName ? (
+                          <p className="flex items-center gap-1.5 text-xs font-medium">
+                            <Truck aria-hidden="true" className="size-3.5" />
+                            {job.driverName}
+                          </p>
+                        ) : null}
                         <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                           <span className="truncate">{org?.name ?? job.customerName}</span>
                           <a href={`tel:${job.customerPhone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-1 font-medium text-foreground">

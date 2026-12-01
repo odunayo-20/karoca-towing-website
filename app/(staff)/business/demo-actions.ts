@@ -5,7 +5,7 @@ import { z } from "zod";
 import { getDb } from "@/lib/db/client";
 import { demoRequests } from "@/lib/db/schema";
 import { sendBusinessEmail } from "@/lib/email/send-email";
-import { isOverRateLimit, looksLikeBot } from "@/lib/forms/spam-guard";
+import { isOverAbuseLimit, isOverRateLimit, looksLikeBot } from "@/lib/forms/spam-guard";
 
 export interface DemoState {
   status: "idle" | "sent" | "invalid" | "rateLimited" | "failed";
@@ -35,6 +35,7 @@ export async function requestDemo(_state: DemoState, formData: FormData): Promis
   const parsed = demoSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { status: "invalid" };
   const request = parsed.data;
+  if (await isOverAbuseLimit("demo-request", request.email)) return { status: "rateLimited" };
 
   const db = getDb();
   if (!db) return { status: "failed" };
