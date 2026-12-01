@@ -35,7 +35,9 @@ export type ConsolePage =
   | "businesses"
   | "leads"
   | "invoices"
-  | "team";
+  | "team"
+  /** Opened from the user chip, not from the menu. */
+  | "account";
 
 interface NavItem {
   page: ConsolePage;

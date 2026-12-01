@@ -11,7 +11,7 @@ import type { SessionUser } from "@/lib/auth/session";
 import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
-export type PortalPage = "dispatch" | "overview" | "create" | "invoices";
+export type PortalPage = "dispatch" | "overview" | "create" | "invoices" | "account";
 
 function navItems(user: SessionUser) {
   const items: { page: PortalPage; href: string; label: string; icon: LucideIcon }[] = [];
