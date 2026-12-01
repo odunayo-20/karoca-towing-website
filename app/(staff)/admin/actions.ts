@@ -13,6 +13,8 @@ import {
   type ActionResult,
 } from "@/lib/admin/action-result";
 import { formatMoney } from "@/lib/admin/format";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
+import type { AdminDictionary } from "@/lib/admin/i18n/types";
 import { jobStatuses, nextStatus, statusLabels, type JobStatus } from "@/lib/admin/options";
 import { actingUser, canEditJobs, isStaff } from "@/lib/auth/guard";
 import { getDb } from "@/lib/db/client";
@@ -45,9 +47,14 @@ async function emailCustomer(db: Db, id: string, userId: string) {
 }
 
 /** One step forward. Fails if somebody else changed the job in the meantime. */
-async function stepForward(db: Db, userId: string, job: Job): Promise<{ job: Job } | { error: string }> {
+async function stepForward(
+  db: Db,
+  userId: string,
+  job: Job,
+  e: AdminDictionary["jobs"]["errors"],
+): Promise<{ job: Job } | { error: string }> {
   const next = nextStatus[job.status];
-  if (!next) return { error: "This job is already finished." };
+  if (!next) return { error: e.finished };
   const now = new Date();
   const moved = await db
     .update(towRequests)
@@ -58,7 +65,7 @@ async function stepForward(db: Db, userId: string, job: Job): Promise<{ job: Job
     })
     .where(and(eq(towRequests.id, job.id), eq(towRequests.status, job.status)))
     .returning({ id: towRequests.id });
-  if (moved.length === 0) return { error: "Someone else just changed this job. Refreshed." };
+  if (moved.length === 0) return { error: e.changedElsewhere };
   await db.insert(jobEvents).values({
     jobId: job.id,
     userId,
@@ -83,19 +90,21 @@ export async function moveJob(id: string, target: JobStatus | null): Promise<Act
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
-  if (!jobId.safeParse(id).success) return failed("This job was not found.");
+  const { t } = await getAdminI18n();
+  const e = t.jobs.errors;
+  if (!jobId.safeParse(id).success) return failed(e.notFound);
 
   const [found] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
-  if (!found) return failed("This job was not found.");
+  if (!found) return failed(e.notFound);
   let job = found;
   const goal = target ?? nextStatus[job.status];
-  if (!goal || job.status === "completed" || job.status === "cancelled") return failed("This job is already finished.");
+  if (!goal || job.status === "completed" || job.status === "cancelled") return failed(e.finished);
   if (goal === "cancelled" || jobStatuses.indexOf(goal) <= jobStatuses.indexOf(job.status)) {
-    return failed("A job can only move forward.");
+    return failed(e.forwardOnly);
   }
 
   while (job.status !== goal) {
-    const result = await stepForward(db, user.id, job);
+    const result = await stepForward(db, user.id, job, e);
     if ("error" in result) {
       refresh();
       return failed(result.error);
@@ -107,7 +116,8 @@ export async function moveJob(id: string, target: JobStatus | null): Promise<Act
   return done;
 }
 
-const cancelInput = z.object({ id: jobId, reason: z.string().trim().min(3, "Say why in a few words.").max(300) });
+const cancelInput = (message: string) =>
+  z.object({ id: jobId, reason: z.string().trim().min(3, message).max(300) });
 
 /** Cancels a job that is not finished. A reason is kept in the audit trail. */
 export async function cancelJob(id: string, reason: string): Promise<ActionResult> {
@@ -115,12 +125,14 @@ export async function cancelJob(id: string, reason: string): Promise<ActionResul
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
-  const parsed = cancelInput.safeParse({ id, reason });
-  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  const { t } = await getAdminI18n();
+  const e = t.jobs.errors;
+  const parsed = cancelInput(e.sayWhy).safeParse({ id, reason });
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? e.checkDetails);
 
   const [job] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
   if (!job || job.status === "completed" || job.status === "cancelled") {
-    return failed("This job is already finished.");
+    return failed(e.finished);
   }
   const cancelled = await db
     .update(towRequests)
@@ -130,7 +142,7 @@ export async function cancelJob(id: string, reason: string): Promise<ActionResul
   // Someone moved the job on in the meantime: say so, rather than log a cancellation that did not happen.
   if (cancelled.length === 0) {
     refresh();
-    return failed("Someone else just changed this job. Refreshed.");
+    return failed(e.changedElsewhere);
   }
   await db.insert(jobEvents).values({
     jobId: id,
@@ -157,19 +169,21 @@ export async function saveJobDetails(input: z.input<typeof detailsInput>): Promi
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
+  const { t } = await getAdminI18n();
+  const e = t.jobs.errors;
   const parsed = detailsInput.safeParse(input);
-  if (!parsed.success) return failed("Check the details.");
+  if (!parsed.success) return failed(e.checkDetails);
 
   const priceCents = parsePrice(parsed.data.price);
-  if (priceCents === undefined) return failed("Enter the price in euro, for example 125 or 125.50.");
+  if (priceCents === undefined) return failed(e.priceFormat);
 
   const [job] = await db.select().from(towRequests).where(eq(towRequests.id, parsed.data.id)).limit(1);
-  if (!job) return failed("This job was not found.");
+  if (!job) return failed(e.notFound);
 
   const priceChanged = priceCents !== job.priceCents;
-  if (priceChanged && job.invoiceId) return failed("This job is on an invoice, so its price is locked.");
+  if (priceChanged && job.invoiceId) return failed(e.priceLocked);
   if (priceChanged && job.priceCents !== null && parsed.data.reason.length < 3) {
-    return failed("Say why the price changes. It is kept in the audit trail.");
+    return failed(e.sayWhyPrice);
   }
   let driverIdNext = job.driverId;
   let driverNameNext = job.driverName;
@@ -177,10 +191,10 @@ export async function saveJobDetails(input: z.input<typeof detailsInput>): Promi
     driverIdNext = null;
     driverNameNext = null;
   } else if (parsed.data.driverId !== "keep") {
-    if (!isUuid(parsed.data.driverId)) return failed("Choose a driver from the list.");
+    if (!isUuid(parsed.data.driverId)) return failed(e.chooseDriver);
     const [driver] = await db.select().from(drivers).where(eq(drivers.id, parsed.data.driverId)).limit(1);
-    if (!driver) return failed("Choose a driver from the list.");
-    if (!driver.active && driver.id !== job.driverId) return failed("This driver is turned off.");
+    if (!driver) return failed(e.chooseDriver);
+    if (!driver.active && driver.id !== job.driverId) return failed(e.driverOff);
     driverIdNext = driver.id;
     driverNameNext = driver.name;
   }
@@ -224,10 +238,12 @@ export async function addJobNote(id: string, note: string): Promise<ActionResult
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
+  const { t } = await getAdminI18n();
+  const e = t.jobs.errors;
   const parsed = noteInput.safeParse({ id, note });
-  if (!parsed.success) return failed("Write a note first.");
+  if (!parsed.success) return failed(e.writeNote);
   const [exists] = await db.select({ id: towRequests.id }).from(towRequests).where(eq(towRequests.id, parsed.data.id)).limit(1);
-  if (!exists) return failed("This job was not found.");
+  if (!exists) return failed(e.notFound);
   await db.insert(jobEvents).values({
     jobId: parsed.data.id,
     userId: user.id,
@@ -248,14 +264,16 @@ export async function deleteJob(id: string): Promise<ActionResult> {
   if (!user) return notAllowed;
   const db = getDb();
   if (!db) return databaseUnavailable;
-  if (!jobId.safeParse(id).success) return failed("This job was not found.");
+  const { t } = await getAdminI18n();
+  const e = t.jobs.errors;
+  if (!jobId.safeParse(id).success) return failed(e.notFound);
 
   const [job] = await db.select().from(towRequests).where(eq(towRequests.id, id)).limit(1);
-  if (!job) return failed("This job was not found.");
+  if (!job) return failed(e.notFound);
   if (job.status !== "new" && job.status !== "cancelled") {
-    return failed("Only a new or cancelled job can be deleted. Cancel it first.");
+    return failed(e.deleteOnlyNewOrCancelled);
   }
-  if (job.invoiceId) return failed("This job is on an invoice, so it cannot be deleted.");
+  if (job.invoiceId) return failed(e.deleteOnInvoice);
 
   await db.delete(towRequests).where(eq(towRequests.id, id));
   console.info(`Job #${job.reference} was deleted by ${user.email}.`);

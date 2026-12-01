@@ -6,27 +6,27 @@ import { useActionState } from "react";
 import { changePassword, type PasswordState } from "@/app/(staff)/account/actions";
 import { fieldAria, FormError, FormField, inputClass } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useAdminT } from "@/lib/admin/i18n/provider";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const initial: PasswordState = { status: "idle", message: null };
 
-const fields = [
-  { name: "current", label: "Current password", autoComplete: "current-password" },
-  { name: "next", label: "New password", autoComplete: "new-password", hint: "At least 12 characters" },
-  { name: "confirm", label: "New password again", autoComplete: "new-password" },
-] as const;
-
 export function PasswordForm() {
+  const t = useAdminT();
+  const fields = [
+    { name: "current", label: t.auth.fields.current, autoComplete: "current-password" },
+    { name: "next", label: t.auth.fields.next, autoComplete: "new-password", hint: t.auth.fields.nextHint },
+    { name: "confirm", label: t.auth.fields.confirm, autoComplete: "new-password" },
+  ] as const;
   const [state, action, pending] = useActionState(changePassword, initial);
 
   return (
     <form action={action} className="flex flex-col gap-5">
       {fields.map((field) => (
         <FormField key={field.name} id={`pw-${field.name}`} label={field.label} hint={"hint" in field ? field.hint : undefined}>
-          <Input
+          <PasswordInput
             {...fieldAria(`pw-${field.name}`, false, "hint" in field)}
             name={field.name}
-            type="password"
             autoComplete={field.autoComplete}
             required
             className={inputClass}
@@ -41,7 +41,7 @@ export function PasswordForm() {
       ) : null}
       <Button type="submit" size="xl" disabled={pending}>
         {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-        Change password
+        {t.auth.submit}
       </Button>
     </form>
   );

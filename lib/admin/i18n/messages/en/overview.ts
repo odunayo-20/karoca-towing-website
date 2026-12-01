@@ -1,0 +1,67 @@
+/** Admin portal wording: overview. */
+const overview = {
+  title: "Overview",
+  description: "What is happening across the dispatch desk right now.",
+  newJob: "New job",
+  stats: {
+    jobsToday: "Jobs today",
+    vsYesterday: "vs yesterday",
+    waiting: "Waiting for a driver",
+    onTheRoad: "{active} on the road",
+    longestWaitOnTheRoad: "Longest wait {minutes} min · {active} on the road",
+    averageArrival: "Average arrival",
+    minutes: "{n} min",
+    averageArrivalFooter: "Request to arrival, last 30 days",
+    revenue: "Revenue this month",
+    revenueFooter: "Last month {last} · open invoices {open}",
+  },
+  daily: {
+    title: "Jobs per day",
+    description: "Last 14 days, today highlighted",
+    ariaLabel: "Jobs per day, last {days} days: {total} in total",
+    caption: "Jobs per day",
+    day: "Day",
+    jobs: "Jobs",
+  },
+  attention: {
+    title: "Needs attention",
+    description: "Things only a person can fix",
+    allClear: "All clear",
+    allClearDetail: "Nothing is waiting, unpriced or disputed.",
+    unnotifiedOne: "{n} website request has no alert email",
+    unnotifiedOther: "{n} website requests have no alert email",
+    unnotifiedDetail:
+      "The request is saved and listed, but the email to the business was not sent. Check the email settings.",
+    waitingOne: "{n} job is waiting for a driver",
+    waitingOther: "{n} jobs are waiting for a driver",
+    longestWait: "The longest has waited {minutes} min",
+    unpricedOne: "{n} completed job has no price",
+    unpricedOther: "{n} completed jobs have no price",
+    unpricedDetail: "They cannot be invoiced until a price is set",
+    disputedOne: "{n} disputed job",
+    disputedOther: "{n} disputed jobs",
+    disputedDetail: "Left out of invoice totals until settled",
+    leadsOne: "{n} new demo request this week",
+    leadsOther: "{n} new demo requests this week",
+    leadsDetail: "Companies asking about the business area",
+  },
+  map: {
+    title: "Open jobs",
+    description: "{n} on the map",
+    label: "Map of open jobs",
+  },
+  wrong: {
+    title: "What goes wrong",
+    description: "Last 30 days",
+    empty: "No jobs yet",
+  },
+  activity: {
+    title: "Latest activity",
+    empty: "No activity yet",
+    system: "System",
+    meta: "{time} · {who}",
+  },
+  footnote: "Revenue counts completed jobs at their agreed price. Times are Zagreb time.",
+} as const;
+
+export default overview;

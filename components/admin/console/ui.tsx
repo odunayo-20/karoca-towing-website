@@ -1,6 +1,8 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { cn } from "@/lib/utils";
 
 /** A bordered surface; the building block of every console screen. */
@@ -36,7 +38,7 @@ export function Panel({
 }
 
 /** Change against a previous period; the arrow and words carry the meaning, not only the colour. */
-export function Delta({
+export async function Delta({
   current,
   previous,
   label,
@@ -47,11 +49,12 @@ export function Delta({
   label: string;
   goodWhen?: "up" | "down";
 }) {
+  const { t } = await getAdminI18n();
   if (previous === 0 && current === 0) {
     return (
       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
         <Minus aria-hidden="true" className="size-3" />
-        No change {label}
+        {fill(t.shell.delta.noChange, { label })}
       </span>
     );
   }
@@ -67,7 +70,9 @@ export function Delta({
       )}
     >
       <Icon aria-hidden="true" className="size-3.5" />
-      {change === null ? `${current} vs 0` : `${Math.abs(change)}% ${up ? "up" : "down"}`} {label}
+      {change === null
+        ? fill(t.shell.delta.versusZero, { current, label })
+        : fill(up ? t.shell.delta.up : t.shell.delta.down, { percent: Math.abs(change), label })}
     </span>
   );
 }

@@ -1,40 +1,41 @@
-import en from "@/lib/i18n/messages/en";
+import { fill, intlLocales } from "@/lib/admin/i18n/config";
+import en from "@/lib/admin/i18n/messages/en";
+import type { Locale } from "@/lib/i18n/config";
 
 import type { JobStatus } from "./options";
 
-/** Staff and business screens are in English, so they reuse the English wording. */
-export const situationLabels = en.requestPage.details.situations;
-export const vehicleLabels = en.requestPage.details.vehicles;
-
-const money = new Intl.NumberFormat("hr-HR", { style: "currency", currency: "EUR" });
-
-/** Euro cents as a price, for example 12500 → "125,00 €". */
-export function formatMoney(cents: number) {
-  return money.format(cents / 100);
+/** Euro cents as a price, for example 12500 gives "125,00 €". English keeps the Croatian number style. */
+export function formatMoney(cents: number, locale: Locale = "en") {
+  const tag = locale === "en" ? "hr-HR" : intlLocales[locale];
+  return new Intl.NumberFormat(tag, { style: "currency", currency: "EUR" }).format(cents / 100);
 }
 
 const zone = "Europe/Zagreb";
-const dateTime = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: zone,
-});
-const dateOnly = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-  timeZone: zone,
-});
-const timeOnly = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone });
 
-export const formatDateTime = (date: Date) => dateTime.format(date);
-export const formatDate = (date: Date) => dateOnly.format(date);
-export const formatTime = (date: Date) => timeOnly.format(date);
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function formatter(locale: Locale, kind: "dateTime" | "date" | "time") {
+  const key = `${locale}:${kind}`;
+  let found = formatters.get(key);
+  if (!found) {
+    const options: Intl.DateTimeFormatOptions =
+      kind === "dateTime"
+        ? { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }
+        : kind === "date"
+          ? { day: "2-digit", month: "short", year: "numeric" }
+          : { hour: "2-digit", minute: "2-digit" };
+    found = new Intl.DateTimeFormat(intlLocales[locale], { ...options, timeZone: zone });
+    formatters.set(key, found);
+  }
+  return found;
+}
+
+export const formatDateTime = (date: Date, locale: Locale = "en") => formatter(locale, "dateTime").format(date);
+export const formatDate = (date: Date, locale: Locale = "en") => formatter(locale, "date").format(date);
+export const formatTime = (date: Date, locale: Locale = "en") => formatter(locale, "time").format(date);
 
 /** An ISO date such as "2026-11-30" as "30 Nov 2026". */
-export const formatIsoDate = (iso: string) => dateOnly.format(new Date(`${iso}T12:00:00Z`));
+export const formatIsoDate = (iso: string, locale: Locale = "en") =>
+  formatter(locale, "date").format(new Date(`${iso}T12:00:00Z`));
 
 /** The current time; a function so screens do not read the clock while rendering. */
 export const currentTime = () => Date.now();
@@ -44,13 +45,13 @@ export function minutesBetween(from: Date, to: number = currentTime()) {
   return Math.max(0, Math.round((to - from.getTime()) / 60000));
 }
 
-/** "5 min ago", "3 h ago", "2 d ago". */
-export function timeAgo(from: Date, now: number = currentTime()) {
+/** "5 min ago", "3 h ago", "2 d ago"; pass `t.common.time` for another language. */
+export function timeAgo(from: Date, now: number = currentTime(), words: Record<keyof typeof en.common.time, string> = en.common.time) {
   const minutes = minutesBetween(from, now);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes} min ago`;
-  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)} h ago`;
-  return `${Math.floor(minutes / (60 * 24))} d ago`;
+  if (minutes < 1) return words.justNow;
+  if (minutes < 60) return fill(words.minutesAgo, { n: minutes });
+  if (minutes < 60 * 24) return fill(words.hoursAgo, { n: Math.floor(minutes / 60) });
+  return fill(words.daysAgo, { n: Math.floor(minutes / (60 * 24)) });
 }
 
 /** Colour family of a job status badge. */

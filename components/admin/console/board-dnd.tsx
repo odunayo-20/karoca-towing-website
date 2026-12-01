@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type DragEvent, type ReactNode } from "react";
 
 import { moveJob } from "@/app/(staff)/admin/actions";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { jobStatuses, type JobStatus } from "@/lib/admin/options";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,7 @@ export function BoardColumn({
   children: ReactNode;
 }) {
   const router = useRouter();
+  const t = useAdminT();
   const [over, setOver] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -63,7 +65,7 @@ export function BoardColumn({
     const { id, status: from } = JSON.parse(raw) as { id: string; status: JobStatus };
     if (from === status) return;
     if (jobStatuses.indexOf(status) < jobStatuses.indexOf(from)) {
-      setMessage("A job can only move forward.");
+      setMessage(t.board.onlyForward);
       return;
     }
     setMessage(null);

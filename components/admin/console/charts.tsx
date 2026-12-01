@@ -1,10 +1,17 @@
+import { fill } from "@/lib/admin/i18n/config";
 import { cn } from "@/lib/utils";
 
 /**
  * Jobs per day as bars. Plain SVG: no chart library, and the same numbers are
  * available to screen readers as a table.
  */
-export function DailyBars({ data }: { data: { day: string; label: string; count: number }[] }) {
+export function DailyBars({
+  data,
+  text,
+}: {
+  data: { day: string; label: string; count: number }[];
+  text: { ariaLabel: string; caption: string; day: string; jobs: string };
+}) {
   const max = Math.max(1, ...data.map((item) => item.count));
   const width = 560;
   const height = 160;
@@ -17,7 +24,7 @@ export function DailyBars({ data }: { data: { day: string; label: string; count:
       <svg
         viewBox={`0 0 ${width} ${height + 22}`}
         role="img"
-        aria-label={`Jobs per day, last ${data.length} days: ${total} in total`}
+        aria-label={fill(text.ariaLabel, { days: data.length, total })}
         className="h-auto w-full"
       >
         {[0, 0.5, 1].map((line) => (
@@ -66,11 +73,11 @@ export function DailyBars({ data }: { data: { day: string; label: string; count:
       </svg>
       <figcaption className="sr-only">
         <table>
-          <caption>Jobs per day</caption>
+          <caption>{text.caption}</caption>
           <thead>
             <tr>
-              <th scope="col">Day</th>
-              <th scope="col">Jobs</th>
+              <th scope="col">{text.day}</th>
+              <th scope="col">{text.jobs}</th>
             </tr>
           </thead>
           <tbody>

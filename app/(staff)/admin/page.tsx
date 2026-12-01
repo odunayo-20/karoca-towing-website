@@ -8,7 +8,9 @@ import { Delta, EmptyState, Panel, Stat } from "@/components/admin/console/ui";
 import { JobsMap, type MapJob } from "@/components/admin/jobs-map";
 import { PageLoading } from "@/components/admin/page-loading";
 import { buttonVariants } from "@/components/ui/button";
-import { formatMoney, situationLabels, statusTone, timeAgo } from "@/lib/admin/format";
+import { formatMoney, statusTone, timeAgo } from "@/lib/admin/format";
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { listJobs } from "@/lib/admin/jobs";
 import { dashboardData, unnotifiedRequests } from "@/lib/admin/stats";
 import { requireStaff } from "@/lib/auth/guard";
@@ -26,8 +28,11 @@ export default function AdminOverviewPage() {
 
 async function AdminOverview() {
   const user = await requireStaff();
+  const { t, locale } = await getAdminI18n();
+  const o = t.overview;
+  const plural = (n: number, one: string, other: string) => fill(n === 1 ? one : other, { n });
   const [data, fresh, active, unnotified] = await Promise.all([
-    dashboardData(),
+    dashboardData(locale),
     listJobs({ scope: undefined, tab: "new", limit: 100 }),
     listJobs({ scope: undefined, tab: "active", limit: 100 }),
     unnotifiedRequests(),
@@ -52,36 +57,36 @@ async function AdminOverview() {
     unnotified > 0 && {
       icon: AlertTriangle,
       tone: "alert" as const,
-      title: `${unnotified} website ${unnotified === 1 ? "request has" : "requests have"} no alert email`,
-      detail: "The request is saved and listed, but the email to the business was not sent. Check the email settings.",
+      title: plural(unnotified, o.attention.unnotifiedOne, o.attention.unnotifiedOther),
+      detail: o.attention.unnotifiedDetail,
       href: "/admin/jobs?source=website",
     },
     data.waiting > 0 && {
       icon: Timer,
       tone: "alert" as const,
-      title: `${data.waiting} ${data.waiting === 1 ? "job is" : "jobs are"} waiting for a driver`,
-      detail: data.longestWaitMinutes === null ? "" : `The longest has waited ${data.longestWaitMinutes} min`,
+      title: plural(data.waiting, o.attention.waitingOne, o.attention.waitingOther),
+      detail: data.longestWaitMinutes === null ? "" : fill(o.attention.longestWait, { minutes: data.longestWaitMinutes }),
       href: "/admin/jobs?status=new",
     },
     data.unpricedDone > 0 && {
       icon: CircleDollarSign,
       tone: "warn" as const,
-      title: `${data.unpricedDone} completed ${data.unpricedDone === 1 ? "job has" : "jobs have"} no price`,
-      detail: "They cannot be invoiced until a price is set",
+      title: plural(data.unpricedDone, o.attention.unpricedOne, o.attention.unpricedOther),
+      detail: o.attention.unpricedDetail,
       href: "/admin/jobs?status=completed",
     },
     data.disputed > 0 && {
       icon: AlertTriangle,
       tone: "warn" as const,
-      title: `${data.disputed} disputed ${data.disputed === 1 ? "job" : "jobs"}`,
-      detail: "Left out of invoice totals until settled",
+      title: plural(data.disputed, o.attention.disputedOne, o.attention.disputedOther),
+      detail: o.attention.disputedDetail,
       href: "/admin/invoices",
     },
     data.newLeads > 0 && {
       icon: Inbox,
       tone: "info" as const,
-      title: `${data.newLeads} new demo ${data.newLeads === 1 ? "request" : "requests"} this week`,
-      detail: "Companies asking about the business area",
+      title: plural(data.newLeads, o.attention.leadsOne, o.attention.leadsOther),
+      detail: o.attention.leadsDetail,
       href: "/admin/leads",
     },
   ].filter((item) => item !== false);
@@ -90,53 +95,56 @@ async function AdminOverview() {
     <ConsoleShell
       user={user}
       page="overview"
-      title="Overview"
-      description="What is happening across the dispatch desk right now."
+      title={o.title}
+      description={o.description}
       actions={
         <>
           <AutoRefresh />
           <Link href="/admin/jobs/new" className={buttonVariants({ size: "touch" })}>
-            New job
+            {o.newJob}
           </Link>
         </>
       }
     >
       <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
-          label="Jobs today"
+          label={o.stats.jobsToday}
           value={data.today}
-          footer={<Delta current={data.today} previous={data.yesterday} label="vs yesterday" />}
+          footer={<Delta current={data.today} previous={data.yesterday} label={o.stats.vsYesterday} />}
         />
         <Stat
-          label="Waiting for a driver"
+          label={o.stats.waiting}
           value={data.waiting}
           tone={data.waiting > 0 ? "alert" : "default"}
           footer={
             data.waiting === 0
-              ? `${data.active} on the road`
-              : `Longest wait ${data.longestWaitMinutes ?? 0} min · ${data.active} on the road`
+              ? fill(o.stats.onTheRoad, { active: data.active })
+              : fill(o.stats.longestWaitOnTheRoad, { minutes: data.longestWaitMinutes ?? 0, active: data.active })
           }
         />
         <Stat
-          label="Average arrival"
-          value={data.averageArrival === null ? "–" : `${data.averageArrival} min`}
-          footer="Request to arrival, last 30 days"
+          label={o.stats.averageArrival}
+          value={data.averageArrival === null ? "–" : fill(o.stats.minutes, { n: data.averageArrival })}
+          footer={o.stats.averageArrivalFooter}
         />
         <Stat
-          label="Revenue this month"
-          value={formatMoney(data.revenueCents)}
-          footer={`Last month ${formatMoney(data.lastMonthRevenueCents)} · open invoices ${formatMoney(data.openBalanceCents)}`}
+          label={o.stats.revenue}
+          value={formatMoney(data.revenueCents, locale)}
+          footer={fill(o.stats.revenueFooter, {
+            last: formatMoney(data.lastMonthRevenueCents, locale),
+            open: formatMoney(data.openBalanceCents, locale),
+          })}
         />
       </dl>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <Panel title="Jobs per day" description="Last 14 days, today highlighted" className="xl:col-span-2">
-          <DailyBars data={data.daily} />
+        <Panel title={o.daily.title} description={o.daily.description} className="xl:col-span-2">
+          <DailyBars data={data.daily} text={o.daily} />
         </Panel>
 
-        <Panel title="Needs attention" description="Things only a person can fix">
+        <Panel title={o.attention.title} description={o.attention.description}>
           {attention.length === 0 ? (
-            <EmptyState title="All clear">Nothing is waiting, unpriced or disputed.</EmptyState>
+            <EmptyState title={o.attention.allClear}>{o.attention.allClearDetail}</EmptyState>
           ) : (
             <ul className="divide-y divide-border">
               {attention.map((item) => (
@@ -164,26 +172,26 @@ async function AdminOverview() {
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <Panel title="Open jobs" description={`${mapJobs.length} on the map`} className="xl:col-span-2" bodyClassName="p-2">
-          <JobsMap jobs={mapJobs} selectedId={null} label="Map of open jobs" className="h-96 rounded-lg" />
+        <Panel title={o.map.title} description={fill(o.map.description, { n: mapJobs.length })} className="xl:col-span-2" bodyClassName="p-2">
+          <JobsMap jobs={mapJobs} selectedId={null} label={o.map.label} className="h-96 rounded-lg" />
         </Panel>
 
         <div className="flex flex-col gap-4">
-          <Panel title="What goes wrong" description="Last 30 days">
+          <Panel title={o.wrong.title} description={o.wrong.description}>
             {data.bySituation.length === 0 ? (
-              <EmptyState title="No jobs yet" />
+              <EmptyState title={o.wrong.empty} />
             ) : (
               <BreakdownBars
                 items={data.bySituation.map((row) => ({
-                  label: situationLabels[row.situation as Situation] ?? row.situation,
+                  label: t.situations[row.situation as Situation] ?? row.situation,
                   count: row.count,
                 }))}
               />
             )}
           </Panel>
-          <Panel title="Latest activity">
+          <Panel title={o.activity.title}>
             {data.activity.length === 0 ? (
-              <EmptyState title="No activity yet" />
+              <EmptyState title={o.activity.empty} />
             ) : (
               <ol className="divide-y divide-border">
                 {data.activity.map((event) => (
@@ -193,7 +201,7 @@ async function AdminOverview() {
                         <span className="font-semibold tabular-nums">#{event.reference}</span> {event.detail}
                       </span>
                       <span className="text-xs text-muted-foreground">
-                        {timeAgo(event.at)} · {event.who ?? "System"}
+                        {fill(o.activity.meta, { time: timeAgo(event.at, undefined, t.common.time as Parameters<typeof timeAgo>[2]), who: event.who ?? o.activity.system })}
                       </span>
                     </Link>
                   </li>
@@ -206,7 +214,7 @@ async function AdminOverview() {
 
       <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
         <Receipt aria-hidden="true" className="size-3.5" />
-        Revenue counts completed jobs at their agreed price. Times are Zagreb time.
+        {o.footnote}
       </p>
     </ConsoleShell>
   );

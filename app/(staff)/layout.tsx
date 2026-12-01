@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from "react";
 
 import "../globals.css";
 
+import { AdminI18n } from "@/lib/admin/i18n/provider-server";
 import { QueryProvider } from "@/components/query-provider";
 
 const plexSans = IBM_Plex_Sans({
@@ -27,15 +28,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Root layout of the staff and business areas. They are English only and have
- * no language prefix, so they sit beside the public [lang] site.
+ * Root layout of the staff and business areas. They have no language prefix
+ * (the staff member's language is a cookie), so they sit beside the public [lang] site.
  */
 export default function StaffLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
       <body className="min-h-full bg-muted text-foreground">
         {/* Pages read the signed-in user, which is only known per request. */}
-        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}><QueryProvider>{children}</QueryProvider></Suspense>
+        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}><AdminI18n><QueryProvider>{children}</QueryProvider></AdminI18n></Suspense>
       </body>
     </html>
   );

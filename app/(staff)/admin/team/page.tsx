@@ -5,6 +5,7 @@ import { ConsoleShell } from "@/components/admin/console/shell";
 import { Panel, StatusDot } from "@/components/admin/console/ui";
 import { PageLoading } from "@/components/admin/page-loading";
 import { formatDate } from "@/lib/admin/format";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { listOrganisations } from "@/lib/admin/jobs";
 import { teamMembers } from "@/lib/admin/people";
 import { requireStaff } from "@/lib/auth/guard";
@@ -20,6 +21,7 @@ export default function TeamPage() {
 }
 
 async function Team() {
+  const { t, locale } = await getAdminI18n();
   const user = await requireStaff();
   if (user.role !== "admin") redirect("/admin");
   const [members, organisations] = await Promise.all([teamMembers(), listOrganisations()]);
@@ -28,8 +30,8 @@ async function Team() {
     <ConsoleShell
       user={user}
       page="team"
-      title="Team"
-      description="Everyone who can sign in: our staff and business customers' users."
+      title={t.team.title}
+      description={t.team.description}
     >
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <Panel>
@@ -37,13 +39,13 @@ async function Team() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Person</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Role</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Belongs to</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Access</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Added</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.team.columns.person}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.team.columns.role}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.team.columns.belongsTo}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.team.columns.access}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.team.columns.added}</th>
                   <th scope="col" className="px-4 py-2.5">
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{t.team.columns.actions}</span>
                   </th>
                 </tr>
               </thead>
@@ -54,19 +56,19 @@ async function Team() {
                       <span className="block font-semibold">
                         {member.name}
                         {member.id === user.id ? (
-                          <span className="ms-2 text-xs font-normal text-muted-foreground">(you)</span>
+                          <span className="ms-2 text-xs font-normal text-muted-foreground">{t.team.you}</span>
                         ) : null}
                       </span>
                       <span className="block text-xs text-muted-foreground">{member.email}</span>
                     </td>
-                    <td className="px-4 py-3 capitalize">{member.role}</td>
-                    <td className="px-4 py-3">{member.organisationName ?? "Our staff"}</td>
+                    <td className="px-4 py-3">{t.team.roles[member.role]}</td>
+                    <td className="px-4 py-3">{member.organisationName ?? t.team.ourStaff}</td>
                     <td className="px-4 py-3">
                       <StatusDot tone={member.active ? "green" : "grey"}>
-                        {member.active ? "Active" : "Turned off"}
+                        {member.active ? t.team.active : t.team.turnedOff}
                       </StatusDot>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDate(member.createdAt)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDate(member.createdAt, locale)}</td>
                     <td className="px-4 py-3">
                       <UserRowActions id={member.id} active={member.active} isYou={member.id === user.id} />
                     </td>
@@ -76,7 +78,7 @@ async function Team() {
             </table>
           </div>
         </Panel>
-        <Panel title="Add a user" description="They sign in at /sign-in with this email and password.">
+        <Panel title={t.team.addTitle} description={t.team.addDescription}>
           <UserForm organisations={organisations.map(({ id, name }) => ({ id, name }))} />
         </Panel>
       </div>

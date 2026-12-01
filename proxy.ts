@@ -3,8 +3,22 @@ import { NextResponse, type NextRequest } from "next/server";
 import { locales } from "@/lib/i18n/config";
 import { detectLocale } from "@/lib/i18n/detect-locale";
 
+/** Staff and business areas that need a signed-in user (/business itself is the public landing page). */
+const isProtected = (pathname: string) =>
+  /^\/(admin|dispatch|account)(\/|$)/.test(pathname) || pathname.startsWith("/business/");
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Send visitors without a session cookie to sign-in with a real 307 before anything renders.
+  // This is only a quick check; the pages still verify the session against the database.
+  if (isProtected(pathname)) {
+    if (request.cookies.has("session")) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = "/sign-in";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
 
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
@@ -18,8 +32,14 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next.js internals, the staff and business areas (English only, no
-  // language prefix), the generated app icons (served without an extension),
-  // and any path that looks like a file (has an extension).
-  matcher: ["/((?!_next|api$|api/|account$|account/|admin$|admin/|dispatch$|dispatch/|business$|business/|sign-in$|sign-in/|icon$|apple-icon$|.*\\..*).*)"],
+  matcher: [
+    // Public pages: add the language prefix. Skips Next.js internals, the staff and
+    // business areas (English only), the generated app icons, and file-like paths.
+    "/((?!_next|api$|api/|account$|account/|admin$|admin/|dispatch$|dispatch/|business$|business/|sign-in$|sign-in/|icon$|apple-icon$|.*\\..*).*)",
+    // Staff and business areas: require a session cookie.
+    "/admin/:path*",
+    "/dispatch/:path*",
+    "/account/:path*",
+    "/business/:path+",
+  ],
 };

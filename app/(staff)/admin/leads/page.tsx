@@ -2,6 +2,7 @@ import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel } from "@/components/admin/console/ui";
 import { PageLoading } from "@/components/admin/page-loading";
 import { formatDateTime } from "@/lib/admin/format";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { demoRequestRows } from "@/lib/admin/people";
 import { requireStaff } from "@/lib/auth/guard";
 
@@ -16,6 +17,7 @@ export default function LeadsPage() {
 }
 
 async function Leads() {
+  const { t, locale } = await getAdminI18n();
   const user = await requireStaff();
   const rows = await demoRequestRows();
 
@@ -23,24 +25,24 @@ async function Leads() {
     <ConsoleShell
       user={user}
       page="leads"
-      title="Demo requests"
-      description="Companies that asked about the business area on the public page."
+      title={t.leads.title}
+      description={t.leads.description}
     >
       <Panel>
         {rows.length === 0 ? (
-          <EmptyState title="No demo requests yet">
-            They appear here when a company fills in the form on the business page.
+          <EmptyState title={t.leads.emptyTitle}>
+            {t.leads.emptyBody}
           </EmptyState>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Company</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Contact</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Country</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Jobs a month</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Received</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.leads.columns.company}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.leads.columns.contact}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.leads.columns.country}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.leads.columns.jobsAMonth}</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.leads.columns.received}</th>
                 </tr>
               </thead>
               <tbody>
@@ -57,7 +59,7 @@ async function Leads() {
                     </td>
                     <td className="px-4 py-3">{row.country}</td>
                     <td className="px-4 py-3 text-muted-foreground">{row.monthlyJobs ?? "–"}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDateTime(row.createdAt)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDateTime(row.createdAt, locale)}</td>
                   </tr>
                 ))}
               </tbody>

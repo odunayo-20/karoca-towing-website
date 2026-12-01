@@ -1,3 +1,4 @@
+import enSite from "@/lib/i18n/messages/en";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
@@ -13,7 +14,6 @@ import {
   formatMoney,
   minutesBetween,
   statusTone,
-  vehicleLabels,
 } from "@/lib/admin/format";
 import { isLate, jobScope, listJobs, listOrganisations, overviewStats } from "@/lib/admin/jobs";
 import { activeStatuses } from "@/lib/admin/options";
@@ -146,7 +146,7 @@ async function OverviewPageContent() {
                           <Link href={`/business/jobs/${job.id}`} className="underline underline-offset-4">
                             #{job.reference}
                           </Link>
-                          <span className="block text-xs font-normal text-muted-foreground">{vehicleLabels[job.vehicleType]}</span>
+                          <span className="block text-xs font-normal text-muted-foreground">{enSite.requestPage.details.vehicles[job.vehicleType]}</span>
                         </td>
                         <td className="px-4 py-3">{job.customerName}</td>
                         <td className="max-w-64 px-4 py-3 text-muted-foreground">

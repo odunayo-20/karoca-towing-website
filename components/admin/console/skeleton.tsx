@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
@@ -117,9 +120,10 @@ function Content({ layout }: { layout: SkeletonLayout }) {
  * real frame (sidebar and top bar) at once, so only the content area fills in.
  */
 export function ConsoleSkeleton({ layout = "table" }: { layout?: SkeletonLayout }) {
+  const t = useAdminT();
   return (
     <div role="status" aria-live="polite" className="min-h-screen">
-      <span className="sr-only">Loading…</span>
+      <span className="sr-only">{t.shell.loading}</span>
       <aside aria-hidden="true" className="fixed inset-y-0 start-0 z-40 hidden w-60 bg-ink p-4 lg:block">
         <div className="flex h-full flex-col gap-6">
           <Image src="/logo.png" alt="" width={2172} height={724} sizes="132px" className="h-9 w-auto self-start px-1" priority />

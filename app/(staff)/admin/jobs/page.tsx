@@ -8,18 +8,13 @@ import { EmptyState, Panel, StatusDot } from "@/components/admin/console/ui";
 import { JobControls } from "@/components/admin/job-controls";
 import { JobDetails } from "@/components/admin/job-details";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  currentTime,
-  formatMoney,
-  situationLabels,
-  statusTone,
-  timeAgo,
-  vehicleLabels,
-} from "@/lib/admin/format";
+import { currentTime, formatMoney, statusTone, timeAgo } from "@/lib/admin/format";
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { activeDrivers } from "@/lib/admin/drivers";
 import { getJob, getJobEvents, isLate, listOrganisations } from "@/lib/admin/jobs";
 import { jobsHref, pageSize, queryJobs, readFilters, type SortKey } from "@/lib/admin/jobs-table";
-import { jobSources, jobStatuses, sourceLabels, statusLabels } from "@/lib/admin/options";
+import { jobSources, jobStatuses } from "@/lib/admin/options";
 import { canEditJobs, requireStaff } from "@/lib/auth/guard";
 import { cn } from "@/lib/utils";
 
@@ -38,6 +33,8 @@ const selectClass =
 
 async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searchParams">) {
   const user = await requireStaff();
+  const { t, locale } = await getAdminI18n();
+  const l = t.jobs.list;
   const query = await searchParams;
   const filters = readFilters(query);
   const selectedId = (Array.isArray(query.job) ? query.job[0] : query.job) ?? "";
@@ -86,15 +83,15 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
     <ConsoleShell
       user={user}
       page="jobs"
-      title="Jobs"
-      description={`${total} ${total === 1 ? "job" : "jobs"}${hasFilters ? (total === 1 ? " matches" : " match") + " these filters" : " in total"}.`}
+      title={l.title}
+      description={fill(hasFilters ? (total === 1 ? l.filteredOne : l.filteredOther) : total === 1 ? l.totalOne : l.totalOther, { n: total })}
       actions={
         <>
           <AutoRefresh />
           {canEditJobs(user) ? (
             <Link href="/admin/jobs/new" className={buttonVariants({ size: "touch" })}>
               <Plus aria-hidden="true" />
-              New job
+              {l.newJob}
             </Link>
           ) : null}
         </>
@@ -102,35 +99,35 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
     >
       <form action="/admin/jobs" role="search" className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-border bg-background p-3">
         <label className="flex min-w-48 flex-1 flex-col gap-1 text-xs font-medium text-muted-foreground">
-          Search
-          <input name="q" type="search" defaultValue={filters.search} placeholder="Number, name, phone, plate, address" className={cn(selectClass, "text-foreground")} />
+          {l.search}
+          <input name="q" type="search" defaultValue={filters.search} placeholder={l.searchPlaceholder} className={cn(selectClass, "text-foreground")} />
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          Status
+          {l.status}
           <select name="status" defaultValue={filters.statuses.join(",")} className={cn(selectClass, "text-foreground")}>
-            <option value="">All</option>
+            <option value="">{l.all}</option>
             {jobStatuses.map((status) => (
               <option key={status} value={status}>
-                {statusLabels[status]}
+                {t.common.status[status]}
               </option>
             ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          Source
+          {l.source}
           <select name="source" defaultValue={filters.source ?? ""} className={cn(selectClass, "text-foreground")}>
-            <option value="">All</option>
+            <option value="">{l.all}</option>
             {jobSources.map((source) => (
               <option key={source} value={source}>
-                {sourceLabels[source]}
+                {t.common.source[source]}
               </option>
             ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          Business
+          {l.business}
           <select name="org" defaultValue={filters.organisationId ?? ""} className={cn(selectClass, "max-w-44 text-foreground")}>
-            <option value="">All</option>
+            <option value="">{l.all}</option>
             {organisations.map((organisation) => (
               <option key={organisation.id} value={organisation.id}>
                 {organisation.name}
@@ -139,19 +136,19 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          From
+          {l.from}
           <input name="from" type="date" defaultValue={filters.from ?? ""} className={cn(selectClass, "text-foreground")} />
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-muted-foreground">
-          To
+          {l.to}
           <input name="to" type="date" defaultValue={filters.to ?? ""} className={cn(selectClass, "text-foreground")} />
         </label>
         <button type="submit" className={buttonVariants({ variant: "default", size: "touch" })}>
-          Apply
+          {l.apply}
         </button>
         {hasFilters ? (
           <Link href="/admin/jobs" className={buttonVariants({ variant: "ghost", size: "touch" })}>
-            Clear
+            {l.clear}
           </Link>
         ) : null}
       </form>
@@ -159,21 +156,21 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_27rem] xl:items-start">
         <Panel>
           {rows.length === 0 ? (
-            <EmptyState title={hasFilters ? "No job matches these filters" : "No jobs yet"}>
-              {hasFilters ? "Try removing a filter or searching for something else." : "Requests from the website and phone bookings appear here."}
+            <EmptyState title={hasFilters ? l.emptyFiltered : l.emptyNone}>
+              {hasFilters ? l.emptyFilteredHint : l.emptyNoneHint}
             </EmptyState>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Job</th>
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Customer</th>
-                    <th scope="col" className="hidden px-4 py-2.5 text-start font-medium 2xl:table-cell">Pickup</th>
-                    <th scope="col" className="hidden px-4 py-2.5 text-start font-medium lg:table-cell">Source</th>
-                    {sortLink("status", "Status")}
-                    {sortLink("price", "Price", "end")}
-                    {sortLink("created", "Requested")}
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{l.columns.job}</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{l.columns.customer}</th>
+                    <th scope="col" className="hidden px-4 py-2.5 text-start font-medium 2xl:table-cell">{l.columns.pickup}</th>
+                    <th scope="col" className="hidden px-4 py-2.5 text-start font-medium lg:table-cell">{l.columns.source}</th>
+                    {sortLink("status", l.columns.status)}
+                    {sortLink("price", l.columns.price, "end")}
+                    {sortLink("created", l.columns.requested)}
                   </tr>
                 </thead>
                 <tbody>
@@ -196,7 +193,7 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
                             #{job.reference}
                           </Link>
                           <span className="block text-xs text-muted-foreground">
-                            {vehicleLabels[job.vehicleType]} · {situationLabels[job.situation]}
+                            {t.vehicles[job.vehicleType]} · {t.situations[job.situation]}
                           </span>
                         </td>
                         <td className="px-4 py-3">
@@ -207,14 +204,14 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
                           <span className="line-clamp-2">{job.pickupAddress}</span>
                         </td>
                         <td className="hidden px-4 py-3 lg:table-cell">
-                          {job.organisationName ?? sourceLabels[job.source]}
-                          {job.organisationName ? <span className="block text-xs text-muted-foreground">{sourceLabels[job.source]}</span> : null}
+                          {job.organisationName ?? t.common.source[job.source]}
+                          {job.organisationName ? <span className="block text-xs text-muted-foreground">{t.common.source[job.source]}</span> : null}
                         </td>
                         <td className="px-4 py-3">
-                          <StatusDot tone={late ? "red" : statusTone[job.status]}>{late ? "Late" : statusLabels[job.status]}</StatusDot>
+                          <StatusDot tone={late ? "red" : statusTone[job.status]}>{late ? l.late : t.common.status[job.status]}</StatusDot>
                         </td>
-                        <td className="px-4 py-3 text-end tabular-nums">{job.priceCents === null ? <span className="text-muted-foreground">–</span> : formatMoney(job.priceCents)}</td>
-                        <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{timeAgo(job.createdAt, now)}</td>
+                        <td className="px-4 py-3 text-end tabular-nums">{job.priceCents === null ? <span className="text-muted-foreground">–</span> : formatMoney(job.priceCents, locale)}</td>
+                        <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{timeAgo(job.createdAt, now, t.common.time)}</td>
                       </tr>
                     );
                   })}
@@ -223,20 +220,20 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
             </div>
           )}
           {total > 0 ? (
-            <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-sm">
+            <nav aria-label={l.pagesAria} className="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-sm">
               <p className="text-muted-foreground tabular-nums">
-                {firstShown}–{lastShown} of {total}
+                {fill(l.range, { from: firstShown, to: lastShown, total })}
               </p>
               <div className="flex gap-2">
                 {filters.page > 1 ? (
                   <Link href={jobsHref(filters, { page: String(filters.page - 1) })} className={buttonVariants({ variant: "outline", size: "touch" })}>
                     <ChevronLeft aria-hidden="true" />
-                    Previous
+                    {l.previous}
                   </Link>
                 ) : null}
                 {filters.page < pages ? (
                   <Link href={jobsHref(filters, { page: String(filters.page + 1) })} className={buttonVariants({ variant: "outline", size: "touch" })}>
-                    Next
+                    {l.next}
                     <ChevronRight aria-hidden="true" />
                   </Link>
                 ) : null}
@@ -250,7 +247,7 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
             <div className="mx-auto flex max-w-xl flex-col gap-3">
               <Link href={jobsHref(filters)} className={cn(buttonVariants({ variant: "outline", size: "touch" }), "self-end bg-background")}>
                 <X aria-hidden="true" />
-                Close
+                {l.close}
               </Link>
               <JobDetails
                 job={selected}
@@ -273,14 +270,14 @@ async function AdminJobs({ searchParams }: Pick<PageProps<"/admin/jobs">, "searc
                     canDelete={user.role === "admin"}
                   />
                 ) : (
-                  <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">You can look at jobs but not change them.</p>
+                  <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">{l.readOnly}</p>
                 )}
               </JobDetails>
             </div>
           </div>
         ) : (
           <p className="hidden rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground xl:block">
-            Choose a job to see its details and act on it.
+            {l.choose}
           </p>
         )}
       </div>

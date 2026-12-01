@@ -1,4 +1,5 @@
 import { MapPin, Phone, Truck } from "lucide-react";
+import { isLocale } from "@/lib/i18n/config";
 import Link from "next/link";
 
 import { AutoRefresh } from "@/components/admin/auto-refresh";
@@ -6,9 +7,11 @@ import { AdvanceButton } from "@/components/admin/console/advance-button";
 import { BoardColumn, DraggableCard } from "@/components/admin/console/board-dnd";
 import { ConsoleShell } from "@/components/admin/console/shell";
 import { PageLoading } from "@/components/admin/page-loading";
-import { currentTime, minutesBetween, situationLabels, statusTone, vehicleLabels } from "@/lib/admin/format";
+import { currentTime, minutesBetween, statusTone } from "@/lib/admin/format";
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { isLate, listJobs, listOrganisations } from "@/lib/admin/jobs";
-import { nextStatusActions, statusLabels, type JobStatus } from "@/lib/admin/options";
+import { type JobStatus } from "@/lib/admin/options";
 import { canEditJobs, requireStaff } from "@/lib/auth/guard";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +37,7 @@ export default function DispatchBoardPage() {
 
 async function DispatchBoard() {
   const user = await requireStaff();
+  const { t } = await getAdminI18n();
   const [fresh, active, organisations] = await Promise.all([
     listJobs({ scope: undefined, tab: "new", limit: 100 }),
     listJobs({ scope: undefined, tab: "active", limit: 100 }),
@@ -48,8 +52,8 @@ async function DispatchBoard() {
     <ConsoleShell
       user={user}
       page="board"
-      title="Dispatch board"
-      description="Every open job by stage. Drag a card to a later column, or use the button on it."
+      title={t.board.title}
+      description={t.board.description}
       actions={<AutoRefresh />}
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -57,19 +61,19 @@ async function DispatchBoard() {
           const items = jobs
             .filter((job) => job.status === status)
             .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-          const action = nextStatusActions[status];
+          const action = t.common.statusAction[status];
           return (
             <BoardColumn key={status} status={status} labelledBy={`col-${status}`} className="flex flex-col gap-3 rounded-xl bg-muted/70 p-3">
               <h2 id={`col-${status}`} className="flex items-center gap-2 px-1 text-sm font-semibold">
                 <span aria-hidden="true" className={cn("size-2 rounded-full", accent[statusTone[status]])} />
-                {statusLabels[status]}
+                {t.common.status[status]}
                 <span className="ms-auto rounded-full bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
                   {items.length}
                 </span>
               </h2>
               {items.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">
-                  Nothing here
+                  {t.board.empty}
                 </p>
               ) : (
                 <ul className="flex flex-col gap-3">
@@ -89,12 +93,11 @@ async function DispatchBoard() {
                             #{job.reference}
                           </Link>
                           <span className={cn("text-xs tabular-nums", late ? "font-semibold text-destructive" : "text-muted-foreground")}>
-                            {late ? "Late · " : ""}
-                            {minutesBetween(job.createdAt, now)} min
+                            {fill(late ? t.board.late : t.board.minutes, { minutes: minutesBetween(job.createdAt, now) })}
                           </span>
                         </div>
                         <p className="text-sm font-medium">
-                          {vehicleLabels[job.vehicleType]} · {situationLabels[job.situation]}
+                          {t.vehicles[job.vehicleType]} · {t.situations[job.situation]}
                         </p>
                         <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
                           <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
@@ -107,10 +110,10 @@ async function DispatchBoard() {
                           </p>
                         ) : null}
                         <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                          <span className="truncate">{org?.name ?? job.customerName}</span>
+                          <span className="truncate">{org?.name ?? job.customerName} · {isLocale(job.locale) ? job.locale.toUpperCase() : "?"}</span>
                           <a href={`tel:${job.customerPhone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-1 font-medium text-foreground">
                             <Phone aria-hidden="true" className="size-3" />
-                            Call
+                            {t.board.call}
                           </a>
                         </p>
                         {editable && action ? <AdvanceButton jobId={job.id} label={action} /> : null}

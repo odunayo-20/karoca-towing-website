@@ -4,13 +4,9 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import {
-  databaseUnavailable,
-  done,
-  failed,
-  notAllowed,
-  type ActionResult,
-} from "@/lib/admin/action-result";
+import { done, failed, type ActionResult } from "@/lib/admin/action-result";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
+import type { AdminDictionary } from "@/lib/admin/i18n/types";
 import { userRoles } from "@/lib/admin/options";
 import { actingUser, isStaff } from "@/lib/auth/guard";
 import { hashPassword } from "@/lib/auth/password";
@@ -23,25 +19,30 @@ const staffAdmin = () => actingUser((user) => isStaff(user) && user.role === "ad
 
 const refresh = () => revalidatePath("/admin", "layout");
 
-const organisationInput = z.object({
-  name: z.string().trim().min(2, "Enter the company name.").max(120),
-  target: z.string().trim(),
-  address: z.string().trim().max(200).optional(),
-  taxId: z.string().trim().max(40).optional(),
-});
+type Errors = AdminDictionary["forms"]["errors"];
+
+const organisationInput = (e: Errors) =>
+  z.object({
+    name: z.string().trim().min(2, e.companyName).max(120),
+    target: z.string().trim(),
+    address: z.string().trim().max(200).optional(),
+    taxId: z.string().trim().max(40).optional(),
+  });
 
 /** Adds a business customer. The arrival target is the number of minutes agreed with them. */
-export async function createOrganisation(input: z.input<typeof organisationInput>): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+export async function createOrganisation(input: z.input<ReturnType<typeof organisationInput>>): Promise<ActionResult> {
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  const parsed = organisationInput.safeParse(input);
-  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  if (!db) return failed(e.databaseUnavailable);
+  const parsed = organisationInput(e).safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? e.checkDetails);
 
   let target: number | null = null;
   if (parsed.data.target) {
     target = Number(parsed.data.target);
-    if (!Number.isInteger(target) || target < 1 || target > 1440) return failed("Enter a whole number of minutes, from 1 to 1440.");
+    if (!Number.isInteger(target) || target < 1 || target > 1440) return failed(e.targetRange);
   }
   try {
     await db.insert(organisations).values({
@@ -51,25 +52,28 @@ export async function createOrganisation(input: z.input<typeof organisationInput
       taxId: parsed.data.taxId || null,
     });
   } catch {
-    return failed("A business with this name already exists.");
+    return failed(e.businessExists);
   }
   refresh();
   return done;
 }
 
-const detailsInput = z.object({
-  id: z.uuid(),
-  address: z.string().trim().max(200, "Keep the address under 200 characters."),
-  taxId: z.string().trim().max(40, "Keep the tax number under 40 characters."),
-});
+const detailsInput = (e: Errors) =>
+  z.object({
+    id: z.uuid(),
+    address: z.string().trim().max(200, e.addressTooLong),
+    taxId: z.string().trim().max(40, e.taxTooLong),
+  });
 
 /** Sets a business's billing address and tax number (OIB or VAT number), printed on its invoices. */
-export async function updateOrganisationDetails(input: z.input<typeof detailsInput>): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+export async function updateOrganisationDetails(input: z.input<ReturnType<typeof detailsInput>>): Promise<ActionResult> {
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  const parsed = detailsInput.safeParse(input);
-  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  if (!db) return failed(e.databaseUnavailable);
+  const parsed = detailsInput(e).safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? e.checkDetails);
   await db
     .update(organisations)
     .set({ address: parsed.data.address || null, taxId: parsed.data.taxId || null })
@@ -80,38 +84,43 @@ export async function updateOrganisationDetails(input: z.input<typeof detailsInp
 
 /** Sets, changes or clears (empty text) the arrival target agreed with a business. */
 export async function updateOrganisationTarget(id: string, target: string): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  if (!z.uuid().safeParse(id).success) return failed("This business was not found.");
+  if (!db) return failed(e.databaseUnavailable);
+  if (!z.uuid().safeParse(id).success) return failed(e.businessNotFound);
 
   let minutes: number | null = null;
   if (target.trim()) {
     minutes = Number(target.trim());
-    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return failed("Enter a whole number of minutes, from 1 to 1440.");
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return failed(e.targetRange);
   }
   await db.update(organisations).set({ targetArrivalMinutes: minutes }).where(eq(organisations.id, id));
   refresh();
   return done;
 }
 
-const userInput = z.object({
-  name: z.string().trim().min(2, "Enter the person's name.").max(100),
-  email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
-  role: z.enum(userRoles),
-  organisationId: z.string(),
-  password: z.string().min(12, "The password needs at least 12 characters.").max(200),
-});
+const userInput = (e: Errors) =>
+  z.object({
+    name: z.string().trim().min(2, e.personName).max(100),
+    email: z.string().trim().toLowerCase().pipe(z.email(e.validEmail)),
+    role: z.enum(userRoles),
+    organisationId: z.string(),
+    password: z.string().min(12, e.passwordShort).max(200),
+  });
 
 /** Adds a staff member (no business) or a business customer's user. */
-export async function createUser(input: z.input<typeof userInput>): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+export async function createUser(input: z.input<ReturnType<typeof userInput>>): Promise<ActionResult> {
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  const parsed = userInput.safeParse(input);
-  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  if (!db) return failed(e.databaseUnavailable);
+  const parsed = userInput(e).safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? e.checkDetails);
   const { organisationId, password, ...rest } = parsed.data;
-  if (organisationId && !z.uuid().safeParse(organisationId).success) return failed("Choose a business from the list.");
+  if (organisationId && !z.uuid().safeParse(organisationId).success) return failed(e.chooseBusiness);
 
   try {
     await db.insert(users).values({
@@ -120,7 +129,7 @@ export async function createUser(input: z.input<typeof userInput>): Promise<Acti
       organisationId: organisationId || null,
     });
   } catch {
-    return failed("A user with this email already exists.");
+    return failed(e.userExists);
   }
   refresh();
   return done;
@@ -128,12 +137,14 @@ export async function createUser(input: z.input<typeof userInput>): Promise<Acti
 
 /** Turns a user's access off or on. Turning it off also signs them out everywhere. */
 export async function setUserActive(id: string, active: boolean): Promise<ActionResult> {
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
   const admin = await staffAdmin();
-  if (!admin) return notAllowed;
+  if (!admin) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  if (!z.uuid().safeParse(id).success) return failed("This user was not found.");
-  if (id === admin.id) return failed("You cannot turn off your own access.");
+  if (!db) return failed(e.databaseUnavailable);
+  if (!z.uuid().safeParse(id).success) return failed(e.userNotFound);
+  if (id === admin.id) return failed(e.cannotTurnOffSelf);
 
   await db.update(users).set({ active }).where(eq(users.id, id));
   if (!active) await db.delete(sessions).where(eq(sessions.userId, id));
@@ -143,11 +154,13 @@ export async function setUserActive(id: string, active: boolean): Promise<Action
 
 /** Sets a new password for a user and signs them out everywhere. */
 export async function resetPassword(id: string, password: string): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  if (!z.uuid().safeParse(id).success) return failed("This user was not found.");
-  if (password.length < 12 || password.length > 200) return failed("The password needs at least 12 characters.");
+  if (!db) return failed(e.databaseUnavailable);
+  if (!z.uuid().safeParse(id).success) return failed(e.userNotFound);
+  if (password.length < 12 || password.length > 200) return failed(e.passwordShort);
 
   await db.update(users).set({ passwordHash: await hashPassword(password) }).where(eq(users.id, id));
   await db.delete(sessions).where(eq(sessions.userId, id));
@@ -155,18 +168,21 @@ export async function resetPassword(id: string, password: string): Promise<Actio
   return done;
 }
 
-const driverInput = z.object({
-  name: z.string().trim().min(2, "Enter the driver's name.").max(80),
-  phone: z.string().trim().max(30, "Keep the phone number under 30 characters."),
-});
+const driverInput = (e: Errors) =>
+  z.object({
+    name: z.string().trim().min(2, e.driverName).max(80),
+    phone: z.string().trim().max(30, e.phoneTooLong),
+  });
 
 /** Adds a driver who can be assigned to jobs. */
-export async function createDriver(input: z.input<typeof driverInput>): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+export async function createDriver(input: z.input<ReturnType<typeof driverInput>>): Promise<ActionResult> {
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  const parsed = driverInput.safeParse(input);
-  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? "Check the details.");
+  if (!db) return failed(e.databaseUnavailable);
+  const parsed = driverInput(e).safeParse(input);
+  if (!parsed.success) return failed(parsed.error.issues[0]?.message ?? e.checkDetails);
   await db.insert(drivers).values({ name: parsed.data.name, phone: parsed.data.phone || null });
   refresh();
   return done;
@@ -174,10 +190,12 @@ export async function createDriver(input: z.input<typeof driverInput>): Promise<
 
 /** Turns a driver off or on. A driver who is off stays on their old jobs but cannot get new ones. */
 export async function setDriverActive(id: string, active: boolean): Promise<ActionResult> {
-  if (!(await staffAdmin())) return notAllowed;
+  const { t } = await getAdminI18n();
+  const e = t.forms.errors;
+  if (!(await staffAdmin())) return failed(e.notAllowed);
   const db = getDb();
-  if (!db) return databaseUnavailable;
-  if (!isUuid(id)) return failed("This driver was not found.");
+  if (!db) return failed(e.databaseUnavailable);
+  if (!isUuid(id)) return failed(e.driverNotFound);
   await db.update(drivers).set({ active }).where(eq(drivers.id, id));
   refresh();
   return done;

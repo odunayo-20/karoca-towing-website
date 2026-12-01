@@ -1,14 +1,18 @@
+"use client";
+
 import { LoaderCircle } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
 
 import { ConsoleSkeleton, type SkeletonLayout } from "@/components/admin/console/skeleton";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 
 /** A centred spinner, for pages that have no console frame (sign-in, business area). */
 function PlainLoading() {
+  const t = useAdminT();
   return (
     <div role="status" aria-live="polite" className="flex min-h-screen items-center justify-center gap-3 text-muted-foreground">
       <LoaderCircle aria-hidden="true" className="size-5 motion-safe:animate-spin" />
-      Loading…
+      {t.shell.loading}
     </div>
   );
 }

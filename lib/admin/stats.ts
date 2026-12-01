@@ -14,6 +14,7 @@ import {
 } from "@/lib/db/schema";
 
 import { currentTime, zagrebLocalToDate } from "./format";
+import { intlLocales, type Locale } from "./i18n/config";
 import { activeStatuses } from "./options";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -67,7 +68,7 @@ const empty: DashboardData = {
   activity: [],
 };
 
-export async function dashboardData(): Promise<DashboardData> {
+export async function dashboardData(locale: Locale = "en"): Promise<DashboardData> {
   const db = getDb();
   if (!db) return empty;
   const now = currentTime();
@@ -141,7 +142,7 @@ export async function dashboardData(): Promise<DashboardData> {
     const key = dayKey(now - (13 - index) * DAY);
     return {
       day: key,
-      label: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Zagreb" }).format(
+      label: new Intl.DateTimeFormat(locale === "en" ? "en-GB" : intlLocales[locale], { day: "numeric", month: "short", timeZone: "Europe/Zagreb" }).format(
         new Date(`${key}T12:00:00Z`),
       ),
       count: counts.get(key) ?? 0,

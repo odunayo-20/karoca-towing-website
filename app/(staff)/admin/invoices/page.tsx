@@ -7,6 +7,8 @@ import { EmptyState, Panel, Stat, StatusDot } from "@/components/admin/console/u
 import { CreateInvoiceForm } from "@/components/admin/create-invoice-form";
 import { PageLoading } from "@/components/admin/page-loading";
 import { buttonVariants } from "@/components/ui/button";
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { currentTime, formatIsoDate, formatMoney } from "@/lib/admin/format";
 import { invoiceLabel, listInvoices } from "@/lib/admin/invoices";
 import { listOrganisations } from "@/lib/admin/jobs";
@@ -26,6 +28,8 @@ export default function AdminInvoicesPage() {
 
 async function AdminInvoices() {
   const user = await requireStaff();
+  const { t, locale } = await getAdminI18n();
+  const i = t.invoices.list;
   if (!canManageInvoices(user)) redirect("/admin");
   const [invoices, organisations] = await Promise.all([
     listInvoices(undefined, new Date(currentTime() - sixMonths)),
@@ -40,43 +44,43 @@ async function AdminInvoices() {
     <ConsoleShell
       user={user}
       page="invoices"
-      title="Invoices"
-      description="Bill business customers for completed jobs, and record payments."
+      title={i.title}
+      description={i.description}
       actions={
         <Link href="/business/invoices/export" prefetch={false} download className={buttonVariants({ variant: "outline", size: "touch" })}>
           <Download aria-hidden="true" />
-          Export CSV
+          {i.exportCsv}
         </Link>
       }
     >
       <dl className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Open balance" value={formatMoney(openBalance)} footer={`${open.length} open ${open.length === 1 ? "invoice" : "invoices"}`} />
-        <Stat label="Jobs billed" value={billedJobs} footer="Last 6 months" />
+        <Stat label={i.openBalance} value={formatMoney(openBalance, locale)} footer={fill(open.length === 1 ? i.openInvoiceOne : i.openInvoiceOther, { n: open.length })} />
+        <Stat label={i.jobsBilled} value={billedJobs} footer={i.lastSixMonths} />
         <Stat
-          label="Disputed jobs"
+          label={i.disputedJobs}
           value={disputedJobs}
           tone={disputedJobs > 0 ? "alert" : "default"}
-          footer="Left out of the amount until settled"
+          footer={i.disputedFooter}
         />
       </dl>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <Panel>
           {invoices.length === 0 ? (
-            <EmptyState title="No invoices yet">Create one from the form when a business customer has completed, priced jobs.</EmptyState>
+            <EmptyState title={i.emptyTitle}>{i.emptyBody}</EmptyState>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Invoice</th>
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Business</th>
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Period</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Jobs</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Amount</th>
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Status</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{i.colInvoice}</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{i.colBusiness}</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{i.colPeriod}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{i.colJobs}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{i.colAmount}</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{i.colStatus}</th>
                     <th scope="col" className="px-4 py-2.5">
-                      <span className="sr-only">Actions</span>
+                      <span className="sr-only">{i.colActions}</span>
                     </th>
                   </tr>
                 </thead>
@@ -90,25 +94,25 @@ async function AdminInvoices() {
                       </td>
                       <td className="px-4 py-3">{invoice.organisationName}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">
-                        {formatIsoDate(invoice.periodStart)} – {formatIsoDate(invoice.periodEnd)}
+                        {formatIsoDate(invoice.periodStart, locale)} – {formatIsoDate(invoice.periodEnd, locale)}
                       </td>
                       <td className="px-4 py-3 text-end tabular-nums">
                         {invoice.jobs}
                         {invoice.disputedJobs > 0 ? (
-                          <span className="block text-xs text-destructive">{invoice.disputedJobs} disputed</span>
+                          <span className="block text-xs text-destructive">{fill(i.disputedCount, { n: invoice.disputedJobs })}</span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatMoney(invoice.amountCents)}</td>
+                      <td className="px-4 py-3 text-end font-semibold tabular-nums">{formatMoney(invoice.amountCents, locale)}</td>
                       <td className="px-4 py-3">
                         {invoice.status === "paid" ? (
-                          <StatusDot tone="green">Paid</StatusDot>
+                          <StatusDot tone="green">{i.paid}</StatusDot>
                         ) : (
-                          <StatusDot tone="amber">Due {formatIsoDate(invoice.dueOn)}</StatusDot>
+                          <StatusDot tone="amber">{fill(i.due, { date: formatIsoDate(invoice.dueOn, locale) })}</StatusDot>
                         )}
                       </td>
                       <td className="px-4 py-3 text-end">
                         <Link href={`/admin/invoices/${invoice.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
-                          {invoice.status === "open" ? "Open and record payment" : "Open"}
+                          {invoice.status === "open" ? i.openAndRecord : i.open}
                         </Link>
                       </td>
                     </tr>

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 
 import { createJob } from "@/app/(staff)/business/actions";
@@ -12,8 +12,9 @@ import { fieldAria, FormError, FormField, inputClass } from "@/components/forms/
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { situationLabels, vehicleLabels } from "@/lib/admin/format";
-import { jobFormSchema, type JobFormInput } from "@/lib/admin/job-schema";
+import { fill } from "@/lib/admin/i18n/config";
+import { useAdminLocale, useAdminT } from "@/lib/admin/i18n/provider";
+import { buildJobFormSchema, type JobFormInput } from "@/lib/admin/job-schema";
 import { localeNames, locales } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { situations, vehicleTypes } from "@/lib/tow-request/options";
@@ -32,10 +33,14 @@ interface CreateJobFormProps {
 
 /** B03: book a job on behalf of a caller. */
 export function CreateJobForm({ organisations, contract, searchLabels, mapLabels }: CreateJobFormProps) {
+  const t = useAdminT();
+  const locale = useAdminLocale();
+  const c = t.jobs.create;
+  const schema = useMemo(() => buildJobFormSchema(t.jobs.validation), [t]);
   const [pending, startTransition] = useTransition();
   const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<JobFormInput>({
-    resolver: zodResolver(jobFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       customerName: "",
       customerPhone: "",
@@ -75,7 +80,7 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
   });
 
   const field = (name: keyof JobFormInput, label: string, extra?: { optional?: boolean; type?: string; inputMode?: "tel" }) => (
-    <FormField id={name} label={label} optionalLabel={extra?.optional ? "optional" : undefined} error={errors[name]?.message as string | undefined}>
+    <FormField id={name} label={label} optionalLabel={extra?.optional ? c.optional : undefined} error={errors[name]?.message as string | undefined}>
       <Input
         {...fieldAria(name, Boolean(errors[name]))}
         {...register(name)}
@@ -91,14 +96,14 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
       <form onSubmit={(event) => void submit(event)} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
         <div className="flex flex-col gap-6">
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
-            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">Customer and claim</legend>
-            {field("customerName", "Customer name")}
-            {field("customerPhone", "Mobile number", { type: "tel", inputMode: "tel" })}
-            {field("customerEmail", "Customer email", { optional: true, type: "email" })}
+            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.customerAndClaim}</legend>
+            {field("customerName", c.customerName)}
+            {field("customerPhone", c.mobileNumber, { type: "tel", inputMode: "tel" })}
+            {field("customerEmail", c.customerEmail, { optional: true, type: "email" })}
             <FormField
               id="locale"
-              label="Customer's language"
-              hint="Used for the emails and the page where the customer follows the job"
+              label={c.customerLanguage}
+              hint={c.customerLanguageHint}
               error={errors.locale?.message}
             >
               <select {...fieldAria("locale", Boolean(errors.locale), true)} {...register("locale")} className={selectClass}>
@@ -110,9 +115,9 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
               </select>
             </FormField>
             {organisations ? (
-              <FormField id="organisationId" label="Business customer" optionalLabel="leave empty for a phone booking">
+              <FormField id="organisationId" label={c.businessCustomer} optionalLabel={c.businessCustomerHint}>
                 <select id="organisationId" {...register("organisationId")} className={selectClass}>
-                  <option value="">None: phone booking</option>
+                  <option value="">{c.nonePhone}</option>
                   {organisations.map((organisation) => (
                     <option key={organisation.id} value={organisation.id}>
                       {organisation.name}
@@ -121,28 +126,28 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
                 </select>
               </FormField>
             ) : null}
-            {field("claimReference", "Policy or claim reference", { optional: true })}
-            {field("costCentre", "Cost centre", { optional: true })}
+            {field("claimReference", c.claimReference, { optional: true })}
+            {field("costCentre", c.costCentre, { optional: true })}
           </fieldset>
 
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
-            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">Vehicle</legend>
-            {field("plate", "Number plate", { optional: true })}
+            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.vehicleSection}</legend>
+            {field("plate", c.plate, { optional: true })}
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField id="vehicle" label="Type" error={errors.vehicle?.message}>
+              <FormField id="vehicle" label={c.vehicleType} error={errors.vehicle?.message}>
                 <select id="vehicle" {...register("vehicle")} className={selectClass}>
                   {vehicleTypes.map((type) => (
                     <option key={type} value={type}>
-                      {vehicleLabels[type]}
+                      {t.vehicles[type]}
                     </option>
                   ))}
                 </select>
               </FormField>
-              <FormField id="situation" label="What happened?" error={errors.situation?.message}>
+              <FormField id="situation" label={c.whatHappened} error={errors.situation?.message}>
                 <select id="situation" {...register("situation")} className={selectClass}>
                   {situations.map((type) => (
                     <option key={type} value={type}>
-                      {situationLabels[type]}
+                      {t.situations[type]}
                     </option>
                   ))}
                 </select>
@@ -151,36 +156,36 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
           </fieldset>
 
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
-            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">Locations</legend>
+            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.locations}</legend>
             <AddressSearch
               id="pickup-address"
-              label="Pickup address"
+              label={c.pickupAddress}
               error={errors.pickup?.address?.message ?? null}
               fields={{ address: "pickup.address", position: "pickup.position" }}
-              locale="en"
+              locale={locale}
               labels={searchLabels}
             />
             <AddressSearch
               id="destination-address"
-              label="Destination (garage name and address)"
+              label={c.destinationAddress}
               error={errors.destination?.address?.message ?? null}
               fields={{ address: "destination.address", position: "destination.position" }}
-              locale="en"
+              locale={locale}
               labels={searchLabels}
             />
           </fieldset>
 
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
-            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">When</legend>
+            <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.when}</legend>
             <FormField
               id="scheduledFor"
-              label="Schedule for later"
-              optionalLabel="leave empty to dispatch now"
-              hint="Zagreb time"
+              label={c.scheduleLater}
+              optionalLabel={c.scheduleLaterHint}
+              hint={c.zagrebTime}
             >
               <Input {...fieldAria("scheduledFor", false, true)} {...register("scheduledFor")} type="datetime-local" className={inputClass} />
             </FormField>
-            <FormField id="notes" label="Notes for the driver" optionalLabel="optional" error={errors.notes?.message}>
+            <FormField id="notes" label={c.notes} optionalLabel={c.optional} error={errors.notes?.message}>
               <Textarea {...fieldAria("notes", Boolean(errors.notes))} {...register("notes")} rows={3} className="bg-background px-3 py-2 text-base md:text-base" />
             </FormField>
           </fieldset>
@@ -195,24 +200,24 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
             labels={mapLabels}
             className="h-64"
           />
-          <section aria-label="Contract" className="flex flex-col gap-2 rounded-2xl bg-background p-4 text-sm shadow-sm">
-            <h2 className="text-base font-bold">{card.name ?? "Phone booking"}</h2>
+          <section aria-label={c.contractAria} className="flex flex-col gap-2 rounded-2xl bg-background p-4 text-sm shadow-sm">
+            <h2 className="text-base font-bold">{card.name ?? c.phoneBooking}</h2>
             <p className="text-muted-foreground">
               {card.target !== null
-                ? `Arrival target: ${card.target} min from the request.`
+                ? fill(c.arrivalTarget, { n: card.target })
                 : card.name
-                  ? `No arrival target is set for ${card.name}.`
-                  : "A phone booking has no arrival target."}
+                  ? fill(c.noArrivalTarget, { name: card.name })
+                  : c.phoneNoArrivalTarget}
             </p>
             <p className="text-muted-foreground">
-              The price is agreed by the dispatch desk after the job is booked.
+              {c.priceAgreedLater}
             </p>
-            <p className="font-medium">{schedule ? "Scheduled for later" : "Dispatch now"}</p>
+            <p className="font-medium">{schedule ? c.scheduledLater : c.dispatchNow}</p>
           </section>
           {serverError ? <FormError>{serverError}</FormError> : null}
           <Button type="submit" size="xl" disabled={pending}>
             {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-            {schedule ? "Schedule job" : "Dispatch now"}
+            {schedule ? c.scheduleJob : c.dispatchNow}
           </Button>
         </aside>
       </form>

@@ -1,5 +1,8 @@
-import { statusLabels, type JobStatus } from "@/lib/admin/options";
+"use client";
+
+import { type JobStatus } from "@/lib/admin/options";
 import { statusTone, type Tone } from "@/lib/admin/format";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { cn } from "@/lib/utils";
 
 export const toneClass: Record<Tone, string> = {
@@ -26,9 +29,10 @@ export function Pill({ tone, children, className }: { tone: Tone; children: Reac
 }
 
 export function StatusBadge({ status, late = false }: { status: JobStatus; late?: boolean }) {
+  const t = useAdminT();
   return late ? (
-    <Pill tone="red">Late</Pill>
+    <Pill tone="red">{t.shell.late}</Pill>
   ) : (
-    <Pill tone={statusTone[status]}>{statusLabels[status]}</Pill>
+    <Pill tone={statusTone[status]}>{t.common.status[status]}</Pill>
   );
 }

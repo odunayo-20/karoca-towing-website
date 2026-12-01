@@ -7,10 +7,12 @@ import { disputeJob, resolveDispute } from "@/app/(staff)/business/actions";
 import { fieldAria, FormError, FormField, inputClass } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 
 /** A business administrator disputes an invoiced job; staff settle the dispute. */
 export function DisputeControls({ jobId, mode }: { jobId: string; mode: "dispute" | "resolve" }) {
   const router = useRouter();
+  const d = useAdminT().jobs.dispute;
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -29,7 +31,7 @@ export function DisputeControls({ jobId, mode }: { jobId: string; mode: "dispute
       <div className="flex flex-col gap-2">
         {error ? <FormError>{error}</FormError> : null}
         <Button variant="outline" size="touch" disabled={pending} onClick={() => run(() => resolveDispute(jobId))}>
-          Mark dispute settled
+          {d.settle}
         </Button>
       </div>
     );
@@ -45,8 +47,8 @@ export function DisputeControls({ jobId, mode }: { jobId: string; mode: "dispute
     >
       <FormField
         id={`dispute-${jobId}`}
-        label="Dispute this job"
-        hint="The job is taken off the amount due until we have reviewed it."
+        label={d.label}
+        hint={d.hint}
       >
         <Input
           {...fieldAria(`dispute-${jobId}`, false, true)}
@@ -58,7 +60,7 @@ export function DisputeControls({ jobId, mode }: { jobId: string; mode: "dispute
       </FormField>
       {error ? <FormError>{error}</FormError> : null}
       <Button type="submit" variant="outline" size="touch" disabled={pending}>
-        Dispute this job
+        {d.button}
       </Button>
     </form>
   );

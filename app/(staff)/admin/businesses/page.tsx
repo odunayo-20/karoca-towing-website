@@ -3,6 +3,8 @@ import { ConsoleShell } from "@/components/admin/console/shell";
 import { EmptyState, Panel } from "@/components/admin/console/ui";
 import { PageLoading } from "@/components/admin/page-loading";
 import { formatDate, formatMoney } from "@/lib/admin/format";
+import { fill } from "@/lib/admin/i18n/config";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { organisationRows } from "@/lib/admin/stats";
 import { requireStaff } from "@/lib/auth/guard";
 
@@ -17,6 +19,7 @@ export default function BusinessesPage() {
 }
 
 async function Businesses() {
+  const { t, locale } = await getAdminI18n();
   const user = await requireStaff();
   const rows = await organisationRows();
   const admin = user.role === "admin";
@@ -25,28 +28,28 @@ async function Businesses() {
     <ConsoleShell
       user={user}
       page="businesses"
-      title="Businesses"
-      description="Insurers, fleets and garages that book and are invoiced through the business area."
+      title={t.businesses.title}
+      description={t.businesses.description}
     >
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <Panel>
           {rows.length === 0 ? (
-            <EmptyState title="No business customers yet">
+            <EmptyState title={t.businesses.emptyTitle}>
               {admin
-                ? "Add the first one with the form, then add their users under Team."
-                : "An administrator adds business customers."}
+                ? t.businesses.emptyAdmin
+                : t.businesses.emptyOther}
             </EmptyState>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Business</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Users</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Jobs, 30 days</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Arrival target</th>
-                    <th scope="col" className="px-4 py-2.5 text-end font-medium">Open balance</th>
-                    <th scope="col" className="px-4 py-2.5 text-start font-medium">Since</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.businesses.columns.business}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{t.businesses.columns.users}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{t.businesses.columns.jobs30d}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{t.businesses.columns.arrivalTarget}</th>
+                    <th scope="col" className="px-4 py-2.5 text-end font-medium">{t.businesses.columns.openBalance}</th>
+                    <th scope="col" className="px-4 py-2.5 text-start font-medium">{t.businesses.columns.since}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -66,13 +69,13 @@ async function Businesses() {
                         {admin ? (
                           <TargetEditor id={row.id} minutes={row.targetArrivalMinutes} />
                         ) : row.targetArrivalMinutes === null ? (
-                          <span className="text-muted-foreground">None</span>
+                          <span className="text-muted-foreground">{t.businesses.none}</span>
                         ) : (
-                          `${row.targetArrivalMinutes} min`
+                          fill(t.businesses.minutes, { n: row.targetArrivalMinutes })
                         )}
                       </td>
-                      <td className="px-4 py-3 text-end tabular-nums">{formatMoney(row.openBalanceCents)}</td>
-                      <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDate(row.createdAt)}</td>
+                      <td className="px-4 py-3 text-end tabular-nums">{formatMoney(row.openBalanceCents, locale)}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDate(row.createdAt, locale)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -81,7 +84,7 @@ async function Businesses() {
           )}
         </Panel>
         {admin ? (
-          <Panel title="Add a business" description="Then add their users under Team.">
+          <Panel title={t.businesses.addTitle} description={t.businesses.addDescription}>
             <OrganisationForm />
           </Panel>
         ) : null}

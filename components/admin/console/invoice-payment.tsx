@@ -8,6 +8,7 @@ import { markInvoicePaid, markInvoiceUnpaid } from "@/app/(staff)/business/actio
 import { FormError } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/admin/action-result";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 
 const control =
   "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40";
@@ -26,6 +27,7 @@ export function InvoicePayment({
   /** Today's date (ISO), the default and the latest allowed payment day. */
   today: string;
 }) {
+  const t = useAdminT().invoices.payment;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +54,7 @@ export function InvoicePayment({
           onClick={() => setOpen(true)}
           aria-expanded={false}
         >
-          {status === "open" ? "Record payment…" : "Undo payment…"}
+          {status === "open" ? t.record : t.undo}
         </Button>
         {error ? <FormError>{error}</FormError> : null}
       </div>
@@ -63,16 +65,16 @@ export function InvoicePayment({
     return (
       <div className="flex max-w-md flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
         <p className="text-sm font-medium">
-          Undo this payment? The invoice goes back to open, and the change is recorded in the history of every job on it.
+          {t.undoConfirm}
         </p>
         {error ? <FormError>{error}</FormError> : null}
         <div className="flex gap-2">
           <Button variant="destructive" size="touch" disabled={pending} onClick={() => run(() => markInvoiceUnpaid(invoiceId))}>
             {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-            Undo payment
+            {t.undoButton}
           </Button>
           <Button variant="ghost" size="touch" onClick={() => setOpen(false)}>
-            Keep it paid
+            {t.keepPaid}
           </Button>
         </div>
       </div>
@@ -87,23 +89,23 @@ export function InvoicePayment({
         run(() => markInvoicePaid(invoiceId, paidOn, reference));
       }}
     >
-      <p className="text-sm text-muted-foreground">The full amount is recorded as paid. Part payments are not recorded here.</p>
+      <p className="text-sm text-muted-foreground">{t.fullAmountNote}</p>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
-        Day the payment arrived
+        {t.dayArrived}
         <input type="date" required value={paidOn} max={today} onChange={(event) => setPaidOn(event.target.value)} className={control} />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium">
-        Bank reference <span className="font-normal text-muted-foreground">(optional)</span>
+        {t.bankReference} <span className="font-normal text-muted-foreground">{t.optional}</span>
         <input value={reference} maxLength={120} onChange={(event) => setReference(event.target.value)} className={control} />
       </label>
       {error ? <FormError>{error}</FormError> : null}
       <div className="flex gap-2">
         <Button type="submit" size="touch" disabled={pending}>
           {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-          Confirm payment
+          {t.confirm}
         </Button>
         <Button type="button" variant="ghost" size="touch" onClick={() => setOpen(false)}>
-          Cancel
+          {t.cancel}
         </Button>
       </div>
     </form>

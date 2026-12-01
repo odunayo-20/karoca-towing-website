@@ -4,6 +4,8 @@ import { Bell, BellOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { fill } from "@/lib/admin/i18n/config";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { Button } from "@/components/ui/button";
 
 const KEY = "waitingSound";
@@ -43,6 +45,7 @@ function beep() {
  * turned sound on, beeps.
  */
 export function WaitingAlert({ initial }: { initial: number }) {
+  const t = useAdminT();
   const router = useRouter();
   const sound = useSyncExternalStore(
     subscribe,
@@ -67,7 +70,8 @@ export function WaitingAlert({ initial }: { initial: number }) {
         if (!response.ok) return;
         const { waiting: count } = (await response.json()) as { waiting: number };
         if (count > previous.current) {
-          setAnnouncement(`${count - previous.current} new ${count - previous.current === 1 ? "job is" : "jobs are"} waiting for a driver`);
+          const added = count - previous.current;
+          setAnnouncement(fill(added === 1 ? t.shell.alert.newJobOne : t.shell.alert.newJobMany, { count: added }));
           if (localStorage.getItem(KEY) === "on") beep();
           router.refresh();
         }
@@ -78,7 +82,7 @@ export function WaitingAlert({ initial }: { initial: number }) {
       }
     }, 15000);
     return () => clearInterval(timer);
-  }, [router]);
+  }, [router, t]);
 
   const toggle = () => {
     const next = !sound;
@@ -95,11 +99,11 @@ export function WaitingAlert({ initial }: { initial: number }) {
         size="touch"
         onClick={toggle}
         aria-pressed={sound}
-        title={sound ? "Sound alerts are on" : "Turn on sound alerts for new jobs"}
+        title={sound ? t.shell.alert.soundOnTitle : t.shell.alert.soundOffTitle}
       >
         {sound ? <Bell aria-hidden="true" /> : <BellOff aria-hidden="true" />}
-        <span className="hidden sm:inline">{sound ? "Sound on" : "Sound off"}</span>
-        <span className="sr-only sm:hidden">Sound alerts</span>
+        <span className="hidden sm:inline">{sound ? t.shell.alert.soundOn : t.shell.alert.soundOff}</span>
+        <span className="sr-only sm:hidden">{t.shell.alert.soundAlerts}</span>
       </Button>
       <p role="status" aria-live="polite" className="sr-only">
         {announcement}

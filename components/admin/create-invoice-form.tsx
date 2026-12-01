@@ -7,9 +7,11 @@ import { createInvoice } from "@/app/(staff)/business/actions";
 import { fieldAria, FormError, FormField, inputClass } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 
 /** Staff bill a business customer for the completed, priced jobs of a period. */
 export function CreateInvoiceForm({ organisations }: { organisations: { id: string; name: string }[] }) {
+  const t = useAdminT().invoices.create;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -36,19 +38,19 @@ export function CreateInvoiceForm({ organisations }: { organisations: { id: stri
         });
       }}
     >
-      <h2 className="text-lg font-bold">Create an invoice</h2>
+      <h2 className="text-lg font-bold">{t.heading}</h2>
       <p className="text-sm text-muted-foreground">
-        Bills the completed jobs with an agreed price that are not on an invoice yet, for one business customer. A job counts in the period in which it was completed, not the day it was requested.
+        {t.intro}
       </p>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <FormField id="invoice-organisation" label="Business customer">
+        <FormField id="invoice-organisation" label={t.customer}>
           <select
             {...fieldAria("invoice-organisation", false)}
             name="organisationId"
             required
             className="h-12 w-full rounded-lg border border-input bg-background px-3 text-base"
           >
-            <option value="">Choose…</option>
+            <option value="">{t.choose}</option>
             {organisations.map((organisation) => (
               <option key={organisation.id} value={organisation.id}>
                 {organisation.name}
@@ -56,24 +58,24 @@ export function CreateInvoiceForm({ organisations }: { organisations: { id: stri
             ))}
           </select>
         </FormField>
-        <FormField id="invoice-start" label="First day">
+        <FormField id="invoice-start" label={t.firstDay}>
           <Input {...fieldAria("invoice-start", false)} name="periodStart" type="date" required className={inputClass} />
         </FormField>
-        <FormField id="invoice-end" label="Last day">
+        <FormField id="invoice-end" label={t.lastDay}>
           <Input {...fieldAria("invoice-end", false)} name="periodEnd" type="date" required className={inputClass} />
         </FormField>
-        <FormField id="invoice-due" label="Due on">
+        <FormField id="invoice-due" label={t.dueOn}>
           <Input {...fieldAria("invoice-due", false)} name="dueOn" type="date" required className={inputClass} />
         </FormField>
       </div>
       {error ? <FormError>{error}</FormError> : null}
       {saved ? (
         <p role="status" className="text-sm font-semibold text-green-800">
-          Invoice created.
+          {t.created}
         </p>
       ) : null}
       <Button type="submit" size="touch" className="self-start" disabled={pending || organisations.length === 0}>
-        Create invoice
+        {t.submit}
       </Button>
     </form>
   );

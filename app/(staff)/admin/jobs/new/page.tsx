@@ -5,7 +5,8 @@ import { ConsoleShell } from "@/components/admin/console/shell";
 import { PageLoading } from "@/components/admin/page-loading";
 import { listOrganisations } from "@/lib/admin/jobs";
 import { canEditJobs, requireStaff } from "@/lib/auth/guard";
-import en from "@/lib/i18n/messages/en";
+import { getAdminI18n } from "@/lib/admin/i18n/server";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const metadata = { title: "New job" };
 
@@ -20,20 +21,21 @@ export default function NewJobPage() {
 async function NewJob() {
   const user = await requireStaff();
   if (!canEditJobs(user)) redirect("/admin/jobs");
-  const organisations = await listOrganisations();
+  const [organisations, { t, locale }] = await Promise.all([listOrganisations(), getAdminI18n()]);
+  const publicSite = await getDictionary(locale);
 
   return (
     <ConsoleShell
       user={user}
       page="jobs"
-      title="New job"
-      description="Book a job for a caller, or on behalf of a business customer."
+      title={t.jobs.newPage.title}
+      description={t.jobs.newPage.description}
     >
       <CreateJobForm
         organisations={organisations}
         contract={{ organisationName: null, targetArrivalMinutes: null }}
-        searchLabels={en.requestPage.search}
-        mapLabels={en.requestPage.map}
+        searchLabels={publicSite.requestPage.search}
+        mapLabels={publicSite.requestPage.map}
       />
     </ConsoleShell>
   );

@@ -7,6 +7,8 @@ import type { Map as MapLibreMap, Marker } from "maplibre-gl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { fill } from "@/lib/admin/i18n/config";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { defaultMapCenter, mapStyleUrl, overviewZoom, streetZoom } from "@/lib/maps/config";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +46,7 @@ export function JobsMap({
   className?: string;
 }) {
   const router = useRouter();
+  const m = useAdminT().jobs.map;
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -98,7 +101,7 @@ export function JobsMap({
       markers = jobs.map((job) => {
         const element = document.createElement("button");
         element.type = "button";
-        element.setAttribute("aria-label", `Job ${job.reference}`);
+        element.setAttribute("aria-label", fill(m.marker, { reference: job.reference }));
         element.className = cn(
           "flex size-7 items-center justify-center rounded-full border-2 border-ink text-[10px] font-bold text-ink shadow-md focus-visible:ring-3 focus-visible:ring-ring",
           dotClass[job.tone],
@@ -123,7 +126,7 @@ export function JobsMap({
       cancelled = true;
       for (const marker of markers) marker.remove();
     };
-  }, [ready, jobs, selectedId, router]);
+  }, [ready, jobs, selectedId, router, m]);
 
   return (
     <div role="region" aria-label={label} className={cn("relative overflow-hidden rounded-2xl bg-muted", className)}>
@@ -131,7 +134,7 @@ export function JobsMap({
       {failed ? (
         <p className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground">
           <MapPinOff aria-hidden="true" className="size-6" />
-          The map could not load. The list still shows every job.
+          {m.failed}
         </p>
       ) : null}
     </div>

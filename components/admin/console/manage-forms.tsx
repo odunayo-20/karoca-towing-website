@@ -17,6 +17,8 @@ import {
 import { FormError } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/admin/action-result";
+import { fill } from "@/lib/admin/i18n/config";
+import { useAdminT } from "@/lib/admin/i18n/provider";
 import { userRoles } from "@/lib/admin/options";
 import { cn } from "@/lib/utils";
 
@@ -56,6 +58,7 @@ function useAction() {
 }
 
 export function OrganisationForm() {
+  const t = useAdminT().forms.organisation;
   const { run, pending, error, saved } = useAction();
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -74,29 +77,31 @@ export function OrganisationForm() {
   };
   return (
     <form onSubmit={submit} className="flex flex-col gap-4 p-4">
-      <Field label="Company name">
+      <Field label={t.companyName}>
         <input name="name" required maxLength={120} className={control} />
       </Field>
-      <Field label="Arrival target (minutes)">
-        <input name="target" inputMode="numeric" placeholder="Leave empty if none is agreed" className={control} />
+      <Field label={t.arrivalTarget}>
+        <input name="target" inputMode="numeric" placeholder={t.targetPlaceholder} className={control} />
       </Field>
-      <Field label="Billing address (for invoices)">
+      <Field label={t.billingAddress}>
         <input name="address" maxLength={200} className={control} />
       </Field>
-      <Field label="Tax number (OIB or VAT number)">
+      <Field label={t.taxNumber}>
         <input name="taxId" maxLength={40} className={control} />
       </Field>
       {error ? <FormError>{error}</FormError> : null}
-      {saved ? <p role="status" className="text-sm font-medium text-green-800">Business added.</p> : null}
+      {saved ? <p role="status" className="text-sm font-medium text-green-800">{t.added}</p> : null}
       <Button type="submit" size="touch" disabled={pending}>
         {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-        Add business
+        {t.submit}
       </Button>
     </form>
   );
 }
 
 export function UserForm({ organisations }: { organisations: { id: string; name: string }[] }) {
+  const t = useAdminT().forms.user;
+  const roleNames = useAdminT().team.roles;
   const { run, pending, error, saved } = useAction();
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -116,25 +121,25 @@ export function UserForm({ organisations }: { organisations: { id: string; name:
   };
   return (
     <form onSubmit={submit} className="flex flex-col gap-4 p-4">
-      <Field label="Name">
+      <Field label={t.name}>
         <input name="name" required autoComplete="off" className={control} />
       </Field>
-      <Field label="Email">
+      <Field label={t.email}>
         <input name="email" type="email" required autoComplete="off" className={control} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Role">
+        <Field label={t.role}>
           <select name="role" defaultValue="dispatcher" className={control}>
             {userRoles.map((role) => (
               <option key={role} value={role}>
-                {role[0].toUpperCase() + role.slice(1)}
+                {roleNames[role]}
               </option>
             ))}
           </select>
         </Field>
-        <Field label="Belongs to">
+        <Field label={t.belongsTo}>
           <select name="organisationId" defaultValue="" className={control}>
-            <option value="">Our staff</option>
+            <option value="">{t.ourStaff}</option>
             {organisations.map((organisation) => (
               <option key={organisation.id} value={organisation.id}>
                 {organisation.name}
@@ -143,14 +148,14 @@ export function UserForm({ organisations }: { organisations: { id: string; name:
           </select>
         </Field>
       </div>
-      <Field label="Temporary password (12+ characters)">
+      <Field label={t.temporaryPassword}>
         <input name="password" type="password" required minLength={12} autoComplete="new-password" className={control} />
       </Field>
       {error ? <FormError>{error}</FormError> : null}
-      {saved ? <p role="status" className="text-sm font-medium text-green-800">User added.</p> : null}
+      {saved ? <p role="status" className="text-sm font-medium text-green-800">{t.added}</p> : null}
       <Button type="submit" size="touch" disabled={pending}>
         {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-        Add user
+        {t.submit}
       </Button>
     </form>
   );
@@ -158,6 +163,7 @@ export function UserForm({ organisations }: { organisations: { id: string; name:
 
 /** Per-row controls on the team table: turn access off or on, set a new password. */
 export function UserRowActions({ id, active, isYou }: { id: string; active: boolean; isYou: boolean }) {
+  const t = useAdminT().forms.userRow;
   const { run, pending, error, saved } = useAction();
   const [resetting, setResetting] = useState(false);
   const [password, setPassword] = useState("");
@@ -166,11 +172,11 @@ export function UserRowActions({ id, active, isYou }: { id: string; active: bool
     <div className="flex flex-col items-end gap-2">
       <div className="flex gap-2">
         <Button variant="outline" size="sm" disabled={pending} onClick={() => setResetting((open) => !open)} aria-expanded={resetting}>
-          Reset password
+          {t.resetPassword}
         </Button>
         {isYou ? null : (
           <Button variant={active ? "destructive" : "outline"} size="sm" disabled={pending} onClick={() => run(() => setUserActive(id, !active))}>
-            {active ? "Turn off" : "Turn on"}
+            {active ? t.turnOff : t.turnOn}
           </Button>
         )}
       </div>
@@ -186,32 +192,33 @@ export function UserRowActions({ id, active, isYou }: { id: string; active: bool
           }}
         >
           <label className="sr-only" htmlFor={`pw-${id}`}>
-            New password
+            {t.newPassword}
           </label>
           <input
             id={`pw-${id}`}
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="New password (12+)"
+            placeholder={t.newPasswordPlaceholder}
             minLength={12}
             required
             autoComplete="new-password"
             className={cn(control, "h-8 w-48")}
           />
           <Button type="submit" size="sm" disabled={pending}>
-            Save
+            {t.save}
           </Button>
         </form>
       ) : null}
       {error ? <p role="alert" className="text-xs font-medium text-destructive">{error}</p> : null}
-      {saved && !resetting ? <p role="status" className="text-xs font-medium text-green-800">Saved.</p> : null}
+      {saved && !resetting ? <p role="status" className="text-xs font-medium text-green-800">{t.saved}</p> : null}
     </div>
   );
 }
 
 /** Edits a business's arrival target in place: shows the value, opens a small form to change it. */
 export function TargetEditor({ id, minutes }: { id: string; minutes: number | null }) {
+  const t = useAdminT().forms.target;
   const { run, pending, error } = useAction();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(minutes === null ? "" : String(minutes));
@@ -219,9 +226,9 @@ export function TargetEditor({ id, minutes }: { id: string; minutes: number | nu
   if (!editing) {
     return (
       <span className="inline-flex items-center justify-end gap-2">
-        {minutes === null ? <span className="text-muted-foreground">None</span> : `${minutes} min`}
-        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label="Edit arrival target">
-          Edit
+        {minutes === null ? <span className="text-muted-foreground">{t.none}</span> : fill(t.minutes, { n: minutes })}
+        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label={t.editLabel}>
+          {t.edit}
         </Button>
       </span>
     );
@@ -236,21 +243,21 @@ export function TargetEditor({ id, minutes }: { id: string; minutes: number | nu
     >
       <span className="flex items-center gap-2">
         <label className="sr-only" htmlFor={`target-${id}`}>
-          Arrival target in minutes
+          {t.inputLabel}
         </label>
         <input
           id={`target-${id}`}
           value={value}
           onChange={(event) => setValue(event.target.value)}
           inputMode="numeric"
-          placeholder="Minutes"
+          placeholder={t.placeholder}
           className={cn(control, "h-8 w-24 text-end")}
         />
         <Button type="submit" size="sm" disabled={pending}>
-          Save
+          {t.save}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
-          Cancel
+          {t.cancel}
         </Button>
       </span>
       {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
@@ -260,6 +267,7 @@ export function TargetEditor({ id, minutes }: { id: string; minutes: number | nu
 
 /** Edits a business's billing address and tax number, which are printed on its invoices. */
 export function DetailsEditor({ id, address, taxId }: { id: string; address: string | null; taxId: string | null }) {
+  const t = useAdminT().forms.details;
   const { run, pending, error } = useAction();
   const [editing, setEditing] = useState(false);
   const [addressValue, setAddressValue] = useState(address ?? "");
@@ -276,11 +284,11 @@ export function DetailsEditor({ id, address, taxId }: { id: string; address: str
               {taxId}
             </>
           ) : (
-            "No billing details yet"
+            t.none
           )}
         </span>
-        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label="Edit billing details">
-          Edit
+        <Button variant="ghost" size="sm" onClick={() => setEditing(true)} aria-label={t.editLabel}>
+          {t.edit}
         </Button>
       </div>
     );
@@ -294,19 +302,19 @@ export function DetailsEditor({ id, address, taxId }: { id: string; address: str
       }}
     >
       <label className="sr-only" htmlFor={`address-${id}`}>
-        Billing address
+        {t.addressLabel}
       </label>
-      <input id={`address-${id}`} value={addressValue} onChange={(event) => setAddressValue(event.target.value)} placeholder="Billing address" maxLength={200} className={cn(control, "h-8")} />
+      <input id={`address-${id}`} value={addressValue} onChange={(event) => setAddressValue(event.target.value)} placeholder={t.addressLabel} maxLength={200} className={cn(control, "h-8")} />
       <label className="sr-only" htmlFor={`tax-${id}`}>
-        Tax number
+        {t.taxLabel}
       </label>
-      <input id={`tax-${id}`} value={taxValue} onChange={(event) => setTaxValue(event.target.value)} placeholder="OIB or VAT number" maxLength={40} className={cn(control, "h-8")} />
+      <input id={`tax-${id}`} value={taxValue} onChange={(event) => setTaxValue(event.target.value)} placeholder={t.taxPlaceholder} maxLength={40} className={cn(control, "h-8")} />
       <span className="flex gap-2">
         <Button type="submit" size="sm" disabled={pending}>
-          Save
+          {t.save}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
-          Cancel
+          {t.cancel}
         </Button>
       </span>
       {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
@@ -315,6 +323,7 @@ export function DetailsEditor({ id, address, taxId }: { id: string; address: str
 }
 
 export function DriverForm() {
+  const t = useAdminT().forms.driver;
   const { run, pending, error, saved } = useAction();
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -327,17 +336,17 @@ export function DriverForm() {
   };
   return (
     <form onSubmit={submit} className="flex flex-col gap-4 p-4">
-      <Field label="Name">
+      <Field label={t.name}>
         <input name="name" required maxLength={80} autoComplete="off" className={control} />
       </Field>
-      <Field label="Phone">
+      <Field label={t.phone}>
         <input name="phone" type="tel" maxLength={30} autoComplete="off" className={control} />
       </Field>
       {error ? <FormError>{error}</FormError> : null}
-      {saved ? <p role="status" className="text-sm font-medium text-green-800">Driver added.</p> : null}
+      {saved ? <p role="status" className="text-sm font-medium text-green-800">{t.added}</p> : null}
       <Button type="submit" size="touch" disabled={pending}>
         {pending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" /> : null}
-        Add driver
+        {t.submit}
       </Button>
     </form>
   );
@@ -345,11 +354,12 @@ export function DriverForm() {
 
 /** Turns a driver off or on, from the drivers table. */
 export function DriverActiveButton({ id, active }: { id: string; active: boolean }) {
+  const t = useAdminT().forms.driver;
   const { run, pending, error } = useAction();
   return (
     <span className="flex flex-col items-end gap-1">
       <Button variant={active ? "outline" : "default"} size="sm" disabled={pending} onClick={() => run(() => setDriverActive(id, !active))}>
-        {active ? "Turn off" : "Turn on"}
+        {active ? t.turnOff : t.turnOn}
       </Button>
       {error ? <span role="alert" className="text-xs font-medium text-destructive">{error}</span> : null}
     </span>

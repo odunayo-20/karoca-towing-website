@@ -8,6 +8,7 @@ import { FormError, fieldAria } from "@/components/forms/form-parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const initial: SignInState = { error: null };
 
@@ -33,10 +34,9 @@ export function SignInForm() {
         <Label htmlFor="password" className="text-base font-semibold">
           Password
         </Label>
-        <Input
+        <PasswordInput
           {...fieldAria("password", false)}
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           className="h-12 bg-background px-3 text-base md:text-base"
