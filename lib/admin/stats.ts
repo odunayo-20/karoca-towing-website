@@ -42,6 +42,10 @@ export interface DashboardData {
   openBalanceCents: number;
   openInvoices: number;
   bySituation: { situation: string; count: number }[];
+  /** Jobs of the last 30 days by where they came from (website, phone, business). */
+  bySource: { source: string; count: number }[];
+  /** Jobs of the last 30 days by the language the customer used. */
+  byLocale: { locale: string; count: number }[];
   /** Completed jobs with no price: they cannot be invoiced yet. */
   unpricedDone: number;
   disputed: number;
@@ -62,6 +66,8 @@ const empty: DashboardData = {
   openBalanceCents: 0,
   openInvoices: 0,
   bySituation: [],
+  bySource: [],
+  byLocale: [],
   unpricedDone: 0,
   disputed: 0,
   newLeads: 0,
@@ -85,7 +91,7 @@ export async function dashboardData(locale: Locale = "en"): Promise<DashboardDat
   const created = towRequests.createdAt;
   const day = sql<string>`to_char(${created} at time zone 'Europe/Zagreb', 'YYYY-MM-DD')`;
 
-  const [dailyRows, [totals], situationRows, [balance], [unpriced], [disputed], [leads], activityRows] =
+  const [dailyRows, [totals], situationRows, [balance], [unpriced], [disputed], [leads], activityRows, sourceRows, localeRows] =
     await Promise.all([
       db.select({ day, count: sql<number>`count(*)::int` }).from(towRequests).where(gte(created, fourteenAgo)).groupBy(day),
       db
@@ -135,6 +141,18 @@ export async function dashboardData(locale: Locale = "en"): Promise<DashboardDat
         .leftJoin(users, eq(users.id, jobEvents.userId))
         .orderBy(desc(jobEvents.createdAt))
         .limit(10),
+      db
+        .select({ source: towRequests.source, count: sql<number>`count(*)::int` })
+        .from(towRequests)
+        .where(gte(created, thirtyAgo))
+        .groupBy(towRequests.source)
+        .orderBy(desc(sql`count(*)`)),
+      db
+        .select({ locale: towRequests.locale, count: sql<number>`count(*)::int` })
+        .from(towRequests)
+        .where(gte(created, thirtyAgo))
+        .groupBy(towRequests.locale)
+        .orderBy(desc(sql`count(*)`)),
     ]);
 
   const counts = new Map(dailyRows.map((row) => [row.day, row.count]));
@@ -164,6 +182,8 @@ export async function dashboardData(locale: Locale = "en"): Promise<DashboardDat
     openBalanceCents: balance.cents,
     openInvoices: balance.invoices,
     bySituation: situationRows,
+    bySource: sourceRows,
+    byLocale: localeRows,
     unpricedDone: unpriced.count,
     disputed: disputed.count,
     newLeads: leads.count,

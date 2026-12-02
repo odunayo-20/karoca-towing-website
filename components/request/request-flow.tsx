@@ -10,6 +10,7 @@ import { submitTowRequest } from "@/app/[lang]/request/actions";
 import { FormError, FormPrivacyNote, HoneypotField } from "@/components/forms/form-parts";
 import { useFormSubmission } from "@/components/forms/use-form-submission";
 import { Button } from "@/components/ui/button";
+import { readEntry, trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { cn } from "@/lib/utils";
@@ -90,7 +91,19 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
   const { serverError, pending, honeypotRef, submit } = useFormSubmission<TowRequestInput>(
     async (fields, signals) => {
       const result = await submitTowRequest({ fields, locale, ...signals });
-      if (!result.ok) return result;
+      if (!result.ok) {
+        trackEvent("Request failed", { language: locale, error: result.error, entry: readEntry() });
+        return result;
+      }
+      // Only what kind of job it was: nothing that says who the customer is.
+      trackEvent("Request sent", {
+        language: locale,
+        entry: readEntry(),
+        situation: fields.details.situation,
+        vehicle: fields.details.vehicle,
+        destination: fields.destination.kind,
+        gaveEmail: Boolean(fields.contact.email),
+      });
       setConfirmation({ id: result.id, reference: result.reference, phone: fields.contact.phone });
       return { ok: true };
     },
@@ -114,6 +127,15 @@ function RequestForm({ locale, labels, shared, callLabel, draft, onStartOver }: 
     // stepUrl only changes with the pathname, which re-renders this component anyway.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIndex, getValues, router, draft.idempotencyKey]);
+
+  // Count each step once per visit, to see where people give up.
+  const countedSteps = useRef(new Set<RequestStep>());
+  useEffect(() => {
+    if (countedSteps.current.size === 0) trackEvent("Request opened", { language: locale, entry: readEntry() });
+    if (countedSteps.current.has(step)) return;
+    countedSteps.current.add(step);
+    trackEvent("Request step", { step, language: locale, entry: readEntry() });
+  }, [step, locale]);
 
   // Move focus to the new step's heading so keyboard and screen reader users follow along.
   const heading = useRef<HTMLHeadingElement>(null);

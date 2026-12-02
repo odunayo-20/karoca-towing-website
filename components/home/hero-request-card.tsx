@@ -14,6 +14,7 @@ import { usePickupLocation } from "@/components/request/use-pickup-location";
 import { readDraft, saveDraft } from "@/components/request/use-request-draft";
 import { useRequestField } from "@/components/request/use-request-field";
 import { Button } from "@/components/ui/button";
+import { rememberEntry, trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 import { situations } from "@/lib/tow-request/options";
@@ -49,6 +50,9 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
       pickup: { ...draft.pickup, address: pickup.address, position: pickup.position },
       details: { ...draft.details, ...(details.situation ? { situation: details.situation } : {}) },
     });
+    // So the request flow can tell that this visit began on the home page.
+    rememberEntry("home");
+    trackEvent("Home form continued", { language: locale, choseSituation: Boolean(details.situation) });
     startOpening(() => router.push(`/${locale}/request?step=details`));
   });
 

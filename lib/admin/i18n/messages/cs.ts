@@ -143,6 +143,14 @@ const cs: AdminMessages = {
       description: "Posledních 30 dní",
       empty: "Zatím žádné zakázky",
     },
+    origin: {
+      title: "Odkud zakázky přicházejí",
+      description: "Posledních 30 dní",
+      bySource: "Podle zdroje",
+      byLanguage: "Podle jazyka zákazníka",
+      unknown: "Jiné",
+      empty: "Zatím žádné zakázky",
+    },
     activity: {
       title: "Poslední aktivita",
       empty: "Zatím žádná aktivita",

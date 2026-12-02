@@ -55,6 +55,14 @@ const overview = {
     description: "Last 30 days",
     empty: "No jobs yet",
   },
+  origin: {
+    title: "Where jobs come from",
+    description: "Last 30 days",
+    bySource: "By source",
+    byLanguage: "By customer language",
+    unknown: "Other",
+    empty: "No jobs yet",
+  },
   activity: {
     title: "Latest activity",
     empty: "No activity yet",

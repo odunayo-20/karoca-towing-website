@@ -143,6 +143,14 @@ const it: AdminMessages = {
       description: "Ultimi 30 giorni",
       empty: "Ancora nessun intervento",
     },
+    origin: {
+      title: "Da dove arrivano gli interventi",
+      description: "Ultimi 30 giorni",
+      bySource: "Per origine",
+      byLanguage: "Per lingua del cliente",
+      unknown: "Altro",
+      empty: "Ancora nessun intervento",
+    },
     activity: {
       title: "Ultima attività",
       empty: "Ancora nessuna attività",

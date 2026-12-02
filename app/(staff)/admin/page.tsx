@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { formatMoney, statusTone, timeAgo } from "@/lib/admin/format";
 import { fill } from "@/lib/admin/i18n/config";
 import { getAdminI18n } from "@/lib/admin/i18n/server";
+import { isLocale, localeNames } from "@/lib/i18n/config";
 import { listJobs } from "@/lib/admin/jobs";
 import { dashboardData, unnotifiedRequests } from "@/lib/admin/stats";
 import { requireStaff } from "@/lib/auth/guard";
@@ -187,6 +188,28 @@ async function AdminOverview() {
                   count: row.count,
                 }))}
               />
+            )}
+          </Panel>
+          <Panel title={o.origin.title} description={o.origin.description}>
+            {data.bySource.length === 0 ? (
+              <EmptyState title={o.origin.empty} />
+            ) : (
+              <>
+                <h3 className="px-4 pt-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">{o.origin.bySource}</h3>
+                <BreakdownBars
+                  items={data.bySource.map((row) => ({
+                    label: t.common.source[row.source as keyof typeof t.common.source] ?? row.source,
+                    count: row.count,
+                  }))}
+                />
+                <h3 className="px-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">{o.origin.byLanguage}</h3>
+                <BreakdownBars
+                  items={data.byLocale.map((row) => ({
+                    label: isLocale(row.locale) ? localeNames[row.locale] : o.origin.unknown,
+                    count: row.count,
+                  }))}
+                />
+              </>
             )}
           </Panel>
           <Panel title={o.activity.title}>

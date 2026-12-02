@@ -143,6 +143,14 @@ const de: AdminMessages = {
       description: "Letzte 30 Tage",
       empty: "Noch keine Aufträge",
     },
+    origin: {
+      title: "Woher die Aufträge kommen",
+      description: "Letzte 30 Tage",
+      bySource: "Nach Quelle",
+      byLanguage: "Nach Sprache des Kunden",
+      unknown: "Sonstige",
+      empty: "Noch keine Aufträge",
+    },
     activity: {
       title: "Letzte Aktivitäten",
       empty: "Noch keine Aktivitäten",

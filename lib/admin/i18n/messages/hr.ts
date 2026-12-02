@@ -143,6 +143,14 @@ const hr: AdminMessages = {
       description: "Zadnjih 30 dana",
       empty: "Još nema naloga",
     },
+    origin: {
+      title: "Odakle dolaze poslovi",
+      description: "Zadnjih 30 dana",
+      bySource: "Po izvoru",
+      byLanguage: "Po jeziku kupca",
+      unknown: "Ostalo",
+      empty: "Još nema poslova",
+    },
     activity: {
       title: "Zadnje aktivnosti",
       empty: "Još nema aktivnosti",

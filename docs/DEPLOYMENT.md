@@ -61,6 +61,23 @@ These are marked in `lib/business.ts` and `PROJECT_RULES.md`:
 - **Abuse.** The public forms are limited per address and per email. If spam gets through, add a captcha (for example Cloudflare Turnstile) to the request and demo forms.
 - **Sign-in attempts.** Counters live in the `rate_limits` table. If a real person is locked out, they can try again after 15 minutes.
 
+## Analytics
+
+The public site uses Vercel Web Analytics and Speed Insights (no cookies, no personal data). They only record on the deployed Vercel site, not on `localhost`; in development the events are only printed in the browser console.
+
+Turn on **Web Analytics** for the project in the Vercel dashboard (Analytics tab) once, and redeploy. To see the request funnel, add a funnel or custom-events view there for these events, in this order:
+
+| Event | Sent when | Properties |
+| --- | --- | --- |
+| `Home form continued` | The home page form is sent on | `language`, `choseSituation` |
+| `Request opened` | The request flow opens | `language`, `entry` (`home` or `direct`) |
+| `Request step` | A step is reached, once per visit | `step`, `language`, `entry` |
+| `Request sent` | A request was saved | `language`, `entry`, `situation`, `vehicle`, `destination`, `gaveEmail` |
+| `Request failed` | The server refused or failed a send | `language`, `error`, `entry` |
+| `Call`, `SMS`, `WhatsApp` | A phone, SMS or WhatsApp link is tapped | `path` |
+
+Events never carry names, phone numbers, emails or addresses. Keep it that way: do not add personal data to `trackEvent`. In the staff console, **Overview → Where jobs come from** shows the same picture from your own database (jobs by source and by customer language over 30 days).
+
 ## Running the tests
 
 ```

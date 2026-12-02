@@ -143,6 +143,14 @@ const pl: AdminMessages = {
       description: "Ostatnie 30 dni",
       empty: "Brak zleceń",
     },
+    origin: {
+      title: "Skąd pochodzą zlecenia",
+      description: "Ostatnie 30 dni",
+      bySource: "Według źródła",
+      byLanguage: "Według języka klienta",
+      unknown: "Inne",
+      empty: "Brak zleceń",
+    },
     activity: {
       title: "Ostatnia aktywność",
       empty: "Brak aktywności",
