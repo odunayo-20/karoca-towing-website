@@ -42,6 +42,7 @@ const en: Dictionary = {
     text: "Need a tow or roadside help? Call with your location and what happened, and we will confirm how we can help.",
     callCta: "Call now",
     imageAlt: "Surać tow truck carrying a damaged van along a coastal road",
+    photoAlt: "Surać tow truck carrying an SUV along a coastal road",
   },
   services: {
     title: "What we do",

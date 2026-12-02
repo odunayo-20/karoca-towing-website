@@ -12,6 +12,7 @@ Work through this top to bottom. Each step says how to check it worked.
 | `CONTACT_FROM_EMAIL` | Vercel | The sender, for example `Surać Towing <requests@yourdomain.hr>`. Must be on a domain verified in Resend, or mail reaches nobody but the Resend account owner. |
 | `CONTACT_TO_EMAIL` | Vercel | The inbox that receives new-request alerts, contact messages and demo requests. |
 | `NEXT_PUBLIC_SITE_URL` | Vercel | The real address, for example `https://www.yourdomain.hr`. The links in customer emails and the sitemap use it. |
+| `NEXT_PUBLIC_SENTRY_DSN` | Vercel | Optional. The DSN of a Sentry project; with it, errors on the site and server are reported with their stack trace. Without it, nothing is sent. Reports carry no cookies, headers, form data, query strings or ids (see `lib/sentry.ts`). Add Sentry to the privacy notice before turning it on. |
 
 Set each variable for **Production** (and **Preview** if you test there). Redeploy after changing any of them.
 

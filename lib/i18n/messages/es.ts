@@ -42,6 +42,7 @@ const es: Dictionary = {
     text: "¿Necesitas una grúa o asistencia en carretera? Llámanos, dinos dónde estás y qué ha ocurrido; confirmaremos cómo podemos ayudarte.",
     callCta: "Llamar ahora",
     imageAlt: "Grúa de Surać transportando una furgoneta dañada por una carretera costera",
+    photoAlt: "Grúa de Surać transportando un SUV por una carretera costera",
   },
   services: {
     title: "Qué hacemos",

@@ -42,6 +42,7 @@ const cs: Dictionary = {
     text: "Potřebujete odtah nebo pomoc na silnici? Zavolejte, sdělte nám svou polohu a co se stalo; ověříme, jak můžeme pomoci.",
     callCta: "Zavolat hned",
     imageAlt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
+    photoAlt: "Odtahový vůz Surać převáží SUV po pobřežní silnici",
   },
   services: {
     title: "Co děláme",

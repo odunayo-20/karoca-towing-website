@@ -2,6 +2,7 @@
 
 import "./globals.css";
 
+import * as Sentry from "@sentry/nextjs";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -22,6 +23,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
 
   useEffect(() => {
     console.error(error);
+    Sentry.captureException(error);
     trackEvent("Error shown", { screen: "globalError" });
   }, [error]);
 

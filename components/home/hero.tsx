@@ -7,7 +7,7 @@ import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import { business } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import truckPhoto from "@/public/images/tow-truck-coast.webp";
+import truckPhoto from "@/public/images/hero-tow-truck.webp";
 
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary;
@@ -22,13 +22,13 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
         <div className="relative h-56 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
           <Image
             src={truckPhoto}
-            alt={hero.imageAlt}
+            alt={hero.photoAlt}
             fill
             priority
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            // Keeps the truck cab and its load in frame on the narrow desktop crop.
-            className="object-cover object-[75%_50%]"
+            // Keeps the truck cab and the vehicle it carries in frame on the narrow desktop crop.
+            className="object-cover object-[62%_50%]"
           />
         </div>
 

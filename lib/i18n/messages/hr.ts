@@ -42,6 +42,7 @@ const hr: Dictionary = {
     text: "Trebate šlepanje ili pomoć na cesti? Nazovite, recite nam gdje ste i što se dogodilo pa ćemo potvrditi kako možemo pomoći.",
     callCta: "Nazovite odmah",
     imageAlt: "Surać šlep vozilo prevozi oštećeni kombi uz obalnu cestu",
+    photoAlt: "Surać šlep vozilo prevozi SUV uz obalnu cestu",
   },
   services: {
     title: "Što radimo",

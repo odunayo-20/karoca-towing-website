@@ -42,6 +42,7 @@ const sl: Dictionary = {
     text: "Potrebujete vleko ali pomoč na cesti? Pokličite, povejte nam svojo lokacijo in kaj se je zgodilo; preverili bomo, kako vam lahko pomagamo.",
     callCta: "Pokličite zdaj",
     imageAlt: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
+    photoAlt: "Vlečno vozilo Surać prevaža SUV ob obalni cesti",
   },
   services: {
     title: "Kaj počnemo",

@@ -1,5 +1,6 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -20,6 +21,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
     // The browser console only; details never appear on the page.
     console.error(error);
+    Sentry.captureException(error);
     trackEvent("Error shown", { screen: "error" });
   }, [error]);
 

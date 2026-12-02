@@ -42,6 +42,7 @@ const de: Dictionary = {
     text: "Benötigen Sie einen Abschleppdienst oder Pannenhilfe? Nennen Sie uns Ihren Standort und die Situation; wir klären, wie wir helfen können.",
     callCta: "Jetzt anrufen",
     imageAlt: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
+    photoAlt: "Surać-Abschleppwagen transportiert einen SUV auf einer Küstenstraße",
   },
   services: {
     title: "Was wir tun",

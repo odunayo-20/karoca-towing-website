@@ -42,6 +42,7 @@ const pl: Dictionary = {
     text: "Potrzebujesz holowania lub pomocy drogowej? Zadzwoń, podaj swoją lokalizację i opisz sytuację — sprawdzimy, jak możemy pomóc.",
     callCta: "Zadzwoń teraz",
     imageAlt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
+    photoAlt: "Laweta Surać przewożąca SUV-a nadmorską drogą",
   },
   services: {
     title: "Czym się zajmujemy",

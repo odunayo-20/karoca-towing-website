@@ -42,6 +42,7 @@ const it: Dictionary = {
     text: "Ti serve un carro attrezzi o assistenza stradale? Chiamaci e dicci dove sei e cosa è successo; verificheremo come aiutarti.",
     callCta: "Chiama ora",
     imageAlt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
+    photoAlt: "Carro attrezzi Surać che trasporta un SUV lungo una strada costiera",
   },
   services: {
     title: "Cosa facciamo",

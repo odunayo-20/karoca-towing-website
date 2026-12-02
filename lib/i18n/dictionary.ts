@@ -52,6 +52,8 @@ export interface Dictionary {
     text: string;
     callCta: string;
     imageAlt: string;
+    /** Describes the photo at the top of the home page. */
+    photoAlt: string;
   };
   services: {
     title: string;
