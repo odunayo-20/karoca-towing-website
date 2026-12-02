@@ -10,6 +10,7 @@ const shell = {
     },
     items: {
       overview: "Overview",
+      analytics: "Analytics",
       jobs: "Jobs",
       board: "Dispatch board",
       drivers: "Drivers",

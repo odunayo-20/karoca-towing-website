@@ -594,7 +594,7 @@ const cs: Dictionary = {
       {
         title: "Statistiky",
         paragraphs: [
-          "Používáme Vercel Web Analytics a Speed Insights k počítání návštěv, ke zjištění, které stránky a tlačítka se používají, a k měření rychlosti načítání. Nepoužívají soubory cookie a neidentifikují vás osobně.",
+          "Návštěvy tohoto webu počítáme ve vlastní databázi, abychom viděli, které stránky a tlačítka se používají a jak rychle se stránky načítají. Nenastavují se žádné soubory cookie, vaše IP adresa ani jméno se neukládají a nic se nesdílí s jinými firmami: každá karta prohlížeče dostane náhodné číslo, které po zavření zmizí. Pokud váš prohlížeč posílá Do Not Track, nic se nezaznamenává. Tyto údaje se po 180 dnech mažou.",
         ],
       },
       {

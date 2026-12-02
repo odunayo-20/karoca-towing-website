@@ -63,20 +63,25 @@ These are marked in `lib/business.ts` and `PROJECT_RULES.md`:
 
 ## Analytics
 
-The public site uses Vercel Web Analytics and Speed Insights (no cookies, no personal data). They only record on the deployed Vercel site, not on `localhost`; in development the events are only printed in the browser console.
+The public site records visits in your own database (table `analytics_events`): no cookies, no IP address, no third party. Each browser tab gets a random number that is gone when it closes. Nothing is recorded on `localhost` or for visitors who send Do Not Track. Events older than 180 days are deleted automatically. Run `npm run db:migrate` once to create the table.
 
-Turn on **Web Analytics** for the project in the Vercel dashboard (Analytics tab) once, and redeploy. To see the request funnel, add a funnel or custom-events view there for these events, in this order:
+Staff see the results in **Analytics** in the console. Events sent by the public site:
 
 | Event | Sent when | Properties |
 | --- | --- | --- |
+| `Page view` | A page is shown | `device`, and on the first page of a visit `from` (the referring site or `direct`) |
 | `Home form continued` | The home page form is sent on | `language`, `choseSituation` |
 | `Request opened` | The request flow opens | `language`, `entry` (`home` or `direct`) |
 | `Request step` | A step is reached, once per visit | `step`, `language`, `entry` |
 | `Request sent` | A request was saved | `language`, `entry`, `situation`, `vehicle`, `destination`, `gaveEmail` |
 | `Request failed` | The server refused or failed a send | `language`, `error`, `entry` |
-| `Call`, `SMS`, `WhatsApp` | A phone, SMS or WhatsApp link is tapped | `path` |
+| `Contact tapped` | A phone, SMS or WhatsApp link is tapped | `kind` (`call`, `sms`, `whatsapp`) |
+| `Error shown` | An error or not-found screen is shown | `screen` |
+| `Web vital` | The browser measured loading speed | `metric`, `value`, `rating`, `device` |
 
-Events never carry names, phone numbers, emails or addresses. Keep it that way: do not add personal data to `trackEvent`. In the staff console, **Overview → Where jobs come from** shows the same picture from your own database (jobs by source and by customer language over 30 days).
+Jobs, arrival times, cancellations, revenue and drivers come from the jobs tables, not from events. Events never carry names, phone numbers, emails or addresses, and the server drops any property that is not on the list in `lib/analytics-events.ts`. Keep it that way. The privacy notice describes this; update it if it changes.
+
+**Uptime.** Point an uptime monitor (for example UptimeRobot or Better Stack) at `/api/health`. It answers 200 when the database is reachable and 503 when it is not, and returns no details.
 
 ## Running the tests
 

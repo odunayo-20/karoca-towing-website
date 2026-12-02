@@ -594,7 +594,7 @@ const pl: Dictionary = {
       {
         title: "Statystyki",
         paragraphs: [
-          "Korzystamy z Vercel Web Analytics i Speed Insights, aby liczyć wizyty, sprawdzać, które strony i przyciski są używane, oraz mierzyć szybkość ładowania. Nie używają one plików cookie i nie identyfikują Cię osobiście.",
+          "Wizyty na tej stronie liczymy we własnej bazie danych, aby widzieć, które strony i przyciski są używane i jak szybko ładują się strony. Nie ustawiamy plików cookie, nie zapisujemy Twojego adresu IP ani imienia i niczego nie udostępniamy innym firmom: każda karta przeglądarki dostaje losowy numer, który znika po jej zamknięciu. Nic nie jest rejestrowane, jeśli przeglądarka wysyła Do Not Track. Dane te są usuwane po 180 dniach.",
         ],
       },
       {

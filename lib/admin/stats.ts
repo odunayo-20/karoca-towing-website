@@ -20,11 +20,11 @@ import { activeStatuses } from "./options";
 const DAY = 24 * 60 * 60 * 1000;
 
 /** "2026-12-01": the calendar day in Zagreb of a moment. */
-const dayKey = (ms: number) =>
+export const dayKey = (ms: number) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb" }).format(new Date(ms));
 
 /** Midnight at the start of a Zagreb calendar day, from its "YYYY-MM-DD" key. */
-const startOfDay = (key: string) => zagrebLocalToDate(`${key}T00:00`) ?? new Date(`${key}T00:00:00Z`);
+export const startOfDay = (key: string) => zagrebLocalToDate(`${key}T00:00`) ?? new Date(`${key}T00:00:00Z`);
 
 export interface DashboardData {
   /** Jobs per day for the last 14 days, oldest first. */

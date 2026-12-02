@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 import { StatusScreen } from "@/components/status-screen";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { getStatusMessages } from "@/lib/i18n/status-messages";
 
 interface ErrorPageProps {
@@ -19,6 +20,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   useEffect(() => {
     // The browser console only; details never appear on the page.
     console.error(error);
+    trackEvent("Error shown", { screen: "error" });
   }, [error]);
 
   return (

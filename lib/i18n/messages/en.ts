@@ -594,7 +594,7 @@ const en: Dictionary = {
       {
         title: "Statistics",
         paragraphs: [
-          "We use Vercel Web Analytics and Speed Insights to count visits, see which pages and buttons are used, and measure loading speed. They do not use cookies and do not identify you personally.",
+          "We count visits to this website in our own database to see which pages and buttons are used and how fast pages load. No cookies are set, your IP address and name are not stored, and nothing is shared with other companies: each browser tab gets a random number that is gone when you close it. Nothing is recorded if your browser sends Do Not Track. These figures are deleted after 180 days.",
         ],
       },
       {

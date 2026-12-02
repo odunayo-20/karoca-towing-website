@@ -7,6 +7,7 @@ import { useEffect } from "react";
 
 import { StatusScreen } from "@/components/status-screen";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { getStatusMessages } from "@/lib/i18n/status-messages";
 
 interface GlobalErrorProps {
@@ -21,6 +22,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
 
   useEffect(() => {
     console.error(error);
+    trackEvent("Error shown", { screen: "globalError" });
   }, [error]);
 
   return (

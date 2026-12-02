@@ -1,5 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -8,7 +6,7 @@ import { Suspense } from "react";
 import "../globals.css";
 
 import { brandColors } from "@/components/brand-mark";
-import { ContactTracking } from "@/components/contact-tracking";
+import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { MobileCallBar } from "@/components/layout/mobile-call-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -82,10 +80,8 @@ export default async function LocaleLayout({
         </Suspense>
         <LocalBusinessJsonLd locale={lang} dictionary={dictionary} />
         <Suspense fallback={null}>
-          <ContactTracking />
+          <AnalyticsTracker />
         </Suspense>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

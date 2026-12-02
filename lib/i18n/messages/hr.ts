@@ -594,7 +594,7 @@ const hr: Dictionary = {
       {
         title: "Statistika",
         paragraphs: [
-          "Koristimo Vercel Web Analytics i Speed Insights kako bismo brojali posjete, vidjeli koje se stranice i gumbi koriste te mjerili brzinu učitavanja. Ne koriste kolačiće i ne identificiraju vas osobno.",
+          "Posjete ovoj web stranici brojimo u vlastitoj bazi podataka kako bismo vidjeli koje se stranice i gumbi koriste i koliko se brzo stranice učitavaju. Ne postavljaju se kolačići, vaša IP adresa i ime ne spremaju se i ništa se ne dijeli s drugim tvrtkama: svaka kartica preglednika dobiva nasumičan broj koji nestaje kad je zatvorite. Ništa se ne bilježi ako preglednik šalje Do Not Track. Ti se podaci brišu nakon 180 dana.",
         ],
       },
       {

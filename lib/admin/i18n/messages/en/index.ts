@@ -1,3 +1,4 @@
+import analytics from "./analytics";
 import auth from "./auth";
 import board from "./board";
 import businesses from "./businesses";
@@ -12,6 +13,6 @@ import shell from "./shell";
 import team from "./team";
 
 /** English is the source of truth: every other language must have the same keys. */
-const en = { common, shell, overview, jobs, board, drivers, businesses, leads, invoices, team, forms, auth };
+const en = { common, shell, overview, analytics, jobs, board, drivers, businesses, leads, invoices, team, forms, auth };
 
 export default en;

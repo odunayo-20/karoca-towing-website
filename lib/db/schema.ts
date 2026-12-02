@@ -1,11 +1,13 @@
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   boolean,
   check,
   date,
   doublePrecision,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -187,3 +189,22 @@ export const rateLimits = pgTable("rate_limits", {
   count: integer("count").notNull(),
   resetAt: timestamp("reset_at", { withTimezone: true }).notNull(),
 });
+
+/**
+ * What visitors do on the public site: one row per event, with no name, phone,
+ * address or IP address. The session id is a random number made per browser tab.
+ * Rows older than the retention period are deleted (see lib/analytics-store.ts).
+ */
+export const analyticsEvents = pgTable("analytics_events", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  name: text("name").notNull(),
+  sessionId: text("session_id").notNull(),
+  /** The page path with ids removed. */
+  path: text("path").notNull(),
+  locale: text("locale"),
+  props: jsonb("props").$type<Record<string, string | number | boolean>>(),
+}, (table) => [
+  index("analytics_events_name_created_idx").on(table.name, table.createdAt),
+  index("analytics_events_created_idx").on(table.createdAt),
+]);

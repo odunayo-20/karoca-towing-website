@@ -594,7 +594,7 @@ const sl: Dictionary = {
       {
         title: "Statistika",
         paragraphs: [
-          "Uporabljamo Vercel Web Analytics in Speed Insights, da štejemo obiske, vidimo, katere strani in gumbi se uporabljajo, ter merimo hitrost nalaganja. Ne uporabljajo piškotkov in vas osebno ne prepoznajo.",
+          "Obiske te spletne strani štejemo v lastni zbirki podatkov, da vidimo, katere strani in gumbi se uporabljajo in kako hitro se strani nalagajo. Piškotki se ne nastavljajo, vaš naslov IP in ime se ne shranjujeta in nič se ne deli z drugimi podjetji: vsak zavihek brskalnika dobi naključno številko, ki izgine ob zaprtju. Če brskalnik pošlje Do Not Track, se nič ne beleži. Ti podatki se izbrišejo po 180 dneh.",
         ],
       },
       {

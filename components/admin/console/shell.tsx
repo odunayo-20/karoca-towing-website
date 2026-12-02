@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   Building2,
   Inbox,
   KanbanSquare,
@@ -29,6 +30,7 @@ import { cn } from "@/lib/utils";
 
 export type ConsolePage =
   | "overview"
+  | "analytics"
   | "jobs"
   | "board"
   | "drivers"
@@ -71,6 +73,7 @@ async function Navigation({ user, page }: { user: SessionUser; page: ConsolePage
       items: [
         { page: "overview", href: "/admin", label: n.items.overview, icon: LayoutDashboard },
         { page: "jobs", href: "/admin/jobs", label: n.items.jobs, icon: ListChecks, badge: waiting },
+        { page: "analytics", href: "/admin/analytics", label: n.items.analytics, icon: BarChart3 },
         { page: "board", href: "/admin/board", label: n.items.board, icon: KanbanSquare },
         { page: "drivers", href: "/admin/drivers", label: n.items.drivers, icon: Truck },
       ],
