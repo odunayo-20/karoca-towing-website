@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 import { setAdminLocale } from "./actions";
-import { localeNames, locales } from "./config";
+import { adminLocales, localeNames } from "./config";
 import { useAdminLocale, useAdminT } from "./provider";
 
 /** Lets staff pick the portal language; the choice is kept in a cookie. */
@@ -39,7 +39,7 @@ export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "dark" }) 
             : "h-9 rounded-lg border border-input bg-background ps-8 pe-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
         }
       >
-        {locales.map((code) => (
+        {adminLocales.map((code) => (
           <option key={code} value={code} className="text-foreground">
             {localeNames[code]}
           </option>

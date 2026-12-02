@@ -127,7 +127,7 @@ How a few things work:
 - **Sign-in** is built in: scrypt password hashes, session tokens stored only as hashes, an HTTP-only cookie, and database-backed limits on attempts. Users with no organisation are our staff; users with one belong to a business customer and only ever see that organisation's jobs and invoices. Roles are `admin`, `dispatcher` and `viewer`.
 - **Job history** (`job_events`) records every status change, price change, driver change, note and customer email. Customers see only the safe subset.
 - **Requests are never lost.** A request is saved first; the alert email and the customer's confirmation are best effort and are logged if they fail.
-- **Languages.** The public site has eight languages (Croatian is the default). The staff and business areas have their own dictionaries under `lib/admin/i18n/`.
+- **Languages.** The public site has eight languages (Croatian is the default). The staff and business areas are in English and Croatian only (English by default, switchable in the top bar), with their own dictionaries under `lib/admin/i18n/`. Emails to customers still use the customer's own language.
 
 ## Rules for contributing
 

@@ -1,6 +1,5 @@
-import { fill, intlLocales } from "@/lib/admin/i18n/config";
+import { fill, intlLocales, type Locale } from "@/lib/admin/i18n/config";
 import en from "@/lib/admin/i18n/messages/en";
-import type { Locale } from "@/lib/i18n/config";
 
 import type { JobStatus } from "./options";
 

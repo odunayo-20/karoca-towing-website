@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n/config";
+import type { Locale } from "./config";
 
 import type { AdminMessages } from "./types";
 
@@ -6,10 +6,4 @@ import type { AdminMessages } from "./types";
 export const adminMessageLoaders: Record<Locale, () => Promise<{ default: AdminMessages }>> = {
   en: () => import("./messages/en"),
   hr: () => import("./messages/hr"),
-  de: () => import("./messages/de"),
-  it: () => import("./messages/it"),
-  cs: () => import("./messages/cs"),
-  pl: () => import("./messages/pl"),
-  sl: () => import("./messages/sl"),
-  es: () => import("./messages/es"),
 };
