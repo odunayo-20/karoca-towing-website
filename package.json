@@ -13,6 +13,12 @@
     "db:migrate": "drizzle-kit migrate",
     "user:create": "node --env-file=.env.local scripts/create-user.mjs"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ],
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.9",
