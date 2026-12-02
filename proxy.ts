@@ -35,7 +35,7 @@ export const config = {
   matcher: [
     // Public pages: add the language prefix. Skips Next.js internals, the staff and
     // business areas (English only), the generated app icons, and file-like paths.
-    "/((?!_next|api$|api/|account$|account/|admin$|admin/|dispatch$|dispatch/|business$|business/|sign-in$|sign-in/|icon$|apple-icon$|.*\\..*).*)",
+    "/((?!_next|api$|api/|account$|account/|admin$|admin/|dispatch$|dispatch/|business$|business/|sign-in$|sign-in/|icon$|icon/|apple-icon$|.*\\..*).*)",
     // Staff and business areas: require a session cookie.
     "/admin/:path*",
     "/dispatch/:path*",
