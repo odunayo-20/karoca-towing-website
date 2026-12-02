@@ -51,7 +51,7 @@ async function InvoicesPageContent() {
         </Link>
       }
     >
-      <dl className="grid gap-4 sm:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl bg-background p-4 shadow-sm">
           <dt className="text-sm font-semibold text-muted-foreground">Open balance</dt>
           <dd className="text-3xl font-bold tabular-nums">{formatMoney(openBalance)}</dd>

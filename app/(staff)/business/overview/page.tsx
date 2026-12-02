@@ -94,7 +94,7 @@ async function OverviewPageContent() {
         </>
       }
     >
-      <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi
           label="Active jobs"
           value={String(stats.active)}
@@ -120,7 +120,7 @@ async function OverviewPageContent() {
         <Kpi label="Spend this month" value={formatMoney(stats.spendCents)} note="Completed jobs at the agreed price" />
       </dl>
 
-      <div className="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_28rem] xl:items-start">
+      <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_28rem] xl:items-start">
         <section aria-label="Jobs" className="overflow-hidden rounded-2xl bg-background shadow-sm">
           <h2 className="px-4 pt-4 text-lg font-bold">Jobs now</h2>
           {rows.length === 0 ? (

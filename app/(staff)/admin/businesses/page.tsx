@@ -31,7 +31,7 @@ async function Businesses() {
       title={t.businesses.title}
       description={t.businesses.description}
     >
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <Panel>
           {rows.length === 0 ? (
             <EmptyState title={t.businesses.emptyTitle}>

@@ -49,7 +49,7 @@ export default function BusinessLandingPage() {
 
       <main className="flex-1">
         <section className="bg-ink text-ink-foreground">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_26rem] lg:items-start lg:py-16">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_26rem] lg:items-start lg:py-16">
             <div className="flex flex-col gap-5">
               <p className="text-sm font-semibold tracking-wide text-primary uppercase">For insurers, fleets and garages</p>
               <h1 className="font-heading text-4xl font-bold tracking-tight text-balance sm:text-5xl">
@@ -78,7 +78,7 @@ export default function BusinessLandingPage() {
           <h2 id="how" className="text-2xl font-bold tracking-tight sm:text-3xl">
             What your team gets
           </h2>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {benefits.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex flex-col gap-3 rounded-2xl border border-border p-5">
                 <Icon aria-hidden="true" className="size-7" />

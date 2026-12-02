@@ -54,7 +54,7 @@ export async function InvoiceDocument({ invoice, lines, jobHref }: InvoiceDocume
         </div>
       </header>
 
-      <section className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
+      <section className="mt-6 grid grid-cols-1 gap-6 text-sm sm:grid-cols-2">
         <div>
           <h2 className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{d.invoicedTo}</h2>
           <p className="font-semibold">{invoice.organisationName}</p>

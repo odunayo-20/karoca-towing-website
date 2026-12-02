@@ -53,7 +53,7 @@ async function AdminInvoices() {
         </Link>
       }
     >
-      <dl className="grid gap-4 sm:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Stat label={i.openBalance} value={formatMoney(openBalance, locale)} footer={fill(open.length === 1 ? i.openInvoiceOne : i.openInvoiceOther, { n: open.length })} />
         <Stat label={i.jobsBilled} value={billedJobs} footer={i.lastSixMonths} />
         <Stat
@@ -64,7 +64,7 @@ async function AdminInvoices() {
         />
       </dl>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <Panel>
           {invoices.length === 0 ? (
             <EmptyState title={i.emptyTitle}>{i.emptyBody}</EmptyState>

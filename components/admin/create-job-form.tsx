@@ -93,7 +93,7 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={(event) => void submit(event)} noValidate className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
+      <form onSubmit={(event) => void submit(event)} noValidate className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
         <div className="flex flex-col gap-6">
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
             <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.customerAndClaim}</legend>
@@ -133,7 +133,7 @@ export function CreateJobForm({ organisations, contract, searchLabels, mapLabels
           <fieldset className="flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:p-6">
             <legend className="px-1 text-sm font-bold tracking-wide text-muted-foreground uppercase">{c.vehicleSection}</legend>
             {field("plate", c.plate, { optional: true })}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField id="vehicle" label={c.vehicleType} error={errors.vehicle?.message}>
                 <select id="vehicle" {...register("vehicle")} className={selectClass}>
                   {vehicleTypes.map((type) => (

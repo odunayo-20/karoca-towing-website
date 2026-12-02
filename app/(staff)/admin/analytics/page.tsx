@@ -96,7 +96,7 @@ function AnalyticsBody({ data, t, locale, role }: { data: AnalyticsData; t: Admi
 
   return (
     <>
-      <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <Stat
           label={a.kpi.requests}
           value={current.requests}
@@ -127,7 +127,7 @@ function AnalyticsBody({ data, t, locale, role }: { data: AnalyticsData; t: Admi
         />
       </dl>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Panel title={a.daily.title} description={a.daily.description} bodyClassName="flex flex-col">
           <RequestsLine days={data.days} text={a.daily} />
           <ChartTable
@@ -155,7 +155,7 @@ function AnalyticsBody({ data, t, locale, role }: { data: AnalyticsData; t: Admi
         </Panel>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         <Panel title={a.arrival.title} description={a.arrival.description} bodyClassName="flex flex-col">
           {data.histogram.every((bin) => bin.count === 0) ? (
             <EmptyState title={a.arrival.empty} />
@@ -203,7 +203,7 @@ function AnalyticsBody({ data, t, locale, role }: { data: AnalyticsData; t: Admi
         />
       </Panel>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
         {role === "viewer" ? null : (
           <Panel title={a.drivers.title} description={a.drivers.description}>
             {data.drivers.length === 0 ? (
@@ -244,7 +244,7 @@ function AnalyticsBody({ data, t, locale, role }: { data: AnalyticsData; t: Admi
         </Panel>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Panel title={a.pages.title} description={a.pages.description}>
           {web === null || web.pages.length === 0 ? <EmptyState title={a.pages.empty} /> : <BreakdownBars items={web.pages.map((row) => ({ label: row.path, count: row.count }))} />}
         </Panel>

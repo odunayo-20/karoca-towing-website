@@ -17,7 +17,7 @@ function Bar({ className }: { className?: string }) {
 
 function StatCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {Array.from({ length: 4 }, (_, index) => (
         <div key={index} className="flex flex-col gap-3 rounded-xl border border-border bg-background p-4">
           <Bar className="h-3 w-24" />
@@ -56,7 +56,7 @@ function Content({ layout }: { layout: SkeletonLayout }) {
     return (
       <div className="flex flex-col gap-4">
         <StatCards />
-        <div className="grid gap-4 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
           <div className="rounded-xl border border-border bg-background p-4 xl:col-span-2">
             <Bar className="mb-4 h-4 w-32" />
             <Bar className="h-44 w-full" />
@@ -72,7 +72,7 @@ function Content({ layout }: { layout: SkeletonLayout }) {
   }
   if (layout === "board") {
     return (
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, column) => (
           <div key={column} className="flex flex-col gap-3 rounded-xl bg-muted/70 p-3">
             <Bar className="h-4 w-28 bg-background" />
@@ -91,7 +91,7 @@ function Content({ layout }: { layout: SkeletonLayout }) {
   }
   if (layout === "form") {
     return (
-      <div className="grid gap-4 xl:grid-cols-[1fr_26rem]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_26rem]">
         <div className="flex flex-col gap-4">
           {Array.from({ length: 3 }, (_, index) => (
             <div key={index} className="flex flex-col gap-4 rounded-xl border border-border bg-background p-4">

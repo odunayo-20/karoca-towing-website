@@ -107,7 +107,7 @@ async function AdminOverview() {
         </>
       }
     >
-      <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
           label={o.stats.jobsToday}
           value={data.today}
@@ -138,7 +138,7 @@ async function AdminOverview() {
         />
       </dl>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Panel title={o.daily.title} description={o.daily.description} className="xl:col-span-2">
           <DailyBars data={data.daily} text={o.daily} />
         </Panel>
@@ -172,7 +172,7 @@ async function AdminOverview() {
         </Panel>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Panel title={o.map.title} description={fill(o.map.description, { n: mapJobs.length })} className="xl:col-span-2" bodyClassName="p-2">
           <JobsMap jobs={mapJobs} selectedId={null} label={o.map.label} className="h-96 rounded-lg" />
         </Panel>
