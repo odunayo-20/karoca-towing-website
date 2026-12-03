@@ -28,8 +28,8 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
             priority
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            // Keeps the truck cab and the vehicle it carries in frame on the narrow desktop crop.
-            className="object-cover object-[62%_50%]"
+            // Favours the right side so the plate and the trailer stay in frame on the narrow desktop crop.
+            className="object-cover object-[80%_50%]"
           />
         </div>
 
@@ -51,7 +51,7 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
               ) : null}
             </ul>
 
-            <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-4xl xl:text-5xl">
+            <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl">
               {title}
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-ink-muted lg:text-base">

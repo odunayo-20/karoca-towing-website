@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
 /** Size and background shared by the text inputs of every form. */
-export const inputClass = "h-12 bg-background px-3 text-base md:text-base";
+export const inputClass = "h-12 bg-background px-3 text-base text-foreground md:text-base";
 
 /** Accessibility attributes for a form control, its hint and its error message. */
 export function fieldAria(id: string, hasError: boolean, hasHint = false) {

@@ -7,7 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { AddressSearch } from "@/components/request/address-search";
 import { ChoiceTiles } from "@/components/request/choice-tiles";
-import { LocateButton } from "@/components/request/locate-button";
+import { LocateButton, LocateMessages } from "@/components/request/locate-button";
 import { situationIcons } from "@/components/request/request-icons";
 import { emptyDraft } from "@/components/request/request-steps";
 import { usePickupLocation } from "@/components/request/use-pickup-location";
@@ -61,11 +61,14 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
       <form
         onSubmit={(event) => void start(event)}
         noValidate
-        className="flex w-full flex-col gap-5 rounded-2xl bg-background p-4 text-foreground shadow-lg sm:p-6 lg:gap-3 lg:p-5"
+        className="flex w-full flex-col gap-5 rounded-2xl bg-background p-4 text-foreground shadow-lg sm:p-6 lg:gap-3 lg:bg-ink-raised lg:p-5 lg:text-ink-foreground lg:shadow-none"
       >
         <h2 className="text-xl font-bold">{labels.start.title}</h2>
-        <HeroFields locale={locale} labels={labels} />
-        <LocateButton location={location} labels={labels.pickup} />
+        <HeroFields locale={locale} labels={labels} location={location} />
+        <p className="flex items-start gap-2 text-sm text-muted-foreground lg:hidden">
+          <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          {labels.start.note}
+        </p>
         <Button type="submit" size="xl" className="w-full" disabled={opening} aria-busy={opening}>
           {labels.start.submit}
           {opening ? (
@@ -74,17 +77,13 @@ export function HeroRequestCard({ locale, labels }: HeroRequestCardProps) {
             <ArrowRight aria-hidden="true" />
           )}
         </Button>
-        <p className="flex items-start gap-2 text-sm text-muted-foreground lg:hidden">
-          <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          {labels.start.note}
-        </p>
       </form>
     </FormProvider>
   );
 }
 
 /** Inside the form provider, so the shared field helpers can reach the form. */
-function HeroFields({ locale, labels }: HeroRequestCardProps) {
+function HeroFields({ locale, labels, location }: HeroRequestCardProps & { location: ReturnType<typeof usePickupLocation> }) {
   const { id, error, register } = useRequestField(labels.errors);
 
   return (
@@ -96,7 +95,10 @@ function HeroFields({ locale, labels }: HeroRequestCardProps) {
         fields={{ address: "pickup.address", position: "pickup.position" }}
         locale={locale}
         labels={labels.search}
+        compact
+        action={<LocateButton beside location={location} labels={labels.pickup} />}
       />
+      <LocateMessages location={location} labels={labels.pickup} />
       <ChoiceTiles
         id={id("details.situation")}
         legend={labels.details.situationLabel}

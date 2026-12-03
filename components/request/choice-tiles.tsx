@@ -45,18 +45,18 @@ export function ChoiceTiles<Value extends string>({
   return (
     <fieldset aria-describedby={error ? errorId : undefined} className="flex flex-col gap-3">
       <legend className={hideLegend ? "sr-only" : "mb-3 text-base font-semibold"}>{legend}</legend>
-      <div className={cn(layout === "chip" ? "flex flex-wrap gap-2" : "grid gap-2", className)}>
+      <div className={cn(layout === "chip" ? "grid grid-cols-2 gap-2" : "grid gap-2", className)}>
         {choices.map(({ value, label, description, icon: Icon }) => (
           <label
             key={value}
             className={cn(
-              "flex cursor-pointer border-2 border-border bg-background font-semibold transition-colors",
+              "flex cursor-pointer border-2 border-border bg-background font-semibold text-foreground transition-colors",
               "hover:border-ink/40 has-checked:border-ink has-checked:bg-amber-soft",
               "has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
               layout === "row" && "min-h-14 items-center gap-3 rounded-xl px-3 py-2 text-base",
               layout === "stacked" &&
                 "min-h-20 flex-col items-center justify-center gap-1.5 rounded-xl p-2 text-center text-sm",
-              layout === "chip" && "min-h-11 items-center gap-2 rounded-full px-4 text-sm",
+              layout === "chip" && "min-h-12 items-center gap-2 rounded-xl px-3 py-1.5 text-sm",
             )}
           >
             <input
