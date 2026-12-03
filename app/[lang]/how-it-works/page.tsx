@@ -11,7 +11,7 @@ import { PageIntro } from "@/components/page-intro";
 import { business } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -20,14 +20,13 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
 
   const { howItWorksPage } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/how-it-works"),
+  return pageMetadata(lang, "/how-it-works", {
     title: howItWorksPage.meta.title.replace("{city}", business.city),
     description: howItWorksPage.meta.description.replace(
       "{city}",
       business.city,
     ),
-  };
+  });
 }
 
 export default async function HowItWorksPage({

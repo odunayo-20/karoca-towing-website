@@ -6,7 +6,7 @@ import { CtaSection } from "@/components/home/cta-section";
 import { PageIntro } from "@/components/page-intro";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,11 +14,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { gallery } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/gallery"),
+  return pageMetadata(lang, "/gallery", {
     title: gallery.meta.title,
     description: gallery.meta.description,
-  };
+  });
 }
 
 export default async function GalleryPage({

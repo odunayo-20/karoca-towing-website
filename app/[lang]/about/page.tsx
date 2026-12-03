@@ -7,7 +7,7 @@ import { CtaSection } from "@/components/home/cta-section";
 import { PageIntro } from "@/components/page-intro";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { aboutPage } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/about"),
+  return pageMetadata(lang, "/about", {
     title: aboutPage.meta.title,
     description: aboutPage.meta.description,
-  };
+  });
 }
 
 export default async function AboutPage({

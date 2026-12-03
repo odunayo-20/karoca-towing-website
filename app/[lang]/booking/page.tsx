@@ -6,7 +6,7 @@ import { BookingForm } from "@/components/booking/booking-form";
 import { PageIntro } from "@/components/page-intro";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,11 +14,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { bookingPage } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/booking"),
+  return pageMetadata(lang, "/booking", {
     title: bookingPage.meta.title,
     description: bookingPage.meta.description,
-  };
+  });
 }
 
 export default async function BookingPage({

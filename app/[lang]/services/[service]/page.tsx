@@ -10,7 +10,7 @@ import {
 } from "@/lib/business";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * Blocking on purpose: waiting for the URL lets an unknown service answer with a real
@@ -35,11 +35,10 @@ export async function generateMetadata({
   if (!isLocale(lang) || !service) notFound();
 
   const item = (await getDictionary(lang)).services.items[service];
-  return {
-    alternates: pageAlternates(lang, `/services/${serviceSlugs[service]}`),
+  return pageMetadata(lang, `/services/${serviceSlugs[service]}`, {
     title: `${item.title} — ${business.city} | ${business.name}`,
     description: `${item.title} — ${business.city}: ${item.text}`,
-  };
+  });
 }
 
 export default async function ServicePage({

@@ -5,7 +5,7 @@ import { PageIntro } from "@/components/page-intro";
 import { business, formatAddress } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,11 +13,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { privacyPage } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/privacy"),
+  return pageMetadata(lang, "/privacy", {
     title: privacyPage.meta.title,
     description: privacyPage.meta.description,
-  };
+  });
 }
 
 /** Fills in the business facts so they come only from `lib/business.ts`. */

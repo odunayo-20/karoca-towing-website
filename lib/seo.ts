@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { serviceKeys, serviceSlugs, type ServiceSlug } from "@/lib/business";
+import { business, serviceKeys, serviceSlugs, type ServiceSlug } from "@/lib/business";
 import { locales, type Locale } from "@/lib/i18n/config";
 
 /**
@@ -61,5 +61,45 @@ export function pageAlternates(
   return {
     canonical: `/${locale}${path}`,
     languages: { ...languageUrls(path), "x-default": "/" },
+  };
+}
+
+/** Open Graph language and region codes, as Facebook and LinkedIn expect them. */
+const ogLocales: Record<Locale, string> = {
+  hr: "hr_HR",
+  en: "en_US",
+  de: "de_DE",
+  it: "it_IT",
+  cs: "cs_CZ",
+  pl: "pl_PL",
+  sl: "sl_SI",
+  es: "es_ES",
+};
+
+/**
+ * Everything one public page needs: canonical and hreflang links plus the title and
+ * description repeated for link previews on Facebook, WhatsApp, LinkedIn, Telegram,
+ * Slack, iMessage, X and others. The share image comes from opengraph-image.tsx and
+ * twitter-image.tsx.
+ */
+export function pageMetadata(
+  locale: Locale,
+  path: SitePath,
+  { title, description }: { title: string; description: string },
+): Metadata {
+  return {
+    alternates: pageAlternates(locale, path),
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: business.name,
+      title,
+      description,
+      url: `/${locale}${path}`,
+      locale: ogLocales[locale],
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
+    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }

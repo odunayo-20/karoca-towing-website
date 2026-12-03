@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,11 +15,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const { contactPage } = await getDictionary(lang);
-  return {
-    alternates: pageAlternates(lang, "/contact"),
+  return pageMetadata(lang, "/contact", {
     title: contactPage.meta.title,
     description: contactPage.meta.description,
-  };
+  });
 }
 
 export default async function ContactPage({

@@ -33,10 +33,10 @@ export const metadata: Metadata = {
  */
 export default function StaffLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
+    <html lang="hr" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
       <body className="min-h-full bg-muted text-foreground">
         {/* Pages read the signed-in user, which is only known per request. */}
-        <Suspense fallback={<p className="p-6 text-muted-foreground">Loading…</p>}><AdminI18n><QueryProvider>{children}</QueryProvider></AdminI18n></Suspense>
+        <Suspense fallback={<p className="p-6 text-muted-foreground">Učitavanje…</p>}><AdminI18n><QueryProvider>{children}</QueryProvider></AdminI18n></Suspense>
       </body>
     </html>
   );

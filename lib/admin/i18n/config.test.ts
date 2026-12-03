@@ -13,12 +13,12 @@ function paths(value: unknown, prefix = ""): string[] {
 }
 
 describe("portal languages", () => {
-  it("are English and Croatian only, English first", () => {
+  it("are English and Croatian only, Croatian by default", () => {
     expect([...adminLocales]).toEqual(["en", "hr"]);
-    expect(adminDefaultLocale).toBe("en");
+    expect(adminDefaultLocale).toBe("hr");
   });
 
-  it("refuse the other website languages, so an old cookie falls back to English", () => {
+  it("refuse the other website languages, so an old cookie falls back to Croatian", () => {
     expect(isLocale("hr")).toBe(true);
     for (const other of ["de", "it", "cs", "pl", "sl", "es", "", "fr"]) expect(isLocale(other), other).toBe(false);
   });

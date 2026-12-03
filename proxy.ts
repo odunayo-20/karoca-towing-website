@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { locales } from "@/lib/i18n/config";
-import { detectLocale } from "@/lib/i18n/detect-locale";
+import { defaultLocale, locales } from "@/lib/i18n/config";
 
 /** Staff and business areas that need a signed-in user (/business itself is the public landing page). */
 const isProtected = (pathname: string) =>
@@ -25,9 +24,9 @@ export function proxy(request: NextRequest) {
   );
   if (hasLocale) return NextResponse.next();
 
-  const locale = detectLocale(request.headers.get("accept-language"));
+  // Always default to Croatian, regardless of the browser's language.
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 

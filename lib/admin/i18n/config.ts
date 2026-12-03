@@ -11,7 +11,7 @@ export type Locale = (typeof adminLocales)[number];
 export const isLocale = (value: string): value is Locale => (adminLocales as readonly string[]).includes(value);
 
 /** The portal stays English until a staff member picks another language. */
-export const adminDefaultLocale: Locale = "en";
+export const adminDefaultLocale: Locale = "hr";
 
 export const adminLocaleCookie = "admin_lang";
 
