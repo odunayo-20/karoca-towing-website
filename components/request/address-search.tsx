@@ -132,7 +132,7 @@ export function AddressSearch({ id, label, hint, error, fields, locale, labels }
           ))}
         </ul>
       </div>
-      <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
+      <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground lg:min-h-0">
         {status}
       </p>
     </FormField>

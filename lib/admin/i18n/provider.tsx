@@ -15,7 +15,14 @@ const AdminI18nContext = createContext<AdminI18nValue | null>(null);
 /** Gives client components the portal wording; the server layout fills it in. */
 export function AdminI18nProvider({ locale, t, children }: AdminI18nValue & { children: ReactNode }) {
   useEffect(() => {
-    document.documentElement.lang = locale;
+    const html = document.documentElement;
+    const previous = html.lang;
+    html.lang = locale;
+    // Leaving the portal for the public site must not carry the portal's language along,
+    // or the next page hydrates against a different `lang` and logs a mismatch.
+    return () => {
+      html.lang = previous;
+    };
   }, [locale]);
   return <AdminI18nContext value={{ locale, t }}>{children}</AdminI18nContext>;
 }

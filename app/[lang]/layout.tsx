@@ -66,6 +66,10 @@ export default async function LocaleLayout({
   return (
     <html
       lang={lang}
+      // The staff portal and browser translation tools can change <html lang> before this page hydrates.
+      suppressHydrationWarning
+      // The site already comes in eight languages; browser auto-translation rewrites the text and breaks hydration.
+      translate="no"
       className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
