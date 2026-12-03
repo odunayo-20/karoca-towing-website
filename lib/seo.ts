@@ -87,6 +87,14 @@ export function pageMetadata(
   path: SitePath,
   { title, description }: { title: string; description: string },
 ): Metadata {
+  // A page that sets its own openGraph or twitter drops the image the layout would add,
+  // so point at the per-language share image here.
+  const image = {
+    url: `/${locale}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: business.name,
+  };
   return {
     alternates: pageAlternates(locale, path),
     title,
@@ -99,7 +107,13 @@ export function pageMetadata(
       url: `/${locale}${path}`,
       locale: ogLocales[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [{ ...image, url: `/${locale}/twitter-image` }],
+    },
   };
 }
