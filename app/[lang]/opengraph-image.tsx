@@ -5,12 +5,17 @@ import { ImageResponse } from "next/og";
 
 import { brandColors } from "@/components/brand-mark";
 import { business } from "@/lib/business";
-import { defaultLocale, isLocale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = business.name;
+
+/** Built once per language at deploy time, so crawlers get it from the CDN instantly. */
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
 
 /** Link preview for WhatsApp, Facebook and others, in the page's language. */
 export default async function OpengraphImage({
