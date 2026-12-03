@@ -552,7 +552,7 @@ const de: Dictionary = {
       {
         title: "Konten für Personal und Geschäftskunden",
         paragraphs: [
-          "Unser Personal und unsere Geschäftskunden melden sich in privaten Bereichen an. Wir speichern Name, E-Mail-Adresse, ein gehashtes Passwort (niemals das Passwort selbst), das Unternehmen und wer was an einem Auftrag geändert hat. Die Anmeldung setzt ein Cookie, das Sie bis zu 7 Tage angemeldet hält; es ist für die Anmeldung erforderlich. Um das Erraten von Passwörtern zu begrenzen, wird einige Minuten lang ein Protokoll der Anmeldeversuche aufbewahrt, das aus einem Einweg-Code Ihrer IP-Adresse und E-Mail-Adresse erstellt wird.",
+          "Unser Personal und unsere Geschäftskunden melden sich in privaten Bereichen an. Wir speichern Name, E-Mail-Adresse, ein gehashtes Passwort (niemals das Passwort selbst), das Unternehmen und wer was an einem Auftrag geändert hat. Die Anmeldung setzt ein Cookie, das Sie bis zu 30 Minuten Inaktivität angemeldet hält; es ist für die Anmeldung erforderlich. Um das Erraten von Passwörtern zu begrenzen, wird einige Minuten lang ein Protokoll der Anmeldeversuche aufbewahrt, das aus einem Einweg-Code Ihrer IP-Adresse und E-Mail-Adresse erstellt wird.",
         ],
       },
       {

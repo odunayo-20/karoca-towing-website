@@ -12,7 +12,8 @@ import { getDb } from "@/lib/db/client";
 import { organisations, sessions, users } from "@/lib/db/schema";
 
 const COOKIE = "session";
-const SESSION_DAYS = 7;
+/** Staff are signed out after this long without activity; every request pushes the deadline forward. */
+const SESSION_MINUTES = 30;
 
 export interface SessionUser {
   id: string;
@@ -32,7 +33,7 @@ export async function startSession(userId: string): Promise<boolean> {
   const db = getDb();
   if (!db) return false;
   const token = randomBytes(32).toString("base64url");
-  const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + SESSION_MINUTES * 60 * 1000);
   await db.insert(sessions).values({ tokenHash: hashToken(token), userId, expiresAt });
   // Sessions that ran out are no use to anyone; forget them now and then.
   if (Math.random() < 0.05) await db.delete(sessions).where(lt(sessions.expiresAt, new Date()));
@@ -41,7 +42,6 @@ export async function startSession(userId: string): Promise<boolean> {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    expires: expiresAt,
   });
   return true;
 }
@@ -65,6 +65,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
 
   const [row] = await db
     .select({
+      sessionExpiresAt: sessions.expiresAt,
       id: users.id,
       name: users.name,
       email: users.email,
@@ -78,5 +79,12 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     .leftJoin(organisations, eq(organisations.id, users.organisationId))
     .where(and(eq(sessions.tokenHash, hashToken(token)), gt(sessions.expiresAt, new Date()), eq(users.active, true)))
     .limit(1);
-  return row ?? null;
+  if (!row) return null;
+  // Activity keeps the session alive: push the deadline out, but not on every single request.
+  const { sessionExpiresAt, ...user } = row;
+  const renewed = new Date(Date.now() + SESSION_MINUTES * 60 * 1000);
+  if (renewed.getTime() - sessionExpiresAt.getTime() > 60 * 1000) {
+    await db.update(sessions).set({ expiresAt: renewed }).where(eq(sessions.tokenHash, hashToken(token)));
+  }
+  return user;
 });

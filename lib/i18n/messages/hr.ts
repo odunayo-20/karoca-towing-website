@@ -552,7 +552,7 @@ const hr: Dictionary = {
       {
         title: "Računi osoblja i poslovnih korisnika",
         paragraphs: [
-          "Naše osoblje i poslovni korisnici prijavljuju se u privatna područja. Pohranjujemo ime, adresu e-pošte, hashiranu lozinku (nikada samu lozinku), tvrtku te tko je što promijenio na poslu. Prijava postavlja jedan kolačić koji vas drži prijavljenima do 7 dana; potreban je da bi prijava radila. Radi ograničavanja pogađanja lozinki nekoliko se minuta čuva zapis o pokušajima prijave, napravljen od jednosmjernog kôda vaše IP adrese i e-pošte.",
+          "Naše osoblje i poslovni korisnici prijavljuju se u privatna područja. Pohranjujemo ime, adresu e-pošte, hashiranu lozinku (nikada samu lozinku), tvrtku te tko je što promijenio na poslu. Prijava postavlja jedan kolačić koji vas drži prijavljenima do 30 minuta neaktivnosti; potreban je da bi prijava radila. Radi ograničavanja pogađanja lozinki nekoliko se minuta čuva zapis o pokušajima prijave, napravljen od jednosmjernog kôda vaše IP adrese i e-pošte.",
         ],
       },
       {

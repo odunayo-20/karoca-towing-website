@@ -552,7 +552,7 @@ const sl: Dictionary = {
       {
         title: "Računi osebja in poslovnih strank",
         paragraphs: [
-          "Naše osebje in poslovne stranke se prijavljajo v zasebna območja. Shranjujemo ime, e-poštni naslov, zgoščeno geslo (nikoli samega gesla), podjetje in kdo je kaj spremenil pri naročilu. Prijava nastavi en piškotek, ki vas ohranja prijavljene do 7 dni; potreben je, da prijava deluje. Za omejevanje ugibanja gesel se nekaj minut hrani zapis poskusov prijave, narejen iz enosmerne kode vašega naslova IP in e-pošte.",
+          "Naše osebje in poslovne stranke se prijavljajo v zasebna območja. Shranjujemo ime, e-poštni naslov, zgoščeno geslo (nikoli samega gesla), podjetje in kdo je kaj spremenil pri naročilu. Prijava nastavi en piškotek, ki vas ohranja prijavljene do 30 minut nedejavnosti; potreben je, da prijava deluje. Za omejevanje ugibanja gesel se nekaj minut hrani zapis poskusov prijave, narejen iz enosmerne kode vašega naslova IP in e-pošte.",
         ],
       },
       {

@@ -552,7 +552,7 @@ const it: Dictionary = {
       {
         title: "Account del personale e delle aziende",
         paragraphs: [
-          "Il nostro personale e i clienti aziendali accedono ad aree riservate. Conserviamo nome, indirizzo email, una password con hash (mai la password stessa), l’azienda e chi ha modificato cosa in un intervento. L’accesso imposta un cookie che ti mantiene connesso fino a 7 giorni; è necessario perché l’accesso funzioni. Per limitare i tentativi di indovinare la password, per alcuni minuti viene conservato un registro dei tentativi di accesso, creato da un codice irreversibile del tuo indirizzo IP e della tua email.",
+          "Il nostro personale e i clienti aziendali accedono ad aree riservate. Conserviamo nome, indirizzo email, una password con hash (mai la password stessa), l’azienda e chi ha modificato cosa in un intervento. L’accesso imposta un cookie che ti mantiene connesso fino a 30 minuti di inattività; è necessario perché l’accesso funzioni. Per limitare i tentativi di indovinare la password, per alcuni minuti viene conservato un registro dei tentativi di accesso, creato da un codice irreversibile del tuo indirizzo IP e della tua email.",
         ],
       },
       {

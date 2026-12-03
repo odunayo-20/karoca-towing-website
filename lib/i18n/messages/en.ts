@@ -552,7 +552,7 @@ const en: Dictionary = {
       {
         title: "Staff and business accounts",
         paragraphs: [
-          "Our staff and business customers sign in to private areas. We store name, email address, a hashed password (never the password itself), the company, and who changed what on a job. Signing in sets one cookie that keeps you signed in for up to 7 days; it is needed for the sign-in to work. To limit password guessing, a record of sign-in attempts, made from a one-way code of your IP address and email, is kept for a few minutes.",
+          "Our staff and business customers sign in to private areas. We store name, email address, a hashed password (never the password itself), the company, and who changed what on a job. Signing in sets one cookie that keeps you signed in for until 30 minutes of inactivity; it is needed for the sign-in to work. To limit password guessing, a record of sign-in attempts, made from a one-way code of your IP address and email, is kept for a few minutes.",
         ],
       },
       {

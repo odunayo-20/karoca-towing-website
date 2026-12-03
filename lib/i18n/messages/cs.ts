@@ -552,7 +552,7 @@ const cs: Dictionary = {
       {
         title: "Účty zaměstnanců a firemních zákazníků",
         paragraphs: [
-          "Naši zaměstnanci a firemní zákazníci se přihlašují do neveřejných oblastí. Ukládáme jméno, e-mailovou adresu, hashované heslo (nikdy samotné heslo), firmu a kdo co u zakázky změnil. Přihlášení nastaví jeden soubor cookie, který vás drží přihlášené až 7 dní; je nutný, aby přihlášení fungovalo. Aby se omezilo hádání hesel, uchovává se několik minut záznam o pokusech o přihlášení vytvořený z jednosměrného kódu vaší IP adresy a e-mailu.",
+          "Naši zaměstnanci a firemní zákazníci se přihlašují do neveřejných oblastí. Ukládáme jméno, e-mailovou adresu, hashované heslo (nikdy samotné heslo), firmu a kdo co u zakázky změnil. Přihlášení nastaví jeden soubor cookie, který vás drží přihlášené až 30 minut nečinnosti; je nutný, aby přihlášení fungovalo. Aby se omezilo hádání hesel, uchovává se několik minut záznam o pokusech o přihlášení vytvořený z jednosměrného kódu vaší IP adresy a e-mailu.",
         ],
       },
       {

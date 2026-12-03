@@ -552,7 +552,7 @@ const es: Dictionary = {
       {
         title: "Cuentas del personal y de empresas",
         paragraphs: [
-          "Nuestro personal y los clientes empresariales inician sesión en áreas privadas. Guardamos nombre, correo electrónico, una contraseña con hash (nunca la contraseña misma), la empresa y quién cambió qué en un servicio. Iniciar sesión crea una cookie que te mantiene conectado hasta 7 días; es necesaria para que el acceso funcione. Para limitar los intentos de adivinar contraseñas, se guarda unos minutos un registro de intentos de acceso, creado a partir de un código irreversible de tu dirección IP y tu correo.",
+          "Nuestro personal y los clientes empresariales inician sesión en áreas privadas. Guardamos nombre, correo electrónico, una contraseña con hash (nunca la contraseña misma), la empresa y quién cambió qué en un servicio. Iniciar sesión crea una cookie que te mantiene conectado hasta 30 minutos de inactividad; es necesaria para que el acceso funcione. Para limitar los intentos de adivinar contraseñas, se guarda unos minutos un registro de intentos de acceso, creado a partir de un código irreversible de tu dirección IP y tu correo.",
         ],
       },
       {

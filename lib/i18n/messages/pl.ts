@@ -552,7 +552,7 @@ const pl: Dictionary = {
       {
         title: "Konta pracowników i klientów biznesowych",
         paragraphs: [
-          "Nasi pracownicy i klienci biznesowi logują się do prywatnych obszarów. Zapisujemy imię i nazwisko, adres e-mail, zahaszowane hasło (nigdy samo hasło), firmę oraz kto co zmienił w zleceniu. Logowanie ustawia jeden plik cookie, który utrzymuje Cię zalogowanym do 7 dni; jest on potrzebny, aby logowanie działało. Aby ograniczyć zgadywanie haseł, przez kilka minut przechowywany jest zapis prób logowania, utworzony z jednokierunkowego kodu Twojego adresu IP i e-maila.",
+          "Nasi pracownicy i klienci biznesowi logują się do prywatnych obszarów. Zapisujemy imię i nazwisko, adres e-mail, zahaszowane hasło (nigdy samo hasło), firmę oraz kto co zmienił w zleceniu. Logowanie ustawia jeden plik cookie, który utrzymuje Cię zalogowanym do 30 minut bezczynności; jest on potrzebny, aby logowanie działało. Aby ograniczyć zgadywanie haseł, przez kilka minut przechowywany jest zapis prób logowania, utworzony z jednokierunkowego kodu Twojego adresu IP i e-maila.",
         ],
       },
       {
