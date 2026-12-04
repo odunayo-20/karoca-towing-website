@@ -13,7 +13,7 @@ interface ServicesSectionProps {
 
 /**
  * A tariff-sheet grid: hairline cells, square corners, numbered like entries in
- * a dispatch ledger. The first service is the core one and gets the large dark cell.
+ * a dispatch ledger. Every service has the same weight: they are all on offer.
  */
 export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
   const { services, servicesPage } = dictionary;
@@ -42,73 +42,45 @@ export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
           </Link>
         </header>
 
-        <ul className="mt-12 grid border-t border-l border-ink/15 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-3">
+        <ul className="mt-12 grid border-t border-l border-ink/15 sm:grid-cols-2 lg:grid-cols-3">
           {serviceKeys.map((key, index) => {
             const Icon = serviceIcons[key];
             const item = services.items[key];
-            const featured = index === 0;
 
             return (
-              <li
-                key={key}
-                className={
-                  featured
-                    ? "reveal border-r border-b border-ink/15 sm:col-span-2 lg:row-span-2"
-                    : "reveal border-r border-b border-ink/15"
-                }
-              >
+              <li key={key} className="reveal border-r border-b border-ink/15">
                 <Link
                   href={`/${locale}/services/${serviceSlugs[key]}`}
-                  className={
-                    featured
-                      ? "group relative flex h-full min-h-72 flex-col justify-between gap-12 overflow-hidden bg-ink p-6 text-ink-foreground transition-colors hover:bg-ink-raised sm:p-8 lg:min-h-96"
-                      : "group relative flex h-full min-h-56 flex-col justify-between gap-10 p-6 transition-colors hover:bg-accent sm:p-7"
-                  }
+                  className="group relative flex h-full min-h-60 flex-col justify-between gap-8 p-6 transition-colors hover:bg-accent sm:p-7"
                 >
                   <div className="flex items-start justify-between">
-                    <Icon
-                      aria-hidden="true"
-                      className={
-                        featured ? "size-12 text-primary" : "size-9 text-ink"
-                      }
-                      strokeWidth={1.5}
-                    />
                     <span
                       aria-hidden="true"
-                      className={`text-sm font-semibold tabular-nums tracking-widest ${
-                        featured ? "text-ink-muted" : "text-muted-foreground"
-                      }`}
+                      className="flex size-14 items-center justify-center rounded-xl bg-ink text-primary"
+                    >
+                      <Icon className="size-8" strokeWidth={1.5} />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="text-sm font-semibold tabular-nums tracking-widest text-muted-foreground"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
-                  <div>
-                    <h3
-                      className={
-                        featured
-                          ? "max-w-md text-4xl leading-none font-extrabold tracking-tight sm:text-5xl"
-                          : "text-2xl leading-tight font-bold tracking-tight"
-                      }
-                    >
+                  <div className="pr-8">
+                    <h3 className="text-2xl leading-tight font-bold tracking-tight">
                       {item.title}
                     </h3>
-                    <p
-                      className={`mt-3 max-w-md leading-relaxed ${
-                        featured ? "text-ink-muted" : "text-muted-foreground"
-                      }`}
-                    >
+                    <p className="mt-3 leading-relaxed text-muted-foreground">
                       {item.text}
                     </p>
                   </div>
 
                   <ArrowUpRight
                     aria-hidden="true"
-                    className={`absolute right-6 bottom-6 size-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none ${
-                      featured ? "text-primary" : "text-ink"
-                    } ${featured ? "sm:right-8 sm:bottom-8" : ""}`}
+                    className="absolute right-6 bottom-6 size-6 text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none sm:right-7 sm:bottom-7"
                   />
-
                 </Link>
               </li>
             );
