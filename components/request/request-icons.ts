@@ -3,9 +3,11 @@ import {
   BatteryCharging,
   Bike,
   Car,
+  Construction,
   CircleDot,
   Fuel,
   KeyRound,
+  Ship,
   Truck,
   TriangleAlert,
   Van,
@@ -28,4 +30,6 @@ export const vehicleIcons: Record<VehicleType, LucideIcon> = {
   van: Van,
   motorbike: Bike,
   truck: Truck,
+  machinery: Construction,
+  boat: Ship,
 };

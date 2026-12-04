@@ -22,7 +22,12 @@ export async function generateMetadata({
 /** Fills in the business facts so they come only from `lib/business.ts`. */
 function fillBusinessFacts(text: string) {
   return text
-    .replaceAll("{name}", `${business.legal.name} (OIB ${business.legal.oib})`)
+    .replaceAll(
+      "{name}",
+      business.legal
+        ? `${business.legal.name} (OIB ${business.legal.oib})`
+        : business.name,
+    )
     .replaceAll(
       "{city}",
       business.address ? formatAddress(business.address) : business.city,

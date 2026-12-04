@@ -2,21 +2,21 @@ import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
-/** Decorative logo card on a raised graphite surface with a hazard stripe. */
+/** Decorative logo card on the brand background with a road stripe. */
 export function LogoPanel({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-3xl bg-ink-raised ring-1 ring-ink-foreground/10",
+        "overflow-hidden rounded-3xl bg-ink ring-1 ring-ink-foreground/10",
         className,
       )}
     >
       <div className="p-8 sm:p-10">
         <Image
-          src="/logo.png"
+          src="/karoca-logo.png"
           alt=""
-          width={2172}
-          height={724}
+          width={1200}
+          height={600}
           sizes="(min-width: 1024px) 480px, 90vw"
           className="h-auto w-full"
         />

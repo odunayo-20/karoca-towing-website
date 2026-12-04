@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const de: Dictionary = {
   meta: {
-    title: "Abschleppdienst & Pannenhilfe in {city} | Surać Towing",
+    title: "Abschleppdienst & Transport in {city} | Karoca Transporti",
     description:
-      "Abschleppdienst und Pannenhilfe in {city}: Abschleppen, Starthilfe, Reifenwechsel, Kraftstoff, Türöffnung und Bergung. HAK-Partner. Rufen Sie Surać Towing an.",
+      "Abschleppdienst und Transport in {city}: Autos, Bagger und Arbeitsmaschinen sowie Boote. Schnelle Fahrzeugreparatur, Anhängervermietung und Kranarbeiten. Immer erreichbar. Rufen Sie Karoca Transporti an.",
   },
   nav: {
     gallery: "Galerie",
@@ -16,13 +16,13 @@ const de: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "So funktioniert Pannenhilfe in {city} | Surać Towing",
+      title: "So funktioniert Pannenhilfe in {city} | Karoca Transporti",
       description:
         "Erfahren Sie, wie Sie in {city} Abschlepp- und Pannenhilfe anfordern, welche Angaben Sie bereithalten sollten, wie Sie beim Warten sicher bleiben und wo Sie HAK-Verkehrsmeldungen finden.",
     },
     title: "So funktioniert Abschlepp- und Pannenhilfe in {city}",
     intro:
-      "Sie brauchen Pannenhilfe in {city}? Hier erfahren Sie, was Sie bei einem Anruf bei Surać Towing erwartet, welche Angaben hilfreich sind und was Sie während der Wartezeit tun sollten.",
+      "Sie brauchen Pannenhilfe in {city}? Hier erfahren Sie, was Sie bei einem Anruf bei Karoca Transporti erwartet, welche Angaben hilfreich sind und was Sie während der Wartezeit tun sollten.",
     trafficInfo: {
       title: "Aktuelle Straßen- und Verkehrslage in Kroatien",
       text: "Der HAK veröffentlicht offizielle Verkehrsmeldungen und Informationen zur Straßenlage in Kroatien. Prüfen Sie den aktuellen Bericht, bevor Sie Ihre Fahrt fortsetzen.",
@@ -37,40 +37,39 @@ const de: Dictionary = {
     closeLabel: "Schließen",
   },
   hero: {
-    hakBadge: "Partner der HAK-Pannenhilfe",
-    title: "Abschleppdienst und Pannenhilfe in {city}",
-    text: "Benötigen Sie einen Abschleppdienst oder Pannenhilfe? Nennen Sie uns Ihren Standort und die Situation; wir klären, wie wir helfen können.",
+    title: "Abschleppdienst und Transport in {city}",
+    text: "Panne oder etwas Schweres zu transportieren? Rufen Sie an, nennen Sie Ihren Standort und was Sie brauchen, und wir klären, wie wir helfen können.",
     callCta: "Jetzt anrufen",
-    imageAlt: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
-    photoAlt: "Surać-Abschleppwagen transportiert einen SUV auf einer Küstenstraße",
+    imageAlt: "Logo von Karoca Transporti: ein Abschleppwagen mit Ladefläche transportiert ein Auto",
+    photoAlt: "Logo von Karoca Transporti: ein Abschleppwagen mit Ladefläche transportiert ein Auto",
   },
   services: {
     title: "Was wir tun",
-    intro: "Von der einfachen Panne bis zum Fahrzeug abseits der Straße.",
+    intro: "Transport von Autos, Maschinen und Booten, schnelle Reparatur, Anhängervermietung und Kranarbeiten.",
     items: {
-      towing: {
-        title: "Fahrzeug abschleppen",
-        text: "Transport in eine Werkstatt oder an eine Adresse Ihrer Wahl.",
+      carTransport: {
+        title: "Autotransport",
+        text: "Von der Panne oder dem Unfall zur Werkstatt, nach Hause oder wohin Sie wollen.",
       },
-      jumpStart: {
-        title: "Starthilfe",
-        text: "Wir bringen Ihren Motor wieder in Gang, wenn die Batterie leer ist.",
+      machineryTransport: {
+        title: "Bagger- und Maschinentransport",
+        text: "Baugeräte und Arbeitsmaschinen zu Baustellen und zwischen Standorten.",
       },
-      tyreChange: {
-        title: "Reifenwechsel",
-        text: "Wir montieren Ihr Reserverad, damit Sie weiterfahren können.",
+      boatTransport: {
+        title: "Boottransport",
+        text: "Transport von Booten und anderen Wasserfahrzeugen über Land zu Marina, Werkstatt oder Lager.",
       },
-      fuel: {
-        title: "Kraftstofflieferung",
-        text: "Genug Kraftstoff, um die nächste Tankstelle zu erreichen.",
+      repair: {
+        title: "Schneller Service und Fahrzeugreparatur",
+        text: "Schnelle Reparaturen und Wartung, damit Sie bald weiterfahren können.",
       },
-      lockout: {
-        title: "Türöffnung",
-        text: "Wir öffnen das Fahrzeug, wenn der Schlüssel drinnen liegt.",
+      trailerRental: {
+        title: "Anhängervermietung",
+        text: "Anhänger zur Miete, wenn Sie mehr Ladekapazität brauchen.",
       },
-      recovery: {
-        title: "Fahrzeugbergung",
-        text: "Fahrzeuge, die im Schlamm, im Schnee oder abseits der Straße feststecken.",
+      crane: {
+        title: "Kranarbeiten",
+        text: "Ein Kran zum Heben und Bewegen schwerer Lasten.",
       },
     },
   },
@@ -98,55 +97,56 @@ const de: Dictionary = {
   },
   coverage: {
     title: "Wo wir im Einsatz sind",
-    text: "Surać Towing — {city}. Nennen Sie uns Ihren Standort; wir klären, ob wir dort helfen können.",
+    text: "Karoca Transporti — {city}. Nennen Sie uns Ihren Standort; wir klären, ob wir dort helfen können.",
     availabilityTitle: "Verfügbarkeit prüfen",
     availabilityText: "Rufen Sie an, um zu erfahren, ob wir Ihnen gerade helfen können.",
   },
   cta: {
-    title: "Brauchen Sie Pannenhilfe?",
+    title: "Abschleppdienst oder Transport nötig?",
     text: "Rufen Sie uns an, wir schicken einen Fahrer.",
   },
   servicesPage: {
     meta: {
-      title: "Leistungen – Surać Towing",
+      title: "Leistungen – Karoca Transporti",
       description:
-        "Abschleppen, Starthilfe, Reifenwechsel, Kraftstofflieferung, Türöffnung und Fahrzeugbergung. Sehen Sie, was wir tun, und rufen Sie uns an.",
+        "Auto-, Bagger- und Maschinentransport, Boottransport, schnelle Fahrzeugreparatur, Anhängervermietung und Kranarbeiten. Sehen Sie, was wir tun, und rufen Sie uns an.",
     },
     title: "Unsere Leistungen",
     intro:
       "Egal, was Ihr Fahrzeug gestoppt hat – rufen Sie uns an. Dabei können wir helfen.",
     indexLabel: "Leistungen",
     allLink: "Alle Leistungen im Detail",
-    towingLinkLabel: "Mehr zum Fahrzeugabschleppen",
+    towingLinkLabel: "Mehr zum Autotransport",
     serviceLinkLabel: "Mehr zu dieser Leistung",
     detailsTitle: "Was Sie erwartet",
     details: {
-      towing:
-        "Wir laden Ihr Auto, Ihren Transporter oder Ihr Motorrad auf und bringen es in eine Werkstatt, nach Hause oder an eine andere Adresse Ihrer Wahl. Nennen Sie uns das Ziel beim Anruf.",
-      jumpStart:
-        "Springt der Motor wegen leerer Batterie nicht an, kommen wir zu Ihnen und versuchen, ihn vor Ort zu starten. Klappt das nicht, können wir das Fahrzeug abschleppen.",
-      tyreChange:
-        "Wir montieren Ihr Reserverad am Straßenrand. Haben Sie keines oder ist es beschädigt, bringen wir das Fahrzeug zu einem Reifenhändler.",
-      fuel: "Kein Kraftstoff mehr? Wir bringen genug, um die nächste Tankstelle zu erreichen. Sagen Sie uns, ob Ihr Fahrzeug Benzin oder Diesel tankt.",
-      lockout:
-        "Schlüssel eingeschlossen oder verloren? Wir öffnen das Fahrzeug mit Sorgfalt. Wir bitten Sie eventuell, nachzuweisen, dass es Ihr Fahrzeug ist.",
-      recovery:
-        "Im Schlamm, Schnee, Graben oder abseits der Straße festgefahren? Wir ziehen das Fahrzeug auf festen Untergrund und schleppen es bei Bedarf ab.",
+      carTransport:
+        "Wir laden Ihr Auto, Ihren Transporter oder Ihr Motorrad auf und bringen es zur Werkstatt, zu Ihnen nach Hause oder an eine andere Adresse Ihrer Wahl. Nennen Sie uns das Ziel beim Anruf.",
+      machineryTransport:
+        "Wir transportieren Bagger, Baugeräte und andere Arbeitsmaschinen zu Baustellen und zwischen Standorten. Sagen Sie uns, um welche Maschine es geht und wohin sie soll.",
+      boatTransport:
+        "Wir bringen Boote und andere Wasserfahrzeuge über Land zu einer Marina, einer Werkstatt oder einem Lager. Nennen Sie uns die Größe des Fahrzeugs und den Standort.",
+      repair:
+        "Wir führen schnelle Wartungen und Reparaturen durch, damit Sie so bald wie möglich wieder fahren können. Rufen Sie uns an und beschreiben Sie das Problem.",
+      trailerRental:
+        "Wir vermieten Anhänger, wenn Sie zusätzliche Ladekapazität brauchen. Rufen Sie an und fragen Sie, was verfügbar ist und für wie lange.",
+      crane:
+        "Wir bieten Kranarbeiten zum Heben und Bewegen schwerer Lasten an. Sagen Sie uns, was gehoben werden soll und wo.",
     },
     pricing: {
       title: "So entsteht der Preis",
       text: "Jeder Einsatz ist anders, deshalb hängt der Preis von der Situation ab. Rufen Sie uns an, wir nennen Ihnen den Preis für Ihren Fall.",
       factors: [
         { title: "Entfernung", text: "Von Ihrem Standort bis zum Ziel." },
-        { title: "Fahrzeugtyp", text: "Auto, Transporter, Motorrad oder Lkw." },
-        { title: "Zeitpunkt", text: "Wann Sie Hilfe brauchen: tagsüber, nachts oder an Feiertagen." },
-        { title: "Ausrüstung", text: "Ob eine Seilwinde oder andere Spezialausrüstung nötig ist." },
+        { title: "Fahrzeug oder Ladung", text: "Ein Auto, eine Maschine, ein Boot oder eine andere Ladung." },
+        { title: "Zeit", text: "Wann Sie Hilfe brauchen: tagsüber, nachts oder an Feiertagen." },
+        { title: "Ausrüstung", text: "Ob ein Kran, eine Winde oder andere Spezialausrüstung nötig ist." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Hilfe – Surać Towing",
+      title: "Hilfe – Karoca Transporti",
       description:
         "Was Sie uns beim Anruf sagen sollten, Antworten auf häufige Fragen und wie Sie uns jederzeit erreichen.",
     },
@@ -157,10 +157,10 @@ const de: Dictionary = {
       title: "Was Sie uns beim Anruf sagen sollten",
       intro: "Wenn Sie das bereithalten, sparen wir Zeit.",
       items: [
-        "Wo Sie sind: Adresse, Straßenname, Kilometerangabe oder ein Orientierungspunkt in der Nähe.",
-        "Ihr Fahrzeug: Marke, Modell, Farbe und Kennzeichen.",
-        "Was passiert ist: springt nicht an, Unfall, Reifenpanne, kein Kraftstoff, ausgesperrt oder festgefahren.",
-        "Wohin das Fahrzeug soll: in eine Werkstatt, nach Hause oder an eine andere Adresse.",
+        "Wo Sie sind: Adresse, Straßenname, Kilometermarkierung oder ein Orientierungspunkt in der Nähe.",
+        "Ihr Fahrzeug oder Ihre Ladung: Marke, Modell, Farbe und Kennzeichen oder Art und Größe der Maschine oder des Boots.",
+        "Was Sie brauchen: Abschleppen nach Panne oder Unfall, Transport einer Maschine oder eines Boots, eine Reparatur, einen Anhänger oder einen Kran.",
+        "Wohin es soll: zu einer Werkstatt, nach Hause oder an eine andere Adresse.",
         "Eine Telefonnummer, unter der wir Sie erreichen.",
       ],
     },
@@ -187,17 +187,17 @@ const de: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "Über uns – Surać Towing",
+      title: "Über uns – Karoca Transporti",
       description:
-        "Wer wir sind und wie wir arbeiten: Surać Towing, Abschleppdienst und Pannenhilfe.",
+        "Wer wir sind und wie wir arbeiten: Karoca Transporti, Abschleppdienst und Transport.",
     },
     title: "Über uns",
-    intro: "Wenn Ihr Fahrzeug stehen bleibt, bringen wir es wieder in Gang oder dorthin, wo es hin muss.",
+    intro: "Wenn Ihr Fahrzeug stehen bleibt oder etwas Schweres bewegt werden muss, bringen wir es dorthin, wo es hin soll.",
     who: {
       title: "Wer wir sind",
       paragraphs: [
-        "Surać Towing ist ein Abschleppdienst mit Pannenhilfe. Wir helfen bei Pannen, Unfällen, Reifenschäden, leerem Tank, ausgesperrten Fahrern und Fahrzeugen, die abseits der Straße feststecken.",
-        "Unser Ansatz ist einfach: Wir gehen ans Telefon, sagen Ihnen klar, was wir tun und was es kostet, und kommen zu Ihnen.",
+        "Karoca Transporti ist ein Abschlepp- und Transportdienst. Wir transportieren Autos, Bagger, Arbeitsmaschinen und Boote, reparieren Fahrzeuge schnell, vermieten Anhänger und bieten Kranarbeiten an.",
+        "Unser Ansatz ist einfach: den Anruf annehmen, klar sagen, was wir tun, und zu Ihnen kommen.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const de: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Kontakt – Surać Towing",
+      title: "Kontakt – Karoca Transporti",
       description:
-        "Rufen Sie Surać Towing an oder schreiben Sie uns über das Formular für nicht dringende Fragen.",
+        "Rufen Sie Karoca Transporti an oder schreiben Sie uns über das Formular für nicht dringende Fragen.",
     },
     title: "Kontakt",
     intro: "Bei einer Panne rufen Sie an. Für alles andere schreiben Sie uns.",
@@ -271,11 +271,11 @@ const de: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Galerie – Surać Towing",
-      description: "Fotos der Fahrzeuge, Abschleppfahrten und Pannenhilfe-Einsätze von Surać Towing rund um Zadar.",
+      title: "Galerie – Karoca Transporti",
+      description: "Fotos von Abschleppwagen, Fahrzeugbergungen und Pannenhilfe.",
     },
     title: "Unsere Fahrzeuge im Einsatz",
-    intro: "Einblicke in unsere Abschleppflotte, Pannenhilfe und Bergungseinsätze in Zadar und Dalmatien.",
+    intro: "Ein genauer Blick auf Abschleppen mit Ladefläche, Pannenhilfe und Fahrzeugbergungen.",
     categories: {
       all: "Alle Fotos",
       towing: "Abschleppen & Transport",
@@ -290,12 +290,12 @@ const de: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Surać-Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
+        alt: "Abschleppwagen transportiert einen beschädigten Transporter auf einer Küstenstraße",
         title: "Transporter-Bergung an der Küste",
         location: "Küste bei Zadar",
       },
       fleetHighway: {
-        alt: "Gelber Surać-Abschleppwagen transportiert eine silberne Limousine bei Sonnenuntergang auf der Autobahn A1 nahe der Maslenica-Brücke",
+        alt: "Gelber Abschleppwagen transportiert eine silberne Limousine bei Sonnenuntergang auf der Autobahn A1 nahe der Maslenica-Brücke",
         title: "Fahrzeugtransport auf der A1",
         location: "Autobahn A1 · Maslenica",
       },
@@ -336,8 +336,8 @@ const de: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Geplanten Fahrzeugtransport buchen – Surać Towing",
-      description: "Fragen Sie bei Surać Towing einen geplanten Fahrzeugtransport an: Fahrzeug, Abholort, Ziel und Datum angeben, wir melden uns zur Bestätigung.",
+      title: "Geplanten Fahrzeugtransport buchen – Karoca Transporti",
+      description: "Fragen Sie bei Karoca Transporti einen geplanten Fahrzeugtransport an: Fahrzeug, Abholort, Ziel und Datum angeben, wir melden uns zur Bestätigung.",
     },
     title: "Geplanten Transport buchen",
     intro: "Sie müssen ein Fahrzeug transportieren lassen, aber es ist kein Notfall? Sagen Sie uns, was, wo und wann – wir melden uns, um Details und Preis zu bestätigen.",
@@ -377,7 +377,7 @@ const de: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Abschleppdienst online anfragen – Surać Towing",
+      title: "Abschleppdienst online anfragen – Karoca Transporti",
       description: "Abschleppen oder Pannenhilfe online anfragen: Sagen Sie uns, wo das Fahrzeug steht und was passiert ist, und wir rufen Sie zurück, um Preis und Ankunft zu bestätigen.",
     },
     title: "Abschleppdienst anfragen",
@@ -440,6 +440,8 @@ const de: Dictionary = {
         van: "Transporter oder SUV",
         motorbike: "Motorrad",
         truck: "Lkw",
+        machinery: "Bagger oder Maschine",
+        boat: "Boot",
       },
       plate: "Kennzeichen",
       accidentWarning: "Wenn jemand verletzt ist, rufen Sie zuerst die 112 an.",
@@ -518,8 +520,8 @@ const de: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Datenschutzerklärung – Surać Towing",
-      description: "Wie Surać Towing personenbezogene Daten auf dieser Website verarbeitet: Kontaktformular, Hosting, Statistik und Ihre Rechte.",
+      title: "Datenschutzerklärung – Karoca Transporti",
+      description: "Wie Karoca Transporti personenbezogene Daten auf dieser Website verarbeitet: Kontaktformular, Hosting, Statistik und Ihre Rechte.",
     },
     title: "Datenschutzerklärung",
     intro: "Welche personenbezogenen Daten diese Website verarbeitet, warum, und welche Rechte Sie haben.",

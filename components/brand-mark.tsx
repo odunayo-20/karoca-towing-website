@@ -4,13 +4,13 @@
  * from `app/globals.css` are repeated here as hex.
  */
 export const brandColors = {
-  ink: "#111419",
-  primary: "#fdb500",
+  ink: "#02040a",
+  primary: "#ff9a1f",
   inkForeground: "#fafafa",
   inkMuted: "#c5c9d1",
 } as const;
 
-/** The lucide `truck` icon in amber on a graphite tile. */
+/** The lucide `truck` icon in orange on a near-black tile. */
 export function BrandMark({ size, radius }: { size: number; radius: number }) {
   return (
     <div

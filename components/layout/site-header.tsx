@@ -25,13 +25,13 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
         <Link href={`/${locale}`} className="shrink-0 rounded-md">
           <Image
-            src="/logo.png"
+            src="/karoca-logo.png"
             alt={business.name}
-            width={2172}
-            height={724}
+            width={1200}
+            height={600}
             priority
-            sizes="132px"
-            className="h-10 w-auto sm:h-11"
+            sizes="112px"
+            className="h-12 w-auto sm:h-14"
           />
         </Link>
 

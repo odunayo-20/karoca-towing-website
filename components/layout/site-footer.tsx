@@ -1,4 +1,4 @@
-import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
+import { Mail, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -22,7 +22,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
-  const { footer, nav, hero, cta, services } = dictionary;
+  const { footer, nav, cta, services } = dictionary;
 
   const serviceLinks: NavLink[] = serviceKeys.map((key) => ({
     href: `/${locale}/services/${serviceSlugs[key]}`,
@@ -37,23 +37,15 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
         <div className="flex flex-col items-start gap-5">
           <Link href={`/${locale}`} className="rounded-md">
             <Image
-              src="/logo.png"
+              src="/karoca-logo.png"
               alt={business.name}
-              width={2172}
-              height={724}
-              sizes="168px"
-              className="h-14 w-auto"
+              width={1200}
+              height={600}
+              sizes="192px"
+              className="h-24 w-auto"
             />
           </Link>
           <p className="max-w-xs leading-relaxed text-ink-muted">{cta.text}</p>
-          {business.hakPartner ? (
-            <ul className="flex flex-wrap gap-2">
-              <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
-                {hero.hakBadge}
-              </li>
-            </ul>
-          ) : null}
           {business.googleReviewsUrl ? (
             <a
               href={business.googleReviewsUrl}
@@ -122,9 +114,13 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
             </p>
           </div>
         </div>
-        <p className="mx-auto max-w-6xl px-4 pb-28 text-xs text-ink-muted sm:px-6 lg:pb-5">
-          {business.legal.name} · OIB {business.legal.oib}
-        </p>
+        {business.legal ? (
+          <p className="mx-auto max-w-6xl px-4 pb-28 text-xs text-ink-muted sm:px-6 lg:pb-5">
+            {business.legal.name} · OIB {business.legal.oib}
+          </p>
+        ) : (
+          <div aria-hidden="true" className="pb-24 lg:pb-0" />
+        )}
       </div>
     </footer>
   );

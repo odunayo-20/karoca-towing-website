@@ -8,7 +8,7 @@ import { useAdminT } from "@/lib/admin/i18n/provider";
 import { jobStatuses, type JobStatus } from "@/lib/admin/options";
 import { cn } from "@/lib/utils";
 
-const MIME = "application/x-surac-job";
+const MIME = "application/x-karoca-job";
 
 /** A job card that can be dragged to a later column. The card's own button does the same by keyboard or touch. */
 export function DraggableCard({

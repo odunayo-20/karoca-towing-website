@@ -8,7 +8,7 @@ const customer = "E2E Test Customer";
 async function fillRequest(page: Page) {
   await page.goto("/en/request");
   await page.waitForSelector("form h2");
-  await page.getByRole("combobox", { name: "Address or location" }).fill("Obala kneza Branimira 1, Zadar");
+  await page.getByRole("combobox", { name: "Address or location" }).fill("Korzo 1, Rijeka");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.locator("form h2")).toHaveText("What happened?");
   await page.getByText("Flat tyre", { exact: true }).click();
@@ -42,7 +42,7 @@ test.describe("customer request flow", () => {
   test("shows the 112 notice for an accident", async ({ page }) => {
     await page.goto("/en/request");
     await page.waitForSelector("form h2");
-    await page.getByRole("combobox", { name: "Address or location" }).fill("Zadar");
+    await page.getByRole("combobox", { name: "Address or location" }).fill("Rijeka");
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page.locator("form h2")).toHaveText("What happened?");
     await page.getByText("Accident", { exact: true }).click();

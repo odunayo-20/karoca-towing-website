@@ -4,7 +4,7 @@ import { csvCell, formatMoney, minutesBetween, timeAgo, zagrebLocalToDate } from
 
 describe("csvCell", () => {
   it("leaves plain text alone and writes empty for nothing", () => {
-    expect(csvCell("Zadar")).toBe("Zadar");
+    expect(csvCell("Rijeka")).toBe("Rijeka");
     expect(csvCell(null)).toBe("");
     expect(csvCell(undefined)).toBe("");
     expect(csvCell(12.5)).toBe("12.5");

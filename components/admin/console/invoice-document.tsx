@@ -42,8 +42,8 @@ export async function InvoiceDocument({ invoice, lines, jobHref }: InvoiceDocume
     <article aria-label={fill(d.ariaLabel, { label: invoiceLabel(invoice.number) })} className="rounded-xl border border-border bg-background p-6 print:rounded-none print:border-0 print:p-0 sm:p-8">
       <header className="flex flex-wrap items-start justify-between gap-6">
         <div className="text-sm">
-          <p className="text-base font-semibold">{business.legal.name}</p>
-          <p>{fill(d.oib, { oib: business.legal.oib })}</p>
+          <p className="text-base font-semibold">{business.legal?.name ?? business.name}</p>
+          {business.legal ? <p>{fill(d.oib, { oib: business.legal.oib })}</p> : null}
           {business.address ? <p>{formatAddress(business.address)}</p> : null}
           <p>{business.phone.display}</p>
         </div>
@@ -126,7 +126,7 @@ export async function InvoiceDocument({ invoice, lines, jobHref }: InvoiceDocume
         </div>
       </dl>
 
-      {!business.legal.vatRegistered ? (
+      {business.legal && !business.legal.vatRegistered ? (
         <p className="mt-4 text-xs text-muted-foreground">{d.notVatRegistered}</p>
       ) : null}
       {invoice.status === "paid" && invoice.paidOn ? (

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -24,10 +24,12 @@ const plexSans = IBM_Plex_Sans({
   display: "swap",
 });
 
-const plexCondensed = IBM_Plex_Sans_Condensed({
-  variable: "--font-plex-condensed",
+/** Italic condensed capitals, close to the lettering in the logo. */
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
+  weight: ["700", "800"],
+  style: "italic",
   display: "swap",
 });
 
@@ -70,9 +72,9 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       // The site already comes in eight languages; browser auto-translation rewrites the text and breaks hydration.
       translate="no"
-      className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}
+      className={`${plexSans.variable} ${barlowCondensed.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="public-site flex min-h-full flex-col">
         <SiteHeader locale={lang} dictionary={dictionary} />
         <main className="flex-1">
           <QueryProvider>{children}</QueryProvider>

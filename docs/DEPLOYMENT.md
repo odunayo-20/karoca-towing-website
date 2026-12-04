@@ -9,7 +9,7 @@ Work through this top to bottom. Each step says how to check it worked.
 | `DATABASE_URL` | Vercel → Settings → Environment Variables | The Neon database (use the pooled connection string). |
 | `DATABASE_URL_UNPOOLED` | local `.env.local` only | Used by `npm run db:migrate`. Not needed on Vercel. |
 | `RESEND_API_KEY` | Vercel | Sends every email. |
-| `CONTACT_FROM_EMAIL` | Vercel | The sender, for example `Surać Towing <requests@yourdomain.hr>`. Must be on a domain verified in Resend, or mail reaches nobody but the Resend account owner. |
+| `CONTACT_FROM_EMAIL` | Vercel | The sender, for example `Karoca Transporti <requests@yourdomain.hr>`. Must be on a domain verified in Resend, or mail reaches nobody but the Resend account owner. |
 | `CONTACT_TO_EMAIL` | Vercel | The inbox that receives new-request alerts, contact messages and demo requests. |
 | `NEXT_PUBLIC_SITE_URL` | Vercel | The real address, for example `https://www.yourdomain.hr`. The links in customer emails and the sitemap use it. |
 | `NEXT_PUBLIC_SENTRY_DSN` | Vercel | Optional. The DSN of a Sentry project; with it, errors on the site and server are reported with their stack trace. Without it, nothing is sent. Reports carry no cookies, headers, form data, query strings or ids (see `lib/sentry.ts`). Add Sentry to the privacy notice before turning it on. |

@@ -12,8 +12,8 @@ export interface Place {
 /** Free vector map tiles from OpenFreeMap (OpenStreetMap data); no API key needed. */
 export const mapStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
-/** Where the map opens before a location is known: the business city, Zadar. */
-export const defaultMapCenter: LatLng = { lat: 44.1194, lng: 15.2314 };
+/** Where the map opens before a location is known: the business city, Rijeka. */
+export const defaultMapCenter: LatLng = { lat: 45.3271, lng: 14.4422 };
 
 export const overviewZoom = 12;
 export const streetZoom = 17;
@@ -26,7 +26,7 @@ export const reverseGeocodeDelayMs = 400;
 
 /**
  * Address search only returns places inside this box (Croatia and a little around
- * it), so a search for "Zadar" never offers Larnaca or London.
+ * it), so a search for "Rijeka" never offers Larnaca or London.
  * DEFAULT until the owner confirms the service area; widen or narrow it here.
  */
 export const searchBounds = { west: 13.4, south: 42.3, east: 19.6, north: 46.6 };

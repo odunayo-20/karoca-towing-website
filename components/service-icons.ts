@@ -1,9 +1,9 @@
 import {
   Anchor,
-  BatteryCharging,
-  CircleDot,
-  Fuel,
-  KeyRound,
+  Car,
+  Construction,
+  Container,
+  Wrench,
   Truck,
   type LucideIcon,
 } from "lucide-react";
@@ -11,10 +11,10 @@ import {
 import type { ServiceKey } from "@/lib/business";
 
 export const serviceIcons: Record<ServiceKey, LucideIcon> = {
-  towing: Truck,
-  jumpStart: BatteryCharging,
-  tyreChange: CircleDot,
-  fuel: Fuel,
-  lockout: KeyRound,
-  recovery: Anchor,
+  carTransport: Car,
+  machineryTransport: Construction,
+  boatTransport: Anchor,
+  repair: Wrench,
+  trailerRental: Container,
+  crane: Truck,
 };

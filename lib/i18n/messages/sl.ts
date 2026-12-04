@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const sl: Dictionary = {
   meta: {
-    title: "Vleka in pomoč na cesti — {city} | Surać Towing",
+    title: "Vleka in prevoz – {city} | Karoca Transporti",
     description:
-      "Vleka in pomoč na cesti — {city}: zagon, menjava pnevmatike, gorivo, odpiranje in reševanje vozila. Partner HAK. Pokličite Surać Towing.",
+      "Vleka in prevoz – {city}: avtomobili, bagri in delovni stroji ter čolni. Hitro popravilo vozil, najem prikolic in storitve dvigala. Vedno odprto. Pokličite Karoca Transporti.",
   },
   nav: {
     gallery: "Galerija",
@@ -16,13 +16,13 @@ const sl: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "Kako deluje pomoč na cesti — {city} | Surać Towing",
+      title: "Kako deluje pomoč na cesti — {city} | Karoca Transporti",
       description:
         "Preberite, kako naročiti vleko in pomoč na cesti, katere podatke pripraviti, kako poskrbeti za varnost med čakanjem in kje preveriti prometne informacije HAK.",
     },
     title: "Kako delujeta vleka in pomoč na cesti — {city}",
     intro:
-      "Potrebujete pomoč na cesti? Preberite, kaj lahko pričakujete ob klicu Surać Towing, katere podatke pripraviti in kaj storiti med čakanjem.",
+      "Potrebujete pomoč na cesti? Preberite, kaj lahko pričakujete ob klicu Karoca Transporti, katere podatke pripraviti in kaj storiti med čakanjem.",
     trafficInfo: {
       title: "Preverite prometne razmere na Hrvaškem",
       text: "HAK objavlja uradne prometne informacije in podatke o razmerah na cestah na Hrvaškem. Pred nadaljevanjem poti preverite najnovejše poročilo.",
@@ -37,40 +37,39 @@ const sl: Dictionary = {
     closeLabel: "Zapri",
   },
   hero: {
-    hakBadge: "Partner HAK pomoči na cesti",
-    title: "Vleka in pomoč na cesti — {city}",
-    text: "Potrebujete vleko ali pomoč na cesti? Pokličite, povejte nam svojo lokacijo in kaj se je zgodilo; preverili bomo, kako vam lahko pomagamo.",
+    title: "Vleka in prevoz – {city}",
+    text: "Okvara ali je treba prepeljati nekaj težkega? Pokličite, povejte, kje ste in kaj potrebujete, mi pa bomo potrdili, kako lahko pomagamo.",
     callCta: "Pokličite zdaj",
-    imageAlt: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
-    photoAlt: "Vlečno vozilo Surać prevaža SUV ob obalni cesti",
+    imageAlt: "Logotip Karoca Transporti: vlečno vozilo s ploščadjo prevaža avtomobil",
+    photoAlt: "Logotip Karoca Transporti: vlečno vozilo s ploščadjo prevaža avtomobil",
   },
   services: {
     title: "Kaj počnemo",
-    intro: "Od preproste okvare do vozila, ki je obstalo izven ceste.",
+    intro: "Prevoz avtomobilov, strojev in čolnov, hitro popravilo, najem prikolic in storitve dvigala.",
     items: {
-      towing: {
-        title: "Vleka vozila",
-        text: "Prevoz v servis ali na naslov po vaši izbiri.",
+      carTransport: {
+        title: "Prevoz avtomobilov",
+        text: "Od okvare ali nesreče do delavnice, vašega doma ali kamor koli je treba.",
       },
-      jumpStart: {
-        title: "Zagon z akumulatorjem",
-        text: "Zaženemo motor, ko je akumulator prazen.",
+      machineryTransport: {
+        title: "Prevoz bagrov in strojev",
+        text: "Gradbena oprema in delovni stroji na gradbišča in med lokacijami.",
       },
-      tyreChange: {
-        title: "Menjava pnevmatike",
-        text: "Namestimo rezervno kolo, da lahko nadaljujete pot.",
+      boatTransport: {
+        title: "Prevoz čolnov",
+        text: "Kopenski prevoz čolnov in drugih plovil do marine, delavnice ali skladišča.",
       },
-      fuel: {
-        title: "Dostava goriva",
-        text: "Pripeljemo dovolj goriva do najbližje bencinske črpalke.",
+      repair: {
+        title: "Hitri servis in popravilo vozil",
+        text: "Hitra popravila in servis, da se čim prej vrnete na cesto.",
       },
-      lockout: {
-        title: "Odpiranje vozila",
-        text: "Odpremo vozilo, ko so ključi ostali v notranjosti.",
+      trailerRental: {
+        title: "Najem prikolic",
+        text: "Prikolice za najem, kadar potrebujete več nosilnosti.",
       },
-      recovery: {
-        title: "Reševanje vozila",
-        text: "Vozila, ki so obstala v blatu, snegu ali zunaj ceste.",
+      crane: {
+        title: "Storitve dvigala",
+        text: "Dvigalo za dviganje in premikanje težkih bremen.",
       },
     },
   },
@@ -98,55 +97,56 @@ const sl: Dictionary = {
   },
   coverage: {
     title: "Kje delujemo",
-    text: "Surać Towing — {city}. Povejte nam svojo lokacijo; preverili bomo, ali vam lahko pomagamo tam.",
+    text: "Karoca Transporti — {city}. Povejte nam svojo lokacijo; preverili bomo, ali vam lahko pomagamo tam.",
     availabilityTitle: "Preverite razpoložljivost",
     availabilityText: "Pokličite in preverite, ali vam lahko pomagamo zdaj.",
   },
   cta: {
-    title: "Potrebujete pomoč na cesti?",
+    title: "Potrebujete vleko ali prevoz?",
     text: "Pokličite nas in pošljemo voznika.",
   },
   servicesPage: {
     meta: {
-      title: "Storitve – Surać Towing",
+      title: "Storitve – Karoca Transporti",
       description:
-        "Vleka, zagon z akumulatorjem, menjava pnevmatike, dostava goriva, odpiranje vozila in reševanje. Poglejte, kaj počnemo, in nas pokličite.",
+        "Prevoz avtomobilov, bagrov in strojev, prevoz čolnov, hitro popravilo vozil, najem prikolic in storitve dvigala. Oglejte si, kaj počnemo, in nas pokličite.",
     },
     title: "Naše storitve",
     intro:
       "Karkoli je ustavilo vaše vozilo, pokličite nas. Pri tem vam lahko pomagamo.",
     indexLabel: "Storitve",
     allLink: "Vse storitve podrobno",
-    towingLinkLabel: "Več o vleki vozil",
+    towingLinkLabel: "Več o prevozu avtomobilov",
     serviceLinkLabel: "Več o tej storitvi",
     detailsTitle: "Kaj lahko pričakujete",
     details: {
-      towing:
-        "Naložimo vaš avto, kombi ali motor in ga odpeljemo v servis, domov ali na drug naslov po vaši izbiri. Cilj nam povejte ob klicu.",
-      jumpStart:
-        "Če motor ne vžge zaradi praznega akumulatorja, pridemo k vam in ga poskusimo zagnati na kraju samem. Če ne vžge, lahko vozilo odvlečemo.",
-      tyreChange:
-        "Rezervno kolo namestimo ob cesti. Če rezervnega nimate ali je poškodovano, vozilo odpeljemo k vulkanizerju.",
-      fuel: "Vam je zmanjkalo goriva? Pripeljemo ga dovolj, da pridete do najbližje črpalke. Povejte nam, ali vaše vozilo uporablja bencin ali dizel.",
-      lockout:
-        "So ključi ostali v vozilu ali ste jih izgubili? Vozilo odpremo previdno. Morda vas bomo prosili, da dokažete, da je vozilo vaše.",
-      recovery:
-        "Ste obtičali v blatu, snegu, jarku ali zunaj ceste? Vozilo izvlečemo na trdna tla in ga po potrebi odpeljemo.",
+      carTransport:
+        "Naložimo vaš avto, kombi ali motor in ga odpeljemo v delavnico, domov ali na drug naslov po vaši izbiri. Cilj nam povejte ob klicu.",
+      machineryTransport:
+        "Prevažamo bagre, gradbeno opremo in druge delovne stroje na gradbišča in med lokacijami. Povejte nam, za kateri stroj gre in kam ga je treba odpeljati.",
+      boatTransport:
+        "Čolne in druga plovila prevažamo po kopnem do marine, delavnice ali skladišča. Povejte nam velikost plovila in kje se nahaja.",
+      repair:
+        "Opravljamo hiter servis in popravila, da ste čim prej spet na cesti. Pokličite nas in opišite težavo.",
+      trailerRental:
+        "Oddajamo prikolice, kadar potrebujete več nosilnosti. Pokličite in vprašajte, kaj je na voljo in za koliko časa.",
+      crane:
+        "Nudimo storitve dvigala za dviganje in premikanje težkih bremen. Povejte nam, kaj je treba dvigniti in kje.",
     },
     pricing: {
       title: "Kako določimo ceno",
       text: "Vsako posredovanje je drugačno, zato je cena odvisna od situacije. Pokličite nas in povedali vam bomo ceno za vaš primer.",
       factors: [
         { title: "Razdalja", text: "Od vaše lokacije do cilja." },
-        { title: "Vrsta vozila", text: "Avto, kombi, motor ali tovornjak." },
-        { title: "Čas", text: "Kdaj potrebujete pomoč: podnevi, ponoči ali na praznik." },
-        { title: "Oprema", text: "Ali je potreben vitel ali druga posebna oprema." },
+        { title: "Vozilo ali tovor", text: "Avto, stroj, čoln ali drug tovor." },
+        { title: "Čas", text: "Kdaj potrebujete pomoč: podnevi, ponoči ali ob prazniku." },
+        { title: "Oprema", text: "Ali je potrebno dvigalo, vitel ali druga posebna oprema." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Pomoč – Surać Towing",
+      title: "Pomoč – Karoca Transporti",
       description:
         "Kaj nam povedati ob klicu, odgovori na pogosta vprašanja in kako nas doseči kadarkoli.",
     },
@@ -157,11 +157,11 @@ const sl: Dictionary = {
       title: "Kaj nam povedati ob klicu",
       intro: "Če imate to pripravljeno, prihranimo čas.",
       items: [
-        "Kje ste: naslov, ime ceste, kilometrska oznaka ali bližnja orientacijska točka.",
-        "Vaše vozilo: znamka, model, barva in registrska številka.",
-        "Kaj se je zgodilo: ne vžge, nesreča, prazna pnevmatika, zmanjkalo goriva, zaklenjeno ali obtičalo.",
-        "Kam naj gre vozilo: v servis, domov ali na drug naslov.",
-        "Telefonska številka, na kateri vas dosežemo.",
+        "Kje ste: naslov, ime ceste, kilometrska oznaka ali bližnja znamenitost.",
+        "Vaše vozilo ali tovor: znamka, model, barva in registrska številka ali vrsta in velikost stroja ali čolna.",
+        "Kaj potrebujete: vleko po okvari ali nesreči, prevoz stroja ali čolna, popravilo, prikolico ali dvigalo.",
+        "Kam naj gre: v delavnico, domov ali na drug naslov.",
+        "Telefonska številka, na kateri vas lahko dobimo.",
       ],
     },
     faq: {
@@ -187,17 +187,17 @@ const sl: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "O nas – Surać Towing",
+      title: "O nas – Karoca Transporti",
       description:
-        "Kdo smo in kako delamo: Surać Towing, vleka in pomoč na cesti.",
+        "Kdo smo in kako delamo: Karoca Transporti, storitve vleke in prevoza.",
     },
     title: "O nas",
-    intro: "Ko se vaše vozilo ustavi, ga spet zaženemo ali odpeljemo tja, kamor mora.",
+    intro: "Ko vaše vozilo obstane ali je treba prepeljati nekaj težkega, to odpeljemo, kamor je treba.",
     who: {
       title: "Kdo smo",
       paragraphs: [
-        "Surać Towing je služba za vleko in pomoč na cesti. Pomagamo pri okvarah, nesrečah, praznih pnevmatikah, praznih rezervoarjih, zaklenjenih ključih in vozilih, ki so obtičala zunaj ceste.",
-        "Naš pristop je preprost: oglasimo se na klic, jasno povemo, kaj bomo naredili in koliko bo stalo, ter pridemo do vas.",
+        "Karoca Transporti je storitev vleke in prevoza. Prevažamo avtomobile, bagre, delovne stroje in čolne, hitro popravljamo vozila, oddajamo prikolice in nudimo storitve dvigala.",
+        "Naš pristop je preprost: dvigniti telefon, jasno povedati, kaj bomo naredili, in priti do vas.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const sl: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Kontakt – Surać Towing",
+      title: "Kontakt – Karoca Transporti",
       description:
-        "Pokličite Surać Towing ali nam pišite prek obrazca za vprašanja, ki niso nujna.",
+        "Pokličite Karoca Transporti ali nam pišite prek obrazca za vprašanja, ki niso nujna.",
     },
     title: "Kontakt",
     intro: "Za pomoč na cesti pokličite. Za vse drugo nam pišite.",
@@ -271,11 +271,11 @@ const sl: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Galerija – Surać Towing",
-      description: "Fotografije vlečnih vozil, reševanja in pomoči na cesti podjetja Surać Towing v okolici Zadra.",
+      title: "Galerija – Karoca Transporti",
+      description: "Fotografije vlečnih vozil, reševanja vozil in pomoči na cesti.",
     },
     title: "Naša vozila na terenu",
-    intro: "Oglejte si naša vlečna vozila, intervencije pomoči na cesti in reševanja po Zadru in Dalmaciji.",
+    intro: "Podrobnejši pogled na vleko na platformi, pomoč na cesti in reševanje vozil.",
     categories: {
       all: "Vse fotografije",
       towing: "Vleka in prevoz",
@@ -290,12 +290,12 @@ const sl: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Vlečno vozilo Surać prevaža poškodovan kombi ob obalni cesti",
+        alt: "Vlečno vozilo prevaža poškodovan kombi ob obalni cesti",
         title: "Prevoz kombija ob obali",
         location: "Zadarska obala",
       },
       fleetHighway: {
-        alt: "Rumeno vlečno vozilo Surać prevaža srebrno limuzino po avtocesti A1 ob sončnem zahodu pri mostu Maslenica",
+        alt: "Rumeno vlečno vozilo prevaža srebrno limuzino po avtocesti A1 ob sončnem zahodu pri mostu Maslenica",
         title: "Prevoz vozila po avtocesti A1",
         location: "Avtocesta A1 · Maslenica",
       },
@@ -336,8 +336,8 @@ const sl: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Rezervirajte načrtovan prevoz vozila – Surać Towing",
-      description: "Pri Surać Towing naročite načrtovan prevoz vozila: navedite vozilo, kraj prevzema, cilj in datum, mi pa se vam bomo oglasili s potrditvijo.",
+      title: "Rezervirajte načrtovan prevoz vozila – Karoca Transporti",
+      description: "Pri Karoca Transporti naročite načrtovan prevoz vozila: navedite vozilo, kraj prevzema, cilj in datum, mi pa se vam bomo oglasili s potrditvijo.",
     },
     title: "Rezervirajte načrtovan prevoz",
     intro: "Morate prepeljati vozilo, a ni nujno? Povejte nam, kaj, od kod in kdaj, mi pa se vam bomo oglasili, da potrdimo podrobnosti in ceno.",
@@ -377,7 +377,7 @@ const sl: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Naročite vleko na spletu – Surać Towing",
+      title: "Naročite vleko na spletu – Karoca Transporti",
       description: "Naročite vleko ali pomoč na cesti na spletu: povejte nam, kje je vozilo in kaj se je zgodilo, mi pa vas pokličemo, da potrdimo ceno in prihod.",
     },
     title: "Naročite vleko",
@@ -440,6 +440,8 @@ const sl: Dictionary = {
         van: "Kombi ali SUV",
         motorbike: "Motorno kolo",
         truck: "Tovornjak",
+        machinery: "Bager ali stroj",
+        boat: "Čoln",
       },
       plate: "Registrska številka",
       accidentWarning: "Če je kdo poškodovan, najprej pokličite 112.",
@@ -518,8 +520,8 @@ const sl: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Politika zasebnosti – Surać Towing",
-      description: "Kako Surać Towing obdeluje osebne podatke na tej spletni strani: kontaktni obrazec, gostovanje, statistika in vaše pravice.",
+      title: "Politika zasebnosti – Karoca Transporti",
+      description: "Kako Karoca Transporti obdeluje osebne podatke na tej spletni strani: kontaktni obrazec, gostovanje, statistika in vaše pravice.",
     },
     title: "Politika zasebnosti",
     intro: "Katere osebne podatke obdeluje ta spletna stran, zakaj in kakšne pravice imate.",

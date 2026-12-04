@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BadgeCheck, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,13 +17,12 @@ import {
 } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import towTruckPhoto from "@/public/images/tow-truck-coast.webp";
 
 /**
  * Services that end with the vehicle being carried away. Only these show the
  * call-to-delivery steps and the planned-transport booking.
  */
-const transportServices: readonly ServiceKey[] = ["towing", "recovery"];
+const transportServices: readonly ServiceKey[] = ["carTransport", "machineryTransport", "boatTransport"];
 
 interface ServicePageContentProps {
   locale: Locale;
@@ -60,12 +59,6 @@ export function ServicePageContent({
                 <MapPin aria-hidden="true" className="size-4 text-primary" />
                 {business.city}
               </li>
-              {business.hakPartner ? (
-                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                  <BadgeCheck aria-hidden="true" className="size-4 text-primary" />
-                  {hero.hakBadge}
-                </li>
-              ) : null}
             </ul>
 
             <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -96,13 +89,12 @@ export function ServicePageContent({
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-96">
             <Image
-              src={towTruckPhoto}
+              src="/karoca-logo.png"
               alt={hero.imageAlt}
               fill
               priority
-              placeholder="blur"
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover object-[75%_50%]"
+              className="object-contain"
             />
           </div>
         </div>

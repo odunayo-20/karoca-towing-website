@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const it: Dictionary = {
   meta: {
-    title: "Carro attrezzi e soccorso stradale a {city} | Surać Towing",
+    title: "Carro attrezzi e trasporti a {city} | Karoca Transporti",
     description:
-      "Carro attrezzi e soccorso stradale a {city}: traino, avviamento, cambio gomma, carburante, apertura e recupero. Partner HAK. Chiama Surać Towing.",
+      "Carro attrezzi e trasporti a {city}: auto, escavatori e macchine da lavoro, barche. Riparazione rapida di veicoli, noleggio rimorchi e servizi di gru. Sempre aperti. Chiama Karoca Transporti.",
   },
   nav: {
     gallery: "Galleria",
@@ -16,13 +16,13 @@ const it: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "Come funziona il soccorso stradale a {city} | Surać Towing",
+      title: "Come funziona il soccorso stradale a {city} | Karoca Transporti",
       description:
         "Scopri come richiedere il soccorso stradale e il traino a {city}, quali informazioni preparare, come restare al sicuro durante l’attesa e dove consultare gli aggiornamenti HAK sul traffico.",
     },
     title: "Come funziona il soccorso stradale a {city}",
     intro:
-      "Hai bisogno di assistenza stradale a {city}? Scopri cosa succede quando chiami Surać Towing, quali informazioni preparare e cosa fare mentre aspetti.",
+      "Hai bisogno di assistenza stradale a {city}? Scopri cosa succede quando chiami Karoca Transporti, quali informazioni preparare e cosa fare mentre aspetti.",
     trafficInfo: {
       title: "Controlla la viabilità in Croazia",
       text: "HAK pubblica aggiornamenti ufficiali sul traffico e sulle condizioni delle strade in Croazia. Consulta l’ultimo bollettino prima di riprendere il viaggio.",
@@ -37,40 +37,39 @@ const it: Dictionary = {
     closeLabel: "Chiudi",
   },
   hero: {
-    hakBadge: "Partner del soccorso stradale HAK",
-    title: "Carro attrezzi e soccorso stradale a {city}",
-    text: "Ti serve un carro attrezzi o assistenza stradale? Chiamaci e dicci dove sei e cosa è successo; verificheremo come aiutarti.",
+    title: "Carro attrezzi e trasporti a {city}",
+    text: "Guasto o qualcosa di pesante da spostare? Chiama, dicci dove sei e di cosa hai bisogno, e confermeremo come possiamo aiutarti.",
     callCta: "Chiama ora",
-    imageAlt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
-    photoAlt: "Carro attrezzi Surać che trasporta un SUV lungo una strada costiera",
+    imageAlt: "Logo Karoca Transporti: un carro attrezzi con pianale trasporta un'auto",
+    photoAlt: "Logo Karoca Transporti: un carro attrezzi con pianale trasporta un'auto",
   },
   services: {
     title: "Cosa facciamo",
-    intro: "Dal semplice guasto al veicolo bloccato fuori strada.",
+    intro: "Trasporto di auto, macchinari e barche, riparazione rapida, noleggio rimorchi e servizi di gru.",
     items: {
-      towing: {
-        title: "Traino del veicolo",
-        text: "Trasporto in officina o a un indirizzo a tua scelta.",
+      carTransport: {
+        title: "Trasporto auto",
+        text: "Da un guasto o un incidente all'officina, a casa tua o dove serve.",
       },
-      jumpStart: {
-        title: "Avviamento con batteria",
-        text: "Rimettiamo in moto il motore quando la batteria è scarica.",
+      machineryTransport: {
+        title: "Trasporto escavatori e macchinari",
+        text: "Attrezzature da cantiere e macchine da lavoro verso i cantieri e tra le sedi.",
       },
-      tyreChange: {
-        title: "Cambio gomma",
-        text: "Montiamo la ruota di scorta così puoi ripartire.",
+      boatTransport: {
+        title: "Trasporto barche",
+        text: "Trasporto via terra di barche e altre imbarcazioni verso un porto turistico, un'officina o un deposito.",
       },
-      fuel: {
-        title: "Consegna carburante",
-        text: "Carburante sufficiente per raggiungere il distributore più vicino.",
+      repair: {
+        title: "Assistenza rapida e riparazione veicoli",
+        text: "Riparazioni e manutenzione veloci per rimetterti in strada.",
       },
-      lockout: {
-        title: "Apertura del veicolo",
-        text: "Apriamo l’auto quando le chiavi sono rimaste dentro.",
+      trailerRental: {
+        title: "Noleggio rimorchi",
+        text: "Rimorchi a noleggio quando ti serve più capacità di carico.",
       },
-      recovery: {
-        title: "Recupero del veicolo",
-        text: "Veicoli bloccati nel fango, nella neve o fuori strada.",
+      crane: {
+        title: "Servizi di gru",
+        text: "Una gru per sollevare e spostare carichi pesanti.",
       },
     },
   },
@@ -98,55 +97,56 @@ const it: Dictionary = {
   },
   coverage: {
     title: "Dove operiamo",
-    text: "Surać Towing — {city}. Dicci dove ti trovi; verificheremo se possiamo aiutarti sul posto.",
+    text: "Karoca Transporti — {city}. Dicci dove ti trovi; verificheremo se possiamo aiutarti sul posto.",
     availabilityTitle: "Verifica la disponibilità",
     availabilityText: "Chiamaci per verificare se possiamo aiutarti in questo momento.",
   },
   cta: {
-    title: "Hai bisogno di soccorso stradale?",
-    text: "Chiamaci e mandiamo un autista.",
+    title: "Ti serve un carro attrezzi o un trasporto?",
+    text: "Chiamaci e invieremo un autista.",
   },
   servicesPage: {
     meta: {
-      title: "Servizi – Surać Towing",
+      title: "Servizi – Karoca Transporti",
       description:
-        "Traino, avviamento con batteria, cambio gomma, consegna carburante, apertura del veicolo e recupero. Scopri cosa facciamo e chiamaci.",
+        "Trasporto di auto, escavatori e macchinari, trasporto barche, riparazione rapida di veicoli, noleggio rimorchi e servizi di gru. Scopri cosa facciamo e chiamaci.",
     },
     title: "I nostri servizi",
     intro:
       "Qualunque cosa abbia fermato il tuo veicolo, chiamaci. Ecco in cosa possiamo aiutarti.",
     indexLabel: "Servizi",
     allLink: "Tutti i servizi nel dettaglio",
-    towingLinkLabel: "Scopri di più sul traino dei veicoli",
+    towingLinkLabel: "Scopri di più sul trasporto auto",
     serviceLinkLabel: "Maggiori informazioni su questo servizio",
     detailsTitle: "Cosa aspettarti",
     details: {
-      towing:
-        "Carichiamo la tua auto, il furgone o la moto e la portiamo in officina, a casa o a un altro indirizzo a tua scelta. Dicci la destinazione quando chiami.",
-      jumpStart:
-        "Se il motore non parte perché la batteria è scarica, veniamo da te e proviamo ad avviarlo sul posto. Se non riparte, possiamo trainare il veicolo.",
-      tyreChange:
-        "Montiamo la ruota di scorta a bordo strada. Se non ce l’hai o è danneggiata, portiamo il veicolo da un gommista.",
-      fuel: "Rimasto senza carburante? Portiamo abbastanza carburante per raggiungere il distributore più vicino. Dicci se il veicolo va a benzina o a gasolio.",
-      lockout:
-        "Chiavi chiuse dentro o perse? Apriamo il veicolo con cura. Potremmo chiederti di dimostrare che il veicolo è tuo.",
-      recovery:
-        "Bloccato nel fango, nella neve, in un fosso o fuori strada? Riportiamo il veicolo su un terreno solido e, se serve, lo trainiamo via.",
+      carTransport:
+        "Carichiamo la tua auto, il tuo furgone o la tua moto e la portiamo in officina, a casa o a un altro indirizzo a tua scelta. Indicaci la destinazione quando chiami.",
+      machineryTransport:
+        "Trasportiamo escavatori, attrezzature da cantiere e altre macchine da lavoro verso i cantieri e tra le sedi. Dicci di quale macchina si tratta e dove deve andare.",
+      boatTransport:
+        "Spostiamo via terra barche e altre imbarcazioni verso un porto turistico, un'officina o un deposito. Indicaci le dimensioni dell'imbarcazione e dove si trova.",
+      repair:
+        "Eseguiamo manutenzione e riparazioni rapide per farti tornare in strada il prima possibile. Chiamaci e descrivi il problema.",
+      trailerRental:
+        "Noleggiamo rimorchi quando ti serve più capacità di carico. Chiamaci per sapere cosa è disponibile e per quanto tempo.",
+      crane:
+        "Offriamo servizi di gru per sollevare e spostare carichi pesanti. Dicci cosa va sollevato e dove.",
     },
     pricing: {
       title: "Come si calcola il prezzo",
       text: "Ogni intervento è diverso, quindi il prezzo dipende dalla situazione. Chiamaci e ti diremo il prezzo per il tuo caso.",
       factors: [
         { title: "Distanza", text: "Dalla tua posizione alla destinazione." },
-        { title: "Tipo di veicolo", text: "Auto, furgone, moto o camion." },
+        { title: "Veicolo o carico", text: "Un'auto, una macchina, una barca o un altro carico." },
         { title: "Orario", text: "Quando ti serve aiuto: di giorno, di notte o in un giorno festivo." },
-        { title: "Attrezzatura", text: "Se serve un verricello o altra attrezzatura speciale." },
+        { title: "Attrezzatura", text: "Se servono una gru, un verricello o altre attrezzature speciali." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Aiuto – Surać Towing",
+      title: "Aiuto – Karoca Transporti",
       description:
         "Cosa dirci quando chiami, risposte alle domande frequenti e come contattarci a qualsiasi ora.",
     },
@@ -157,11 +157,11 @@ const it: Dictionary = {
       title: "Cosa dirci quando chiami",
       intro: "Averlo pronto ci fa risparmiare tempo.",
       items: [
-        "Dove sei: indirizzo, nome della strada, chilometro o un punto di riferimento vicino.",
-        "Il tuo veicolo: marca, modello, colore e targa.",
-        "Cosa è successo: non parte, incidente, gomma a terra, senza carburante, chiavi dentro o bloccato.",
-        "Dove portare il veicolo: in officina, a casa o a un altro indirizzo.",
-        "Un numero di telefono a cui possiamo raggiungerti.",
+        "Dove ti trovi: indirizzo, nome della strada, chilometrica o un punto di riferimento vicino.",
+        "Il tuo veicolo o carico: marca, modello, colore e targa, oppure tipo e dimensioni della macchina o della barca.",
+        "Di cosa hai bisogno: traino dopo un guasto o un incidente, trasporto di una macchina o di una barca, una riparazione, un rimorchio o una gru.",
+        "Dove deve andare: un'officina, casa tua o un altro indirizzo.",
+        "Un numero di telefono su cui possiamo raggiungerti.",
       ],
     },
     faq: {
@@ -187,17 +187,17 @@ const it: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "Chi siamo – Surać Towing",
+      title: "Chi siamo – Karoca Transporti",
       description:
-        "Chi siamo e come lavoriamo: Surać Towing, carro attrezzi e soccorso stradale.",
+        "Chi siamo e come lavoriamo: Karoca Transporti, servizio di carro attrezzi e trasporti.",
     },
     title: "Chi siamo",
-    intro: "Quando il tuo veicolo si ferma, lo rimettiamo in moto o lo portiamo dove deve andare.",
+    intro: "Quando il tuo veicolo si ferma o qualcosa di pesante deve essere spostato, lo portiamo dove serve.",
     who: {
       title: "La nostra attività",
       paragraphs: [
-        "Surać Towing è un servizio di carro attrezzi e soccorso stradale. Interveniamo per guasti, incidenti, gomme forate, serbatoi vuoti, chiavi chiuse dentro e veicoli bloccati fuori strada.",
-        "Il nostro approccio è semplice: rispondiamo alla chiamata, ti diciamo chiaramente cosa faremo e quanto costerà, e arriviamo da te.",
+        "Karoca Transporti è un servizio di carro attrezzi e trasporti. Trasportiamo auto, escavatori, macchine da lavoro e barche, ripariamo veicoli rapidamente, noleggiamo rimorchi e offriamo servizi di gru.",
+        "Il nostro approccio è semplice: rispondere alla chiamata, dirti chiaramente cosa faremo e raggiungerti.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const it: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Contatti – Surać Towing",
+      title: "Contatti – Karoca Transporti",
       description:
-        "Chiama Surać Towing o scrivici con il modulo per le domande non urgenti.",
+        "Chiama Karoca Transporti o scrivici con il modulo per le domande non urgenti.",
     },
     title: "Contatti",
     intro: "Per il soccorso stradale chiama. Per tutto il resto scrivici.",
@@ -271,11 +271,11 @@ const it: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Galleria – Surać Towing",
-      description: "Foto dei mezzi, dei trasporti e degli interventi di soccorso stradale di Surać Towing a Zara.",
+      title: "Galleria – Karoca Transporti",
+      description: "Foto di carri attrezzi, recuperi di veicoli e soccorso stradale.",
     },
     title: "I nostri mezzi al lavoro",
-    intro: "Uno sguardo ai nostri carro attrezzi, agli interventi di soccorso stradale e ai recuperi tra Zara e la Dalmazia.",
+    intro: "Uno sguardo da vicino al traino su pianale, al soccorso stradale e ai recuperi di veicoli.",
     categories: {
       all: "Tutte le foto",
       towing: "Traino e trasporto",
@@ -290,12 +290,12 @@ const it: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Carro attrezzi Surać che trasporta un furgone danneggiato lungo una strada costiera",
+        alt: "Carro attrezzi che trasporta un furgone danneggiato lungo una strada costiera",
         title: "Trasporto furgone lungo la costa",
         location: "Costa di Zara",
       },
       fleetHighway: {
-        alt: "Carro attrezzi giallo Surać che trasporta una berlina argento sull'autostrada A1 al tramonto vicino al ponte di Maslenica",
+        alt: "Carro attrezzi giallo che trasporta una berlina argento sull'autostrada A1 al tramonto vicino al ponte di Maslenica",
         title: "Trasporto veicoli sull'autostrada A1",
         location: "Autostrada A1 · Maslenica",
       },
@@ -336,8 +336,8 @@ const it: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Prenota un trasporto programmato – Surać Towing",
-      description: "Richiedi a Surać Towing un trasporto programmato del veicolo: indica veicolo, luogo di ritiro, destinazione e data, e ti ricontatteremo per confermare.",
+      title: "Prenota un trasporto programmato – Karoca Transporti",
+      description: "Richiedi a Karoca Transporti un trasporto programmato del veicolo: indica veicolo, luogo di ritiro, destinazione e data, e ti ricontatteremo per confermare.",
     },
     title: "Prenota un trasporto programmato",
     intro: "Devi spostare un veicolo ma non è un’emergenza? Dicci cosa, dove e quando: ti ricontatteremo per confermare dettagli e prezzo.",
@@ -377,7 +377,7 @@ const it: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Richiedi un carro attrezzi online – Surać Towing",
+      title: "Richiedi un carro attrezzi online – Karoca Transporti",
       description: "Richiedi il traino o il soccorso stradale online: dicci dove si trova il veicolo e cosa è successo, e ti richiamiamo per confermare prezzo e arrivo.",
     },
     title: "Richiedi un carro attrezzi",
@@ -440,6 +440,8 @@ const it: Dictionary = {
         van: "Furgone o SUV",
         motorbike: "Moto",
         truck: "Camion",
+        machinery: "Escavatore o macchinario",
+        boat: "Barca",
       },
       plate: "Targa",
       accidentWarning: "Se qualcuno è ferito, chiama prima il 112.",
@@ -518,8 +520,8 @@ const it: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Informativa sulla privacy – Surać Towing",
-      description: "Come Surać Towing tratta i dati personali su questo sito: modulo di contatto, hosting, statistiche e i tuoi diritti.",
+      title: "Informativa sulla privacy – Karoca Transporti",
+      description: "Come Karoca Transporti tratta i dati personali su questo sito: modulo di contatto, hosting, statistiche e i tuoi diritti.",
     },
     title: "Informativa sulla privacy",
     intro: "Quali dati personali tratta questo sito, perché e quali diritti hai.",

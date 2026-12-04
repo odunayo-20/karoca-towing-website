@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const cs: Dictionary = {
   meta: {
-    title: "Odtahová služba a pomoc na silnici — {city} | Surać Towing",
+    title: "Odtahová služba a přeprava – {city} | Karoca Transporti",
     description:
-      "Odtah a pomoc na silnici — {city}: odtah vozidla, startování, výměna pneumatiky, palivo, otevření a vyproštění. Partner HAK. Zavolejte Surać Towing.",
+      "Odtahy a přeprava – {city}: auta, bagry a pracovní stroje, lodě. Rychlé opravy vozidel, pronájem přívěsů a jeřábové služby. Stále otevřeno. Zavolejte Karoca Transporti.",
   },
   nav: {
     gallery: "Galerie",
@@ -16,13 +16,13 @@ const cs: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "Jak funguje silniční asistence — {city} | Surać Towing",
+      title: "Jak funguje silniční asistence — {city} | Karoca Transporti",
       description:
         "Zjistěte, jak požádat o odtah a pomoc na silnici, jaké údaje si připravit, jak zůstat v bezpečí během čekání a kde sledovat dopravní informace HAK.",
     },
     title: "Jak funguje odtah a pomoc na silnici — {city}",
     intro:
-      "Potřebujete pomoc na silnici? Podívejte se, co očekávat při telefonátu do Surać Towing, jaké údaje si připravit a co dělat během čekání.",
+      "Potřebujete pomoc na silnici? Podívejte se, co očekávat při telefonátu do Karoca Transporti, jaké údaje si připravit a co dělat během čekání.",
     trafficInfo: {
       title: "Aktuální dopravní situace v Chorvatsku",
       text: "HAK zveřejňuje oficiální dopravní informace a aktuální stav silnic v Chorvatsku. Před pokračováním v cestě si ověřte nejnovější zprávy.",
@@ -37,40 +37,39 @@ const cs: Dictionary = {
     closeLabel: "Zavřít",
   },
   hero: {
-    hakBadge: "Partner silniční pomoci HAK",
-    title: "Odtahová služba a pomoc na silnici — {city}",
-    text: "Potřebujete odtah nebo pomoc na silnici? Zavolejte, sdělte nám svou polohu a co se stalo; ověříme, jak můžeme pomoci.",
+    title: "Odtahy a přeprava – {city}",
+    text: "Porucha, nebo je třeba přepravit něco těžkého? Zavolejte, sdělte nám, kde jste a co potřebujete, a potvrdíme, jak můžeme pomoci.",
     callCta: "Zavolat hned",
-    imageAlt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
-    photoAlt: "Odtahový vůz Surać převáží SUV po pobřežní silnici",
+    imageAlt: "Logo Karoca Transporti: odtahový vůz s plošinou převáží auto",
+    photoAlt: "Logo Karoca Transporti: odtahový vůz s plošinou převáží auto",
   },
   services: {
     title: "Co děláme",
-    intro: "Od běžné poruchy po vozidlo uvízlé mimo silnici.",
+    intro: "Přeprava aut, strojů a lodí, rychlé opravy, pronájem přívěsů a jeřábové služby.",
     items: {
-      towing: {
-        title: "Odtah vozidla",
-        text: "Přeprava do servisu nebo na adresu podle vašeho výběru.",
+      carTransport: {
+        title: "Přeprava aut",
+        text: "Od poruchy nebo nehody do servisu, k vám domů nebo kamkoli je potřeba.",
       },
-      jumpStart: {
-        title: "Nastartování z baterie",
-        text: "Nastartujeme motor, když je baterie vybitá.",
+      machineryTransport: {
+        title: "Přeprava bagrů a strojů",
+        text: "Stavební technika a pracovní stroje na stavby a mezi místy.",
       },
-      tyreChange: {
-        title: "Výměna pneumatiky",
-        text: "Namontujeme rezervní kolo, abyste mohli pokračovat v jízdě.",
+      boatTransport: {
+        title: "Přeprava lodí",
+        text: "Pozemní přeprava lodí a jiných plavidel do přístavu, dílny nebo skladu.",
       },
-      fuel: {
-        title: "Dovoz paliva",
-        text: "Dovezeme dost paliva do nejbližší čerpací stanice.",
+      repair: {
+        title: "Rychlý servis a oprava vozidel",
+        text: "Rychlé opravy a servis, ať jste brzy zpátky na silnici.",
       },
-      lockout: {
-        title: "Otevření vozidla",
-        text: "Otevřeme vozidlo, když zůstaly klíče uvnitř.",
+      trailerRental: {
+        title: "Pronájem přívěsů",
+        text: "Přívěsy k pronájmu, když potřebujete větší nosnost.",
       },
-      recovery: {
-        title: "Vyproštění vozidla",
-        text: "Vozidla uvízlá v blátě, ve sněhu nebo mimo silnici.",
+      crane: {
+        title: "Jeřábové služby",
+        text: "Jeřáb pro zvedání a přesun těžkých nákladů.",
       },
     },
   },
@@ -98,55 +97,56 @@ const cs: Dictionary = {
   },
   coverage: {
     title: "Kde působíme",
-    text: "Surać Towing — {city}. Sdělte nám svou polohu; ověříme, zda vám tam můžeme pomoci.",
+    text: "Karoca Transporti — {city}. Sdělte nám svou polohu; ověříme, zda vám tam můžeme pomoci.",
     availabilityTitle: "Ověřit dostupnost",
     availabilityText: "Zavolejte a ověřte, zda vám můžeme právě teď pomoci.",
   },
   cta: {
-    title: "Potřebujete pomoc na silnici?",
-    text: "Zavolejte nám a vyšleme řidiče.",
+    title: "Potřebujete odtah nebo přepravu?",
+    text: "Zavolejte nám a pošleme řidiče.",
   },
   servicesPage: {
     meta: {
-      title: "Služby – Surać Towing",
+      title: "Služby – Karoca Transporti",
       description:
-        "Odtah, nastartování z baterie, výměna pneumatiky, dovoz paliva, otevření vozidla a vyproštění. Podívejte se, co děláme, a zavolejte nám.",
+        "Přeprava aut, bagrů a strojů, přeprava lodí, rychlé opravy vozidel, pronájem přívěsů a jeřábové služby. Podívejte se, co děláme, a zavolejte nám.",
     },
     title: "Naše služby",
     intro:
       "Ať vaše vozidlo zastavilo cokoli, zavolejte nám. S tímto vám můžeme pomoci.",
     indexLabel: "Služby",
     allLink: "Všechny služby podrobně",
-    towingLinkLabel: "Více o odtahu vozidel",
+    towingLinkLabel: "Více o přepravě aut",
     serviceLinkLabel: "Více o této službě",
     detailsTitle: "Co můžete očekávat",
     details: {
-      towing:
-        "Naložíme vaše auto, dodávku nebo motorku a odvezeme je do servisu, domů nebo na jinou adresu podle vašeho výběru. Cíl nám řekněte při telefonátu.",
-      jumpStart:
-        "Pokud motor nenaskočí kvůli vybité baterii, přijedeme za vámi a zkusíme ho nastartovat na místě. Když to nepůjde, můžeme vozidlo odtáhnout.",
-      tyreChange:
-        "Rezervní kolo namontujeme u silnice. Pokud rezervu nemáte nebo je poškozená, odvezeme vozidlo do pneuservisu.",
-      fuel: "Došlo vám palivo? Přivezeme ho dost na to, abyste dojeli k nejbližší čerpací stanici. Řekněte nám, zda vaše vozidlo jezdí na benzin, nebo naftu.",
-      lockout:
-        "Klíče zůstaly uvnitř nebo jste je ztratili? Vozidlo otevřeme opatrně. Můžeme vás požádat o doložení, že je vozidlo vaše.",
-      recovery:
-        "Uvízli jste v blátě, sněhu, příkopu nebo mimo silnici? Vytáhneme vozidlo na pevný povrch a v případě potřeby ho odtáhneme.",
+      carTransport:
+        "Naložíme vaše auto, dodávku nebo motorku a odvezeme je do servisu, k vám domů nebo na jinou adresu podle vašeho výběru. Cíl nám sdělte při zavolání.",
+      machineryTransport:
+        "Přepravujeme bagry, stavební techniku a další pracovní stroje na stavby a mezi místy. Řekněte nám, o jaký stroj jde a kam má jet.",
+      boatTransport:
+        "Převážíme lodě a jiná plavidla po souši do přístavu, dílny nebo skladu. Sdělte nám velikost plavidla a kde se nachází.",
+      repair:
+        "Provádíme rychlý servis a opravy, abyste byli co nejdříve zpátky na silnici. Zavolejte nám a popište problém.",
+      trailerRental:
+        "Pronajímáme přívěsy, když potřebujete větší nosnost. Zavolejte a zeptejte se, co je k dispozici a na jak dlouho.",
+      crane:
+        "Poskytujeme jeřábové služby pro zvedání a přesun těžkých nákladů. Řekněte nám, co je třeba zvednout a kde.",
     },
     pricing: {
       title: "Jak se určuje cena",
       text: "Každý zásah je jiný, proto cena závisí na situaci. Zavolejte nám a řekneme vám cenu pro váš případ.",
       factors: [
         { title: "Vzdálenost", text: "Z vašeho místa do cíle." },
-        { title: "Typ vozidla", text: "Osobní auto, dodávka, motorka nebo nákladní vůz." },
-        { title: "Čas", text: "Kdy pomoc potřebujete: ve dne, v noci nebo o svátku." },
-        { title: "Vybavení", text: "Zda je potřeba naviják nebo jiné speciální vybavení." },
+        { title: "Vozidlo nebo náklad", text: "Auto, stroj, loď nebo jiný náklad." },
+        { title: "Čas", text: "Kdy potřebujete pomoc: ve dne, v noci nebo o svátku." },
+        { title: "Vybavení", text: "Zda je potřeba jeřáb, naviják nebo jiné speciální vybavení." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Pomoc – Surać Towing",
+      title: "Pomoc – Karoca Transporti",
       description:
         "Co nám říct při telefonátu, odpovědi na časté otázky a jak nás zastihnout kdykoli.",
     },
@@ -157,10 +157,10 @@ const cs: Dictionary = {
       title: "Co nám říct při telefonátu",
       intro: "Když to budete mít připravené, ušetříme čas.",
       items: [
-        "Kde jste: adresa, název silnice, kilometr nebo blízký orientační bod.",
-        "Vaše vozidlo: značka, model, barva a registrační značka.",
-        "Co se stalo: nestartuje, nehoda, prázdná pneumatika, došlo palivo, zabouchnuté klíče nebo uvíznutí.",
-        "Kam má vozidlo jet: do servisu, domů nebo na jinou adresu.",
+        "Kde jste: adresa, název silnice, kilometrovník nebo blízký orientační bod.",
+        "Vaše vozidlo nebo náklad: značka, model, barva a SPZ, nebo druh a velikost stroje či lodi.",
+        "Co potřebujete: odtah po poruše nebo nehodě, přepravu stroje či lodi, opravu, přívěs nebo jeřáb.",
+        "Kam má jet: do servisu, k vám domů nebo na jinou adresu.",
         "Telefonní číslo, na kterém vás zastihneme.",
       ],
     },
@@ -187,17 +187,17 @@ const cs: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "O nás – Surać Towing",
+      title: "O nás – Karoca Transporti",
       description:
-        "Kdo jsme a jak pracujeme: Surać Towing, odtahová služba a pomoc na silnici.",
+        "Kdo jsme a jak pracujeme: Karoca Transporti, odtahová a přepravní služba.",
     },
     title: "O nás",
-    intro: "Když vaše vozidlo zastaví, rozjedeme ho, nebo ho odvezeme tam, kam potřebuje.",
+    intro: "Když se vaše vozidlo zastaví nebo je třeba přesunout něco těžkého, dovezeme to tam, kam to patří.",
     who: {
       title: "Kdo jsme",
       paragraphs: [
-        "Surać Towing je odtahová služba a pomoc na silnici. Řešíme poruchy, nehody, prázdné pneumatiky, prázdné nádrže, zabouchnuté klíče i vozidla uvízlá mimo silnici.",
-        "Náš přístup je jednoduchý: zvedneme telefon, jasně vám řekneme, co uděláme a kolik to bude stát, a přijedeme za vámi.",
+        "Karoca Transporti je odtahová a přepravní služba. Přepravujeme auta, bagry, pracovní stroje a lodě, rychle opravujeme vozidla, pronajímáme přívěsy a poskytujeme jeřábové služby.",
+        "Náš přístup je jednoduchý: zvednout telefon, jasně říct, co uděláme, a přijet k vám.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const cs: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Kontakt – Surać Towing",
+      title: "Kontakt – Karoca Transporti",
       description:
-        "Zavolejte Surać Towing nebo nám napište přes formulář pro nespěchající dotazy.",
+        "Zavolejte Karoca Transporti nebo nám napište přes formulář pro nespěchající dotazy.",
     },
     title: "Kontakt",
     intro: "Při potížích na silnici volejte. Se vším ostatním nám napište.",
@@ -271,11 +271,11 @@ const cs: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Galerie – Surać Towing",
-      description: "Fotografie odtahových vozů, vyprošťování a silniční asistence Surać Towing v okolí Zadaru.",
+      title: "Galerie – Karoca Transporti",
+      description: "Fotografie odtahových vozů, vyprošťování vozidel a pomoci na silnici.",
     },
     title: "Naše vozidla v akci",
-    intro: "Podívejte se na naše odtahové vozy, silniční asistenci a vyprošťování v Zadaru a Dalmácii.",
+    intro: "Podrobnější pohled na odtahy na plošině, pomoc na silnici a vyprošťování vozidel.",
     categories: {
       all: "Všechny fotky",
       towing: "Odtah a přeprava",
@@ -290,12 +290,12 @@ const cs: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Odtahový vůz Surać převáží poškozenou dodávku po pobřežní silnici",
+        alt: "Odtahový vůz převáží poškozenou dodávku po pobřežní silnici",
         title: "Přeprava dodávky po pobřeží",
         location: "Zadarské pobřeží",
       },
       fleetHighway: {
-        alt: "Žlutý odtahový vůz Surać převáží stříbrný sedan po dálnici A1 při západu slunce u mostu Maslenica",
+        alt: "Žlutý odtahový vůz převáží stříbrný sedan po dálnici A1 při západu slunce u mostu Maslenica",
         title: "Přeprava vozidla po dálnici A1",
         location: "Dálnice A1 · Maslenica",
       },
@@ -336,8 +336,8 @@ const cs: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Objednat plánovanou přepravu vozidla – Surać Towing",
-      description: "Objednejte u Surać Towing plánovanou přepravu vozidla: uveďte vozidlo, místo vyzvednutí, cíl a datum a my se vám ozveme s potvrzením.",
+      title: "Objednat plánovanou přepravu vozidla – Karoca Transporti",
+      description: "Objednejte u Karoca Transporti plánovanou přepravu vozidla: uveďte vozidlo, místo vyzvednutí, cíl a datum a my se vám ozveme s potvrzením.",
     },
     title: "Objednat plánovanou přepravu",
     intro: "Potřebujete převézt vozidlo, ale nespěchá to? Napište nám co, odkud a kdy a my se vám ozveme, abychom potvrdili podrobnosti a cenu.",
@@ -377,7 +377,7 @@ const cs: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Objednejte odtah online – Surać Towing",
+      title: "Objednejte odtah online – Karoca Transporti",
       description: "Objednejte odtah nebo pomoc na silnici online: napište nám, kde vozidlo je a co se stalo, a my vám zavoláme, abychom potvrdili cenu a příjezd.",
     },
     title: "Objednejte odtah",
@@ -440,6 +440,8 @@ const cs: Dictionary = {
         van: "Dodávka nebo SUV",
         motorbike: "Motocykl",
         truck: "Nákladní auto",
+        machinery: "Bagr nebo stroj",
+        boat: "Loď",
       },
       plate: "SPZ",
       accidentWarning: "Pokud je někdo zraněný, nejdřív volejte 112.",
@@ -518,8 +520,8 @@ const cs: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Zásady ochrany osobních údajů – Surać Towing",
-      description: "Jak Surać Towing zpracovává osobní údaje na tomto webu: kontaktní formulář, hosting, statistiky a vaše práva.",
+      title: "Zásady ochrany osobních údajů – Karoca Transporti",
+      description: "Jak Karoca Transporti zpracovává osobní údaje na tomto webu: kontaktní formulář, hosting, statistiky a vaše práva.",
     },
     title: "Zásady ochrany osobních údajů",
     intro: "Jaké osobní údaje tento web zpracovává, proč a jaká máte práva.",

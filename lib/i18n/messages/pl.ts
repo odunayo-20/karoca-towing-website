@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const pl: Dictionary = {
   meta: {
-    title: "Holowanie i pomoc drogowa — {city} | Surać Towing",
+    title: "Pomoc drogowa i transport – {city} | Karoca Transporti",
     description:
-      "Holowanie i pomoc drogowa — {city}: rozruch akumulatora, wymiana opony, paliwo, otwieranie i wydobywanie pojazdów. Partner HAK. Zadzwoń do Surać Towing.",
+      "Pomoc drogowa i transport – {city}: samochody, koparki i maszyny robocze oraz łodzie. Szybka naprawa pojazdów, wynajem przyczep i usługi dźwigowe. Zawsze dostępni. Zadzwoń do Karoca Transporti.",
   },
   nav: {
     gallery: "Galeria",
@@ -16,13 +16,13 @@ const pl: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "Jak działa pomoc drogowa — {city} | Surać Towing",
+      title: "Jak działa pomoc drogowa — {city} | Karoca Transporti",
       description:
         "Dowiedz się, jak zamówić holowanie i pomoc drogową, jakie informacje przygotować, jak zadbać o bezpieczeństwo podczas oczekiwania i gdzie sprawdzić komunikaty HAK.",
     },
     title: "Jak działa holowanie i pomoc drogowa — {city}",
     intro:
-      "Potrzebujesz pomocy drogowej? Sprawdź, czego się spodziewać po telefonie do Surać Towing, jakie informacje przygotować i co robić podczas oczekiwania.",
+      "Potrzebujesz pomocy drogowej? Sprawdź, czego się spodziewać po telefonie do Karoca Transporti, jakie informacje przygotować i co robić podczas oczekiwania.",
     trafficInfo: {
       title: "Sprawdź aktualną sytuację na drogach w Chorwacji",
       text: "HAK publikuje oficjalne komunikaty drogowe i informacje o warunkach na drogach w Chorwacji. Przed dalszą podróżą sprawdź najnowszy raport.",
@@ -37,40 +37,39 @@ const pl: Dictionary = {
     closeLabel: "Zamknij",
   },
   hero: {
-    hakBadge: "Partner pomocy drogowej HAK",
-    title: "Holowanie i pomoc drogowa — {city}",
-    text: "Potrzebujesz holowania lub pomocy drogowej? Zadzwoń, podaj swoją lokalizację i opisz sytuację — sprawdzimy, jak możemy pomóc.",
+    title: "Pomoc drogowa i transport – {city}",
+    text: "Awaria albo trzeba przewieźć coś ciężkiego? Zadzwoń, podaj lokalizację i czego potrzebujesz, a potwierdzimy, jak możemy pomóc.",
     callCta: "Zadzwoń teraz",
-    imageAlt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
-    photoAlt: "Laweta Surać przewożąca SUV-a nadmorską drogą",
+    imageAlt: "Logo Karoca Transporti: laweta przewozi samochód",
+    photoAlt: "Logo Karoca Transporti: laweta przewozi samochód",
   },
   services: {
     title: "Czym się zajmujemy",
-    intro: "Od zwykłej awarii po pojazd utknięty poza drogą.",
+    intro: "Transport samochodów, maszyn i łodzi, szybka naprawa, wynajem przyczep i usługi dźwigowe.",
     items: {
-      towing: {
-        title: "Holowanie pojazdu",
-        text: "Transport do warsztatu lub pod wskazany adres.",
+      carTransport: {
+        title: "Transport samochodów",
+        text: "Od awarii lub wypadku do warsztatu, domu lub dokądkolwiek trzeba.",
       },
-      jumpStart: {
-        title: "Uruchamianie na kable",
-        text: "Uruchamiamy silnik, gdy akumulator jest rozładowany.",
+      machineryTransport: {
+        title: "Transport koparek i maszyn",
+        text: "Sprzęt budowlany i maszyny robocze na place budowy i między lokalizacjami.",
       },
-      tyreChange: {
-        title: "Wymiana opony",
-        text: "Zakładamy koło zapasowe, abyś mógł jechać dalej.",
+      boatTransport: {
+        title: "Transport łodzi",
+        text: "Transport lądowy łodzi i innych jednostek do mariny, warsztatu lub magazynu.",
       },
-      fuel: {
-        title: "Dostawa paliwa",
-        text: "Dowozimy tyle paliwa, by dojechać do najbliższej stacji.",
+      repair: {
+        title: "Szybki serwis i naprawa pojazdów",
+        text: "Szybkie naprawy i serwis, byś jak najszybciej wrócił na drogę.",
       },
-      lockout: {
-        title: "Otwieranie pojazdu",
-        text: "Otwieramy samochód, gdy klucze zostały w środku.",
+      trailerRental: {
+        title: "Wynajem przyczep",
+        text: "Przyczepy do wynajęcia, gdy potrzebujesz większej ładowności.",
       },
-      recovery: {
-        title: "Wydobywanie pojazdu",
-        text: "Pojazdy utknięte w błocie, śniegu lub poza drogą.",
+      crane: {
+        title: "Usługi dźwigowe",
+        text: "Dźwig do podnoszenia i przenoszenia ciężkich ładunków.",
       },
     },
   },
@@ -98,55 +97,56 @@ const pl: Dictionary = {
   },
   coverage: {
     title: "Gdzie działamy",
-    text: "Surać Towing — {city}. Podaj nam swoją lokalizację; sprawdzimy, czy możemy tam pomóc.",
+    text: "Karoca Transporti — {city}. Podaj nam swoją lokalizację; sprawdzimy, czy możemy tam pomóc.",
     availabilityTitle: "Sprawdź dostępność",
     availabilityText: "Zadzwoń, aby potwierdzić, czy możemy pomóc w tej chwili.",
   },
   cta: {
-    title: "Potrzebujesz pomocy drogowej?",
+    title: "Potrzebujesz lawety lub transportu?",
     text: "Zadzwoń, a wyślemy kierowcę.",
   },
   servicesPage: {
     meta: {
-      title: "Usługi – Surać Towing",
+      title: "Usługi – Karoca Transporti",
       description:
-        "Holowanie, uruchamianie na kable, wymiana opony, dostawa paliwa, otwieranie pojazdu i wydobywanie. Zobacz, czym się zajmujemy, i zadzwoń.",
+        "Transport samochodów, koparek i maszyn, transport łodzi, szybka naprawa pojazdów, wynajem przyczep i usługi dźwigowe. Zobacz, czym się zajmujemy, i zadzwoń.",
     },
     title: "Nasze usługi",
     intro:
       "Cokolwiek zatrzymało Twój pojazd, zadzwoń do nas. Oto w czym możemy pomóc.",
     indexLabel: "Usługi",
     allLink: "Wszystkie usługi w szczegółach",
-    towingLinkLabel: "Więcej o holowaniu pojazdów",
+    towingLinkLabel: "Więcej o transporcie samochodów",
     serviceLinkLabel: "Więcej o tej usłudze",
     detailsTitle: "Czego się spodziewać",
     details: {
-      towing:
-        "Ładujemy Twój samochód, busa lub motocykl i zawozimy do warsztatu, do domu lub pod inny wskazany adres. Podaj nam cel, gdy zadzwonisz.",
-      jumpStart:
-        "Jeśli silnik nie odpala z powodu rozładowanego akumulatora, przyjeżdżamy i próbujemy go uruchomić na miejscu. Jeśli to nie pomoże, możemy odholować pojazd.",
-      tyreChange:
-        "Zakładamy koło zapasowe przy drodze. Jeśli nie masz zapasu lub jest uszkodzony, zawieziemy pojazd do wulkanizatora.",
-      fuel: "Skończyło się paliwo? Przywozimy tyle, by dojechać do najbliższej stacji. Powiedz nam, czy pojazd jeździ na benzynę, czy na olej napędowy.",
-      lockout:
-        "Klucze zostały w środku lub zginęły? Otwieramy pojazd ostrożnie. Możemy poprosić o potwierdzenie, że pojazd należy do Ciebie.",
-      recovery:
-        "Utknąłeś w błocie, śniegu, rowie lub poza drogą? Wyciągamy pojazd na twarde podłoże i w razie potrzeby odholowujemy.",
+      carTransport:
+        "Załadujemy Twój samochód, van lub motocykl i zawieziemy do warsztatu, do domu lub pod inny wybrany adres. Podaj cel podróży podczas rozmowy.",
+      machineryTransport:
+        "Przewozimy koparki, sprzęt budowlany i inne maszyny robocze na place budowy i między lokalizacjami. Powiedz nam, o jaką maszynę chodzi i dokąd ma jechać.",
+      boatTransport:
+        "Przewozimy łodzie i inne jednostki drogą lądową do mariny, warsztatu lub magazynu. Podaj rozmiar jednostki i miejsce, gdzie się znajduje.",
+      repair:
+        "Wykonujemy szybki serwis i naprawy, byś jak najszybciej wrócił na drogę. Zadzwoń i opisz problem.",
+      trailerRental:
+        "Wynajmujemy przyczepy, gdy potrzebujesz większej ładowności. Zadzwoń i zapytaj, co jest dostępne i na jak długo.",
+      crane:
+        "Świadczymy usługi dźwigowe do podnoszenia i przenoszenia ciężkich ładunków. Powiedz nam, co trzeba podnieść i gdzie.",
     },
     pricing: {
       title: "Jak ustalamy cenę",
       text: "Każda interwencja jest inna, więc cena zależy od sytuacji. Zadzwoń, a podamy cenę dla Twojego przypadku.",
       factors: [
         { title: "Odległość", text: "Od Twojej lokalizacji do celu." },
-        { title: "Rodzaj pojazdu", text: "Samochód osobowy, bus, motocykl lub ciężarówka." },
+        { title: "Pojazd lub ładunek", text: "Samochód, maszyna, łódź lub inny ładunek." },
         { title: "Pora", text: "Kiedy potrzebujesz pomocy: w dzień, w nocy lub w święto." },
-        { title: "Sprzęt", text: "Czy potrzebna jest wyciągarka lub inny specjalny sprzęt." },
+        { title: "Sprzęt", text: "Czy potrzebny jest dźwig, wciągarka lub inny sprzęt specjalny." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Pomoc – Surać Towing",
+      title: "Pomoc – Karoca Transporti",
       description:
         "Co nam powiedzieć, gdy dzwonisz, odpowiedzi na częste pytania i jak się z nami skontaktować o każdej porze.",
     },
@@ -157,10 +157,10 @@ const pl: Dictionary = {
       title: "Co nam powiedzieć, gdy dzwonisz",
       intro: "Przygotowanie tych informacji oszczędza czas.",
       items: [
-        "Gdzie jesteś: adres, nazwa drogi, kilometr lub pobliski punkt orientacyjny.",
-        "Twój pojazd: marka, model, kolor i numer rejestracyjny.",
-        "Co się stało: nie odpala, wypadek, przebita opona, brak paliwa, zatrzaśnięte klucze lub utknięcie.",
-        "Dokąd zawieźć pojazd: do warsztatu, do domu lub pod inny adres.",
+        "Gdzie jesteś: adres, nazwa drogi, oznaczenie kilometrowe lub pobliski punkt orientacyjny.",
+        "Twój pojazd lub ładunek: marka, model, kolor i numer rejestracyjny albo rodzaj i rozmiar maszyny lub łodzi.",
+        "Czego potrzebujesz: holowania po awarii lub wypadku, transportu maszyny lub łodzi, naprawy, przyczepy lub dźwigu.",
+        "Dokąd ma jechać: do warsztatu, do domu lub pod inny adres.",
         "Numer telefonu, pod którym możemy się z Tobą skontaktować.",
       ],
     },
@@ -187,17 +187,17 @@ const pl: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "O nas – Surać Towing",
+      title: "O nas – Karoca Transporti",
       description:
-        "Kim jesteśmy i jak pracujemy: Surać Towing, holowanie i pomoc drogowa.",
+        "Kim jesteśmy i jak pracujemy: Karoca Transporti, usługi holowania i transportu.",
     },
     title: "O nas",
-    intro: "Gdy Twój pojazd stanie, uruchomimy go albo zawieziemy tam, gdzie trzeba.",
+    intro: "Gdy Twój pojazd stanie lub trzeba przewieźć coś ciężkiego, zawieziemy to tam, gdzie trzeba.",
     who: {
       title: "Kim jesteśmy",
       paragraphs: [
-        "Surać Towing to firma zajmująca się holowaniem i pomocą drogową. Pomagamy przy awariach, wypadkach, przebitych oponach, pustych bakach, zatrzaśniętych kluczach i pojazdach, które utknęły poza drogą.",
-        "Nasze podejście jest proste: odbieramy telefon, jasno mówimy, co zrobimy i ile to będzie kosztować, i przyjeżdżamy do Ciebie.",
+        "Karoca Transporti to usługi holowania i transportu. Przewozimy samochody, koparki, maszyny robocze i łodzie, szybko naprawiamy pojazdy, wynajmujemy przyczepy i świadczymy usługi dźwigowe.",
+        "Nasze podejście jest proste: odebrać telefon, jasno powiedzieć, co zrobimy, i do Ciebie dojechać.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const pl: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Kontakt – Surać Towing",
+      title: "Kontakt – Karoca Transporti",
       description:
-        "Zadzwoń do Surać Towing lub napisz przez formularz w sprawach, które nie są pilne.",
+        "Zadzwoń do Karoca Transporti lub napisz przez formularz w sprawach, które nie są pilne.",
     },
     title: "Kontakt",
     intro: "Gdy potrzebujesz pomocy na drodze, zadzwoń. W pozostałych sprawach napisz do nas.",
@@ -271,11 +271,11 @@ const pl: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Galeria – Surać Towing",
-      description: "Zdjęcia lawet, holowania i pomocy drogowej Surać Towing w okolicach Zadaru.",
+      title: "Galeria – Karoca Transporti",
+      description: "Zdjęcia lawet, wyciągania pojazdów i pomocy drogowej.",
     },
     title: "Nasze pojazdy w akcji",
-    intro: "Zobacz nasze lawety, interwencje pomocy drogowej i wyciąganie pojazdów w Zadarze i Dalmacji.",
+    intro: "Bliższe spojrzenie na holowanie na lawecie, pomoc drogową i wyciąganie pojazdów.",
     categories: {
       all: "Wszystkie zdjęcia",
       towing: "Holowanie i transport",
@@ -290,12 +290,12 @@ const pl: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Laweta Surać przewożąca uszkodzonego busa nadmorską drogą",
+        alt: "Laweta przewożąca uszkodzonego busa nadmorską drogą",
         title: "Transport busa wzdłuż wybrzeża",
         location: "Wybrzeże Zadaru",
       },
       fleetHighway: {
-        alt: "Żółta laweta Surać przewożąca srebrnego sedana autostradą A1 o zachodzie słońca w pobliżu mostu Maslenica",
+        alt: "Żółta laweta przewożąca srebrnego sedana autostradą A1 o zachodzie słońca w pobliżu mostu Maslenica",
         title: "Transport pojazdu autostradą A1",
         location: "Autostrada A1 · Maslenica",
       },
@@ -336,8 +336,8 @@ const pl: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Zarezerwuj planowany transport pojazdu – Surać Towing",
-      description: "Zamów w Surać Towing planowany transport pojazdu: podaj pojazd, miejsce odbioru, cel i datę, a odezwiemy się z potwierdzeniem.",
+      title: "Zarezerwuj planowany transport pojazdu – Karoca Transporti",
+      description: "Zamów w Karoca Transporti planowany transport pojazdu: podaj pojazd, miejsce odbioru, cel i datę, a odezwiemy się z potwierdzeniem.",
     },
     title: "Zarezerwuj planowany transport",
     intro: "Musisz przewieźć pojazd, ale to nie jest nagła sytuacja? Napisz, co, skąd i kiedy, a odezwiemy się, aby potwierdzić szczegóły i cenę.",
@@ -377,7 +377,7 @@ const pl: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Zamów holowanie online – Surać Towing",
+      title: "Zamów holowanie online – Karoca Transporti",
       description: "Zamów holowanie lub pomoc drogową online: napisz, gdzie jest pojazd i co się stało, a oddzwonimy, aby potwierdzić cenę i przyjazd.",
     },
     title: "Zamów holowanie",
@@ -440,6 +440,8 @@ const pl: Dictionary = {
         van: "Bus lub SUV",
         motorbike: "Motocykl",
         truck: "Ciężarówka",
+        machinery: "Koparka lub maszyna",
+        boat: "Łódź",
       },
       plate: "Numer rejestracyjny",
       accidentWarning: "Jeśli ktoś jest ranny, najpierw zadzwoń pod 112.",
@@ -518,8 +520,8 @@ const pl: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Polityka prywatności – Surać Towing",
-      description: "Jak Surać Towing przetwarza dane osobowe na tej stronie: formularz kontaktowy, hosting, statystyki i Twoje prawa.",
+      title: "Polityka prywatności – Karoca Transporti",
+      description: "Jak Karoca Transporti przetwarza dane osobowe na tej stronie: formularz kontaktowy, hosting, statystyki i Twoje prawa.",
     },
     title: "Polityka prywatności",
     intro: "Jakie dane osobowe przetwarza ta strona, w jakim celu i jakie masz prawa.",

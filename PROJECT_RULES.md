@@ -1,4 +1,4 @@
-# Project Rules — Surać Towing Website
+# Project Rules — Karoca Transporti Website
 
 These rules define the engineering standards for this repository. They apply to every contributor, human or AI.
 

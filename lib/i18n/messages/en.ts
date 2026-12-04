@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 const en: Dictionary = {
   meta: {
-    title: "Towing & Roadside Assistance in {city} | Surać Towing",
+    title: "Towing & Transport in {city} | Karoca Transporti",
     description:
-      "Towing and roadside assistance in {city}: towing, jump-starts, tyre changes, fuel delivery, lockout help and recovery. HAK partner. Call Surać Towing.",
+      "Towing and transport in {city}: cars, excavators and work machinery, and boats. Quick vehicle repair, trailer rental and crane services. Always open. Call Karoca Transporti.",
   },
   nav: {
     gallery: "Gallery",
@@ -16,13 +16,13 @@ const en: Dictionary = {
   },
   howItWorksPage: {
     meta: {
-      title: "How roadside assistance works in {city} | Surać Towing",
+      title: "How roadside assistance works in {city} | Karoca Transporti",
       description:
         "Learn how to request towing and roadside assistance in {city}, what information to have ready, how to stay safe while waiting, and where to check HAK traffic updates.",
     },
     title: "How towing and roadside assistance work in {city}",
     intro:
-      "Need roadside help in {city}? See what to expect when you call Surać Towing, what details to prepare, and what to do while you wait.",
+      "Need roadside help in {city}? See what to expect when you call Karoca Transporti, what details to prepare, and what to do while you wait.",
     trafficInfo: {
       title: "Check current road conditions in Croatia",
       text: "HAK publishes official traffic updates and road conditions across Croatia. Check the latest report before continuing your journey.",
@@ -37,40 +37,39 @@ const en: Dictionary = {
     closeLabel: "Close",
   },
   hero: {
-    hakBadge: "HAK roadside assistance partner",
-    title: "Towing and roadside assistance in {city}",
-    text: "Need a tow or roadside help? Call with your location and what happened, and we will confirm how we can help.",
+    title: "Towing and transport in {city}",
+    text: "Broken down, or need something heavy moved? Call with your location and what you need, and we will confirm how we can help.",
     callCta: "Call now",
-    imageAlt: "Surać tow truck carrying a damaged van along a coastal road",
-    photoAlt: "Surać tow truck carrying an SUV along a coastal road",
+    imageAlt: "Karoca Transporti logo: a flatbed tow truck carrying a car",
+    photoAlt: "Karoca Transporti logo: a flatbed tow truck carrying a car",
   },
   services: {
     title: "What we do",
-    intro: "From a simple breakdown to a vehicle stuck off the road.",
+    intro: "Transport of cars, machinery and boats, quick repair, trailer rental and crane work.",
     items: {
-      towing: {
-        title: "Vehicle towing",
-        text: "Transport to a garage or an address you choose.",
+      carTransport: {
+        title: "Car transport",
+        text: "From a breakdown or accident to a workshop, your home or wherever it needs to go.",
       },
-      jumpStart: {
-        title: "Battery jump-start",
-        text: "We restart your engine when the battery is flat.",
+      machineryTransport: {
+        title: "Excavator and machinery transport",
+        text: "Construction equipment and work machinery moved to job sites and between locations.",
       },
-      tyreChange: {
-        title: "Tyre change",
-        text: "We fit your spare so you can drive on.",
+      boatTransport: {
+        title: "Boat transport",
+        text: "Overland transport of boats and other vessels to a marina, workshop or storage.",
       },
-      fuel: {
-        title: "Fuel delivery",
-        text: "Enough fuel to reach the nearest station.",
+      repair: {
+        title: "Quick service and vehicle repair",
+        text: "Fast repairs and servicing to get you back on the road.",
       },
-      lockout: {
-        title: "Lockout help",
-        text: "We open the vehicle when the keys are inside.",
+      trailerRental: {
+        title: "Trailer rental",
+        text: "Trailers to rent when you need extra carrying capacity.",
       },
-      recovery: {
-        title: "Vehicle recovery",
-        text: "Vehicles stuck in mud, snow or off the road.",
+      crane: {
+        title: "Crane services",
+        text: "A crane for lifting and moving heavy loads.",
       },
     },
   },
@@ -98,55 +97,56 @@ const en: Dictionary = {
   },
   coverage: {
     title: "Where we work",
-    text: "Surać Towing — {city}. Call and tell us your location; we will confirm whether we can assist there.",
+    text: "Karoca Transporti — {city}. Call and tell us your location; we will confirm whether we can assist there.",
     availabilityTitle: "Check availability",
     availabilityText: "Call to confirm whether we can assist right now.",
   },
   cta: {
-    title: "Need roadside help?",
+    title: "Need a tow or a transport?",
     text: "Call us and we will send a driver.",
   },
   servicesPage: {
     meta: {
-      title: "Services – Surać Towing",
+      title: "Services – Karoca Transporti",
       description:
-        "Towing, battery jump-start, tyre change, fuel delivery, lockout help and vehicle recovery. See what we do and call us.",
+        "Car, excavator and machinery transport, boat transport, quick vehicle repair, trailer rental and crane services. See what we do and call us.",
     },
     title: "Our services",
     intro:
       "Whatever stopped your vehicle, call us. Here is what we can help with.",
     indexLabel: "Services",
     allLink: "All services in detail",
-    towingLinkLabel: "More about vehicle towing",
+    towingLinkLabel: "More about car transport",
     serviceLinkLabel: "More about this service",
     detailsTitle: "What to expect",
     details: {
-      towing:
-        "We load your car, van or motorbike and take it to a garage, your home or another address you choose. Tell us the destination when you call.",
-      jumpStart:
-        "If your engine won’t start because the battery is flat, we come to you and try to start it on the spot. If it still won’t start, we can tow the vehicle.",
-      tyreChange:
-        "We fit your spare wheel at the roadside. If you have no spare or it is damaged, we can take the vehicle to a tyre shop.",
-      fuel: "Ran out of fuel? We bring enough to get you to the nearest station. Tell us whether your vehicle runs on petrol or diesel.",
-      lockout:
-        "Keys locked inside or lost? We open the vehicle with care. We may ask you to show that the vehicle is yours.",
-      recovery:
-        "Stuck in mud, snow, a ditch or off the road? We pull the vehicle back onto solid ground and, if needed, tow it away.",
+      carTransport:
+        "We load your car, van or motorbike and take it to a workshop, your home or another address you choose. Tell us the destination when you call.",
+      machineryTransport:
+        "We transport excavators, construction equipment and other work machinery to job sites and between locations. Tell us which machine it is and where it needs to go.",
+      boatTransport:
+        "We move boats and other vessels overland to a marina, a workshop or storage. Tell us the size of the vessel and where it is.",
+      repair:
+        "We carry out quick servicing and repairs so you are back on the road as soon as possible. Call us and describe the problem.",
+      trailerRental:
+        "We rent out trailers when you need extra carrying capacity. Call us to ask what is available and for how long.",
+      crane:
+        "We provide crane services for lifting and moving heavy loads. Tell us what needs lifting and where.",
     },
     pricing: {
       title: "How the price is set",
       text: "Every job is different, so the price depends on the situation. Call us and we will tell you the price for your case.",
       factors: [
         { title: "Distance", text: "From your location to the destination." },
-        { title: "Vehicle type", text: "Car, van, motorbike or truck." },
+        { title: "Vehicle or load", text: "A car, a machine, a boat or another load." },
         { title: "Time", text: "When you need help: day, night or a holiday." },
-        { title: "Equipment", text: "Whether a winch or other special equipment is needed." },
+        { title: "Equipment", text: "Whether a crane, winch or other special equipment is needed." },
       ],
     },
   },
   helpPage: {
     meta: {
-      title: "Help – Surać Towing",
+      title: "Help – Karoca Transporti",
       description:
         "What to tell us when you call, answers to common questions, and how to reach us any time.",
     },
@@ -158,9 +158,9 @@ const en: Dictionary = {
       intro: "Having this ready saves time.",
       items: [
         "Where you are: address, road name, kilometre marker or a nearby landmark.",
-        "Your vehicle: make, model, colour and number plate.",
-        "What happened: won’t start, accident, flat tyre, out of fuel, locked out or stuck.",
-        "Where the vehicle should go: a garage, your home or another address.",
+        "Your vehicle or load: make, model, colour and number plate, or the type and size of the machine or boat.",
+        "What you need: a tow after a breakdown or accident, transport of a machine or boat, a repair, a trailer or a crane.",
+        "Where it should go: a workshop, your home or another address.",
         "A phone number we can reach you on.",
       ],
     },
@@ -187,17 +187,17 @@ const en: Dictionary = {
   },
   aboutPage: {
     meta: {
-      title: "About us – Surać Towing",
+      title: "About us – Karoca Transporti",
       description:
-        "Who we are and how we work at Surać Towing, a towing and roadside help service.",
+        "Who we are and how we work at Karoca Transporti, a towing and transport service.",
     },
     title: "About us",
-    intro: "When your vehicle stops, we get it moving again or take it where it needs to go.",
+    intro: "When your vehicle stops or something heavy has to move, we take it where it needs to go.",
     who: {
       title: "Who we are",
       paragraphs: [
-        "Surać Towing is a towing and roadside help service. We handle breakdowns, accidents, flat tyres, empty tanks, lockouts and vehicles stuck off the road.",
-        "Our approach is simple: answer the call, tell you clearly what we will do and what it will cost, and get to you.",
+        "Karoca Transporti is a towing and transport service. We move cars, excavators and work machinery and boats, repair vehicles quickly, rent out trailers and provide crane services.",
+        "Our approach is simple: answer the call, tell you clearly what we will do, and get to you.",
       ],
     },
     principles: {
@@ -226,9 +226,9 @@ const en: Dictionary = {
   },
   contactPage: {
     meta: {
-      title: "Contact – Surać Towing",
+      title: "Contact – Karoca Transporti",
       description:
-        "Call Surać Towing, or write to us using the form for non-urgent questions.",
+        "Call Karoca Transporti, or write to us using the form for non-urgent questions.",
     },
     title: "Contact",
     intro: "For help on the road, call. For anything else, write to us.",
@@ -271,11 +271,11 @@ const en: Dictionary = {
   },
   gallery: {
     meta: {
-      title: "Gallery – Surać Towing",
-      description: "Photos of Surać Towing’s trucks, recovery operations, and roadside assistance around Zadar.",
+      title: "Gallery – Karoca Transporti",
+      description: "Photos of tow trucks, vehicle recoveries and roadside assistance.",
     },
     title: "Our trucks at work",
-    intro: "A closer look at our flatbed fleet, roadside assistance, and vehicle recoveries across Zadar and Dalmatia.",
+    intro: "A closer look at flatbed towing, roadside assistance and vehicle recoveries.",
     categories: {
       all: "All photos",
       towing: "Towing & Transport",
@@ -290,17 +290,17 @@ const en: Dictionary = {
     },
     photos: {
       truckCoast: {
-        alt: "Surać tow truck carrying a damaged van along a coastal road",
+        alt: "Tow truck carrying a damaged van along a coastal road",
         title: "Coastal van transport",
         location: "Zadar Coast",
       },
       fleetHighway: {
-        alt: "Yellow Surać flatbed tow truck transporting a silver sedan on the A1 highway at sunset near Maslenica bridge",
+        alt: "Yellow flatbed tow truck transporting a silver sedan on the A1 highway at sunset near Maslenica bridge",
         title: "A1 highway vehicle transport",
         location: "A1 Dalmatina · Maslenica",
       },
       nightRecovery: {
-        alt: "Surać flatbed tow truck with amber beacons winching a car onto the tilted bed at night on a coastal road",
+        alt: "Flatbed tow truck with amber beacons winching a car onto the tilted bed at night on a coastal road",
         title: "Nighttime coastal recovery",
         location: "D8 Coastal Road",
       },
@@ -336,8 +336,8 @@ const en: Dictionary = {
   },
   bookingPage: {
     meta: {
-      title: "Book a planned vehicle transport – Surać Towing",
-      description: "Request a planned vehicle transport from Surać Towing: tell us the vehicle, pickup, destination and date, and we will get back to you to confirm.",
+      title: "Book a planned vehicle transport – Karoca Transporti",
+      description: "Request a planned vehicle transport from Karoca Transporti: tell us the vehicle, pickup, destination and date, and we will get back to you to confirm.",
     },
     title: "Book a planned transport",
     intro: "Moving a vehicle that isn’t an emergency? Tell us what, where and when, and we will get back to you to confirm the details and price.",
@@ -377,7 +377,7 @@ const en: Dictionary = {
   },
   requestPage: {
     meta: {
-      title: "Request a tow online – Surać Towing",
+      title: "Request a tow online – Karoca Transporti",
       description: "Request towing or roadside help online: tell us where the vehicle is and what happened, and we call you back to confirm the price and arrival.",
     },
     title: "Request a tow",
@@ -440,6 +440,8 @@ const en: Dictionary = {
         van: "Van or SUV",
         motorbike: "Motorbike",
         truck: "Truck",
+        machinery: "Excavator or machinery",
+        boat: "Boat",
       },
       plate: "Plate number",
       accidentWarning: "If anyone is hurt, call 112 first.",
@@ -518,8 +520,8 @@ const en: Dictionary = {
   },
   privacyPage: {
     meta: {
-      title: "Privacy policy – Surać Towing",
-      description: "How Surać Towing handles personal data on this website: contact form, hosting, statistics and your rights.",
+      title: "Privacy policy – Karoca Transporti",
+      description: "How Karoca Transporti handles personal data on this website: contact form, hosting, statistics and your rights.",
     },
     title: "Privacy policy",
     intro: "What personal data this website processes, why, and what rights you have.",

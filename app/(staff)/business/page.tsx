@@ -39,7 +39,7 @@ export default function BusinessLandingPage() {
       <header className="bg-ink text-ink-foreground">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <Link href={`/${defaultLocale}`} className="shrink-0 rounded-md">
-            <Image src="/logo.png" alt={business.name} width={2172} height={724} priority sizes="132px" className="h-10 w-auto" />
+            <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} priority sizes="132px" className="h-10 w-auto" />
           </Link>
           <Link href="/sign-in" className={`${buttonVariants({ variant: "inverse", size: "touch" })} ms-auto`}>
             Business sign in
@@ -91,7 +91,7 @@ export default function BusinessLandingPage() {
       </main>
 
       <footer className="border-t border-border px-4 py-6 text-center text-sm text-muted-foreground">
-        {business.name} · {business.legal.name}
+        {business.legal ? `${business.name} · ${business.legal.name}` : business.name}
       </footer>
     </div>
   );

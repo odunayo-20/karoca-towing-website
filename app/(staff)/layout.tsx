@@ -22,7 +22,7 @@ const plexCondensed = IBM_Plex_Sans_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Surać Towing", template: "%s · Surać Towing" },
+  title: { default: "Karoca Transporti", template: "%s · Karoca Transporti" },
   // Staff and customer areas stay out of search results.
   robots: { index: false, follow: false },
 };

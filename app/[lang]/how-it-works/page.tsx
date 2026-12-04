@@ -68,7 +68,7 @@ export default async function HowItWorksPage({
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
             <Link
-              href={`/${lang}/services/towing`}
+              href={`/${lang}/services/car-transport`}
               className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {dictionary.servicesPage.towingLinkLabel}

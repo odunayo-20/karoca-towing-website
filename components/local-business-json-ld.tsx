@@ -21,15 +21,21 @@ export function LocalBusinessJsonLd({ locale, dictionary }: LocalBusinessJsonLdP
     "@type": "AutomotiveBusiness",
     "@id": absolute("/#business"),
     name: business.name,
-    legalName: business.legal.name,
-    taxID: business.legal.oib,
-    ...(business.legal.vatRegistered ? { vatID: `HR${business.legal.oib}` } : {}),
-    foundingDate: business.legal.registeredOn,
+    ...(business.legal
+      ? {
+          legalName: business.legal.name,
+          taxID: business.legal.oib,
+          ...(business.legal.vatRegistered
+            ? { vatID: `HR${business.legal.oib}` }
+            : {}),
+          foundingDate: business.legal.registeredOn,
+        }
+      : {}),
     url: absolute(`/${locale}`),
     description: dictionary.meta.description.replace("{city}", business.city),
     telephone: business.phone.href.replace("tel:", ""),
-    logo: absolute("/logo.png"),
-    image: absolute("/images/tow-truck-coast.webp"),
+    logo: absolute("/karoca-logo.png"),
+    image: absolute("/karoca-logo.png"),
     address: {
       "@type": "PostalAddress",
       ...(address

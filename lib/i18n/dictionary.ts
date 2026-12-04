@@ -47,7 +47,6 @@ export interface Dictionary {
     closeLabel: string;
   };
   hero: {
-    hakBadge: string;
     title: string;
     text: string;
     callCta: string;

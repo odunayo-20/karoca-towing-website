@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plex-sans);
-  --font-heading: var(--font-plex-condensed);
+  --font-heading: var(--font-barlow-condensed);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
@@ -53,12 +53,12 @@
 }
 
 :root {
-  /* Brand: graphite and amber, taken from the Surać logo. */
-  --ink: oklch(0.19 0.012 260);
+  /* Brand: near-black and orange, taken from the Karoca Transporti logo. */
+  --ink: #02040a;
   --ink-foreground: oklch(0.985 0 0);
   --ink-muted: oklch(0.8 0.012 260);
-  --ink-raised: oklch(0.25 0.015 260);
-  --amber-soft: oklch(0.96 0.06 90);
+  --ink-raised: #14171f;
+  --amber-soft: oklch(0.96 0.05 70);
 
   --background: oklch(1 0 0);
   --foreground: var(--ink);
@@ -66,7 +66,7 @@
   --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--ink);
-  --primary: oklch(0.82 0.17 80);
+  --primary: #ff9a1f;
   --primary-foreground: var(--ink);
   --secondary: oklch(0.97 0.003 260);
   --secondary-foreground: var(--ink);
@@ -146,6 +146,11 @@
 }
 
 @layer components {
+  /* The public site's headings echo the logo's capitals; the staff areas keep sentence case. */
+  .public-site :is(h1, h2, h3) {
+    text-transform: uppercase;
+  }
+
   /* Keeps fixed bottom bars clear of the iPhone home indicator. */
   .pb-safe-bottom {
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -169,7 +174,7 @@
     }
   }
 
-  /* Road-marking stripe: amber and graphite, echoing the logo's hazard bar. */
+  /* Road-marking stripe: orange and black, echoing the logo's road stripes. */
   .hazard-stripe {
     background-image: repeating-linear-gradient(
       -45deg,

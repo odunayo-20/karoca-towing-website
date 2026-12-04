@@ -1,6 +1,6 @@
-# Surać Towing
+# Karoca Transporti
 
-Website and operations system for Surać Towing, a towing and roadside assistance business in Zadar, Croatia.
+Website and operations system for Karoca Transporti, a towing and transport business in Rijeka, Croatia: cars, excavators and work machinery, boats, quick vehicle repair, trailer rental and crane services.
 
 It has three parts that share one database:
 
@@ -62,7 +62,7 @@ Put these in `.env.local` for local work and in the host's environment variables
 | `DATABASE_URL` | yes | Neon connection string (pooled). |
 | `DATABASE_URL_UNPOOLED` | for migrations | Direct connection used by `npm run db:migrate`. Falls back to `DATABASE_URL`. |
 | `RESEND_API_KEY` | for email | Sends every email. |
-| `CONTACT_FROM_EMAIL` | for email | Sender, for example `Surać Towing <requests@yourdomain.hr>`. Must be on a domain verified in Resend. |
+| `CONTACT_FROM_EMAIL` | for email | Sender, for example `Karoca Transporti <requests@yourdomain.hr>`. Must be on a domain verified in Resend. |
 | `CONTACT_TO_EMAIL` | for email | Inbox for new-request alerts, contact messages and demo requests. |
 | `NEXT_PUBLIC_SITE_URL` | live site | The real address. Used in email links, canonical URLs and the sitemap. |
 

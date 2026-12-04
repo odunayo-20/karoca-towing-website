@@ -140,7 +140,7 @@ async function Sidebar({ user, page }: { user: SessionUser; page: ConsolePage })
   return (
     <div className="flex h-full flex-col gap-6 text-ink-foreground">
       <Link href="/admin" className="shrink-0 self-start rounded-md px-1">
-        <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="132px" className="h-9 w-auto" />
+        <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="132px" className="h-9 w-auto" />
       </Link>
       <Navigation user={user} page={page} />
       <div className="mt-auto">

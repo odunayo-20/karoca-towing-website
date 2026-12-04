@@ -126,7 +126,7 @@ export function ConsoleSkeleton({ layout = "table" }: { layout?: SkeletonLayout 
       <span className="sr-only">{t.shell.loading}</span>
       <aside aria-hidden="true" className="fixed inset-y-0 start-0 z-40 hidden w-60 bg-ink p-4 lg:block">
         <div className="flex h-full flex-col gap-6">
-          <Image src="/logo.png" alt="" width={2172} height={724} sizes="132px" className="h-9 w-auto self-start px-1" priority />
+          <Image src="/karoca-logo.png" alt="" width={1200} height={600} sizes="132px" className="h-9 w-auto self-start px-1" priority />
           <div className="flex flex-col gap-2">
             {Array.from({ length: 7 }, (_, index) => (
               <Skeleton key={index} className={cn(block, "h-9 w-full bg-ink-foreground/10")} />

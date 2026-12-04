@@ -38,7 +38,7 @@ describe("notifyCustomer", () => {
     expect(message.subject).toContain("Driver on the way");
     expect(message.subject).toContain("#1007");
     expect(message.text).toContain(`/en/request/${job.id}`);
-    expect(message.text).toContain("+385 91 221 2599");
+    expect(message.text).toContain("+385 91 115 5566");
 
     sendCustomerEmail.mockClear();
     await notifyCustomer({ ...job, locale: "hr" });

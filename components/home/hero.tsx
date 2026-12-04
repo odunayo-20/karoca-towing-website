@@ -1,4 +1,4 @@
-import { BadgeCheck, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 
 import { CallButton } from "@/components/call-button";
@@ -7,7 +7,6 @@ import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
 import { business } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
-import truckPhoto from "@/public/images/hero-tow-truck.webp";
 
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { hero } = dictionary;
@@ -18,18 +17,16 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
   return (
     <section className="bg-ink text-ink-foreground">
       <div className="relative flex min-h-[80svh] flex-col justify-center">
-        {/* Phones and tablets: the photo's own 16:9 shape above the headline, so nothing is cropped.
-            Desktop: the right half, edge to edge. */}
+        {/* Phones and tablets: the logo above the headline. Desktop: the right half, edge to edge.
+            There is no photo of Karoca's own fleet yet, so the logo artwork fills this space. */}
         <div className="relative aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
           <Image
-            src={truckPhoto}
+            src="/karoca-logo.png"
             alt={hero.photoAlt}
             fill
             priority
-            placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 100vw"
-            // Favours the right side so the plate and the trailer stay in frame on the narrow desktop crop.
-            className="object-cover object-[80%_50%]"
+            className="object-contain"
           />
         </div>
 
@@ -40,15 +37,6 @@ export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dicti
                 <MapPin aria-hidden="true" className="size-4 text-primary" />
                 {business.city}
               </li>
-              {business.hakPartner ? (
-                <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                  <BadgeCheck
-                    aria-hidden="true"
-                    className="size-4 text-primary"
-                  />
-                  {hero.hakBadge}
-                </li>
-              ) : null}
             </ul>
 
             <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl">

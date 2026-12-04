@@ -36,7 +36,7 @@ function SidebarContent({ user, page }: { user: SessionUser; page: PortalPage })
   return (
     <div className="flex h-full flex-col gap-6 text-ink-foreground">
       <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="shrink-0 self-start rounded-md">
-        <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="140px" className="h-10 w-auto" />
+        <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="140px" className="h-10 w-auto" />
       </Link>
 
       <nav aria-label="Main">
@@ -101,7 +101,7 @@ export function PortalShell({
 
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink px-4 lg:hidden print:hidden">
         <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="rounded-md">
-          <Image src="/logo.png" alt={business.name} width={2172} height={724} sizes="120px" className="h-9 w-auto" />
+          <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="120px" className="h-9 w-auto" />
         </Link>
         <PortalMobileMenu>
           <SidebarContent user={user} page={page} />

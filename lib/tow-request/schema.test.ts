@@ -4,7 +4,7 @@ import { towRequestSchema } from "./schema";
 
 const valid = {
   idempotencyKey: "3f1c1f4a-0000-4000-8000-000000000001",
-  pickup: { address: "Obala kneza Branimira 1, Zadar", position: { lat: 44.11, lng: 15.23 }, note: "" },
+  pickup: { address: "Korzo 1, Rijeka", position: { lat: 45.33, lng: 14.44 }, note: "" },
   details: { situation: "flatTyre", vehicle: "car", plate: "" },
   destination: { kind: "advise", address: "", position: null },
   contact: { name: "Ana", phone: "+385 91 000 0000", email: "", payment: "cash", notes: "" },
@@ -29,7 +29,7 @@ describe("towRequestSchema", () => {
 
   it("needs a situation and a vehicle", () => {
     expect(errorFor((r) => ((r.details as { situation: string }).situation = ""))).toBe("situationRequired");
-    expect(errorFor((r) => ((r.details as { vehicle: string }).vehicle = "boat"))).toBe("vehicleRequired");
+    expect(errorFor((r) => ((r.details as { vehicle: string }).vehicle = "bicycle"))).toBe("vehicleRequired");
   });
 
   it("needs a destination address only when the customer chose one", () => {
@@ -37,7 +37,7 @@ describe("towRequestSchema", () => {
     expect(
       errorFor((r) => {
         (r.destination as { kind: string }).kind = "address";
-        r.destination.address = "Autoservis, Zadar";
+        r.destination.address = "Autoservis, Rijeka";
       }),
     ).toBeNull();
   });

@@ -14,7 +14,7 @@ export interface VatBreakdown {
  */
 export function vatBreakdown(totalCents: number): VatBreakdown | null {
   const setup = business.invoiceVat;
-  if (!business.legal.vatRegistered || !setup) return null;
+  if (!business.legal?.vatRegistered || !setup) return null;
   const { ratePercent, pricesIncludeVat } = setup;
   if (pricesIncludeVat) {
     const net = Math.round(totalCents / (1 + ratePercent / 100));
@@ -25,4 +25,4 @@ export function vatBreakdown(totalCents: number): VatBreakdown | null {
 }
 
 /** True when invoices need a VAT breakdown but none can be produced yet. */
-export const vatSetupMissing = () => business.legal.vatRegistered && !business.invoiceVat;
+export const vatSetupMissing = () => business.legal?.vatRegistered === true && !business.invoiceVat;

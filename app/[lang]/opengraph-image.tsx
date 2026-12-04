@@ -25,7 +25,7 @@ export default async function OpengraphImage({
 }) {
   const { lang } = await params;
   const { hero } = await getDictionary(isLocale(lang) ? lang : defaultLocale);
-  const logo = await readFile(join(process.cwd(), "public/logo.png"));
+  const logo = await readFile(join(process.cwd(), "public/karoca-logo.png"));
 
   return new ImageResponse(
     (
@@ -43,30 +43,28 @@ export default async function OpengraphImage({
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            gap: 28,
-            padding: "56px 72px 0",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 24,
+            padding: "0 72px",
+            flex: 1,
           }}
         >
+          <div style={{ display: "flex", flexDirection: "column", gap: 28, maxWidth: 600 }}>
+            <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.08 }}>
+              {hero.title.replace("{city}", business.city)}
+            </div>
+            <div style={{ fontSize: 52, fontWeight: 700, color: brandColors.primary }}>
+              {business.phone.display}
+            </div>
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- image generation needs a plain img */}
           <img
             src={`data:image/png;base64,${logo.toString("base64")}`}
-            width={420}
-            height={140}
+            width={480}
+            height={240}
             alt=""
           />
-          <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
-            {hero.title.replace("{city}", business.city)}
-          </div>
-          <div
-            style={{
-              fontSize: 48,
-              fontWeight: 700,
-              color: brandColors.primary,
-            }}
-          >
-            {business.phone.display}
-          </div>
         </div>
         <div style={{ height: 20, background: brandColors.primary }} />
       </div>

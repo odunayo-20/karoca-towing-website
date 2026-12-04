@@ -10,7 +10,7 @@ export const situations = [
 
 export type Situation = (typeof situations)[number];
 
-export const vehicleTypes = ["car", "van", "motorbike", "truck"] as const;
+export const vehicleTypes = ["car", "van", "motorbike", "truck", "machinery", "boat"] as const;
 
 export type VehicleType = (typeof vehicleTypes)[number];
 
