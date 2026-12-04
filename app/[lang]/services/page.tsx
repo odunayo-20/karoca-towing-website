@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CtaSection } from "@/components/home/cta-section";
-import { PageIntro } from "@/components/page-intro";
 import { PricingFactors } from "@/components/services/pricing-factors";
 import { ServiceDetailList } from "@/components/services/service-detail-list";
+import { ServicesHero } from "@/components/services/services-hero";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { pageMetadata } from "@/lib/seo";
@@ -30,11 +30,7 @@ export default async function ServicesPage({
 
   return (
     <>
-      <PageIntro
-        title={dictionary.servicesPage.title}
-        intro={dictionary.servicesPage.intro}
-        callLabel={dictionary.hero.callCta}
-      />
+      <ServicesHero dictionary={dictionary} />
       <ServiceDetailList locale={lang} dictionary={dictionary} />
       <PricingFactors dictionary={dictionary} />
       <CtaSection dictionary={dictionary} />
