@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { CallButton } from "@/components/call-button";
-import { business } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -31,7 +30,10 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
           <BrandLogo className="h-14 sm:h-16" />
         </Link>
 
-        <DesktopNav links={links} label={header.mainNavLabel} />
+        {/* The current page comes from the URL, which is only known per request. */}
+        <Suspense fallback={<span aria-hidden="true" className="hidden h-11 xl:block" />}>
+          <DesktopNav links={links} label={header.mainNavLabel} />
+        </Suspense>
 
         <div className="flex items-center justify-self-end gap-2">
           <div className="hidden xl:block">
@@ -43,16 +45,18 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
             {header.call}
           </CallButton>
           <div className="xl:hidden">
-            <MobileNav
-              locale={locale}
-              links={links}
-              labels={{
-                menu: header.menuLabel,
-                close: header.closeLabel,
-                mainNav: header.mainNavLabel,
-                languages: footer.languages,
-              }}
-            />
+            <Suspense fallback={<span aria-hidden="true" className="inline-block h-11 w-11 sm:w-28" />}>
+              <MobileNav
+                locale={locale}
+                links={links}
+                labels={{
+                  menu: header.menuLabel,
+                  close: header.closeLabel,
+                  mainNav: header.mainNavLabel,
+                  languages: footer.languages,
+                }}
+              />
+            </Suspense>
           </div>
         </div>
       </div>
