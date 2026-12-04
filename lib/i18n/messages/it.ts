@@ -41,7 +41,17 @@ const it: Dictionary = {
     text: "Guasto o qualcosa di pesante da spostare? Chiama, dicci dove sei e di cosa hai bisogno, e confermeremo come possiamo aiutarti.",
     callCta: "Chiama ora",
     imageAlt: "Logo Karoca Transporti: un carro attrezzi con pianale trasporta un'auto",
-    photoAlt: "Logo Karoca Transporti: un carro attrezzi con pianale trasporta un'auto",
+    slideshow: {
+      label: "Foto del nostro lavoro",
+      pause: "Metti in pausa la presentazione",
+      play: "Avvia la presentazione",
+      goTo: "Mostra la foto {number}",
+      alts: {
+        seafront: "Un carro attrezzi con pianale carica un'auto accanto a un porto",
+        recovery: "Un carro attrezzi e due operatori recuperano un'auto su una strada costiera",
+        battery: "Un tecnico avvia la batteria di un'auto accanto a un carro attrezzi parcheggiato",
+      },
+    },
   },
   services: {
     title: "Cosa facciamo",

@@ -1,82 +1,85 @@
-import { MapPin } from "lucide-react";
-import Image from "next/image";
+import { Clock, Construction, MapPin } from "lucide-react";
+import Link from "next/link";
 
 import { CallButton } from "@/components/call-button";
-import { HeroRequestCard } from "@/components/home/hero-request-card";
-import { principleIcons, visiblePrincipleKeys } from "@/components/principles";
+import { HeroSlideshow } from "@/components/home/hero-slideshow";
+import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
+import { heroSlideSources } from "@/lib/hero-slides";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
 export function Hero({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
-  const { hero } = dictionary;
-  const principles = dictionary.aboutPage.principles.items;
-  const title = hero.title.replace("{city}", business.city);
-  const text = hero.text.replace("{city}", business.city);
+  const { hero, nav, gallery } = dictionary;
+  const slides = heroSlideSources.map(({ id, image, alt }) => ({
+    id,
+    image,
+    alt: hero.slideshow.alts[alt],
+  }));
+
+  // The city goes on its own line in the brand colour: "Towing and transport in" / "Rijeka".
+  const [before, after = ""] = hero.title.split("{city}");
+  const facts = [
+    { icon: MapPin, text: business.city },
+    ...(business.openAllHours
+      ? [{ icon: Clock, text: dictionary.aboutPage.principles.items.available.title }]
+      : []),
+    { icon: Construction, text: dictionary.services.items.machineryTransport.title },
+  ];
 
   return (
-    <section className="bg-ink text-ink-foreground">
-      <div className="relative flex min-h-[80svh] flex-col justify-center">
-        {/* Phones and tablets: the logo above the headline. Desktop: the right half, edge to edge.
-            There is no photo of Karoca's own fleet yet, so the logo artwork fills this space. */}
-        <div className="relative aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
-          <Image
-            src="/karoca-logo.png"
-            alt={hero.photoAlt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-contain"
-          />
-        </div>
+    <section className="relative isolate flex min-h-[34rem] bg-ink text-ink-foreground lg:min-h-[40rem]">
+      <HeroSlideshow
+        slides={slides}
+        labels={{
+          ...hero.slideshow,
+          previous: gallery.lightbox.previous,
+          next: gallery.lightbox.next,
+        }}
+      />
 
-        <div className="mx-auto grid w-full max-w-6xl px-4 sm:px-6 lg:grid-cols-2">
-          <div className="flex flex-col items-start gap-6 py-10 sm:py-14 lg:gap-3 lg:py-4 lg:pr-12">
-            <ul className="flex flex-wrap gap-2">
-              <li className="inline-flex items-center gap-2 rounded-full bg-ink-raised px-3 py-1.5 text-sm font-semibold">
-                <MapPin aria-hidden="true" className="size-4 text-primary" />
-                {business.city}
-              </li>
-            </ul>
+      {/* Lets clicks through to the slideshow buttons underneath; the text itself stays clickable. */}
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pt-14 pb-28 sm:px-6 lg:pt-20 lg:pb-32">
+        <div className="pointer-events-auto flex max-w-2xl flex-col items-start gap-6">
+          <p className="text-sm font-bold tracking-[0.25em] text-primary uppercase">
+            {business.name}
+          </p>
 
-            <h1 className="text-balance text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl lg:text-5xl xl:text-6xl">
-              {title}
-            </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-ink-muted lg:text-base">
-              {text}
-            </p>
+          <h1 className="text-balance text-5xl leading-[1] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
+            {before}
+            <span className="block text-primary">
+              {business.city}
+              {after}
+            </span>
+          </h1>
 
-            {/* Calling stays first: it is the fastest way to get help. */}
-            <CallButton prominent size="xl" className="w-full sm:w-auto">
+          <p className="max-w-xl text-lg leading-relaxed text-ink-foreground/85">
+            {hero.text.replace("{city}", business.city)}
+          </p>
+
+          {/* Calling stays first: it is the fastest way to get help. */}
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <CallButton prominent size="xl">
               {hero.callCta}
               <span className="font-bold">{business.phone.display}</span>
             </CallButton>
-
-            <HeroRequestCard locale={locale} labels={dictionary.requestPage} />
+            <Link
+              href={`/${locale}/services`}
+              className={buttonVariants({ variant: "inverse", size: "xl" })}
+            >
+              {nav.services}
+            </Link>
           </div>
-        </div>
-      </div>
 
-      {/* Trust strip: the same commitments as the About page, in short form. */}
-      <div className="border-t border-ink-foreground/10">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 sm:px-6 lg:grid-cols-4">
-          {visiblePrincipleKeys.map((key) => {
-            const Icon = principleIcons[key];
-            return (
-              <li key={key} className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-raised text-primary"
-                >
-                  <Icon className="size-5" />
-                </span>
-                <span className="text-sm font-semibold leading-snug sm:text-base">
-                  {principles[key].title}
-                </span>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 pt-2 text-sm text-ink-foreground/90">
+            {facts.map(({ icon: Icon, text }) => (
+              <li key={text} className="inline-flex items-center gap-2">
+                <Icon aria-hidden="true" className="size-4 text-primary" />
+                {text}
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

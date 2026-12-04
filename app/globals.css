@@ -190,6 +190,12 @@
   }
 }
 
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Slow ring around the "open now" dot: says "live", nothing more. */
 @keyframes live-ping {
   0% {

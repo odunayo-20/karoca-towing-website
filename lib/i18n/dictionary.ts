@@ -51,8 +51,16 @@ export interface Dictionary {
     text: string;
     callCta: string;
     imageAlt: string;
-    /** Describes the photo at the top of the home page. */
-    photoAlt: string;
+    slideshow: {
+      /** Names the photo slideshow on the home page. */
+      label: string;
+      pause: string;
+      play: string;
+      /** Contains a `{number}` placeholder. */
+      goTo: string;
+      /** Describes each of the three photos. */
+      alts: { seafront: string; recovery: string; battery: string };
+    };
   };
   services: {
     title: string;

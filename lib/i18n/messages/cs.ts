@@ -41,7 +41,17 @@ const cs: Dictionary = {
     text: "Porucha, nebo je třeba přepravit něco těžkého? Zavolejte, sdělte nám, kde jste a co potřebujete, a potvrdíme, jak můžeme pomoci.",
     callCta: "Zavolat hned",
     imageAlt: "Logo Karoca Transporti: odtahový vůz s plošinou převáží auto",
-    photoAlt: "Logo Karoca Transporti: odtahový vůz s plošinou převáží auto",
+    slideshow: {
+      label: "Fotografie naší práce",
+      pause: "Pozastavit prezentaci",
+      play: "Spustit prezentaci",
+      goTo: "Zobrazit fotografii {number}",
+      alts: {
+        seafront: "Odtahový vůz s plošinou nakládá auto vedle přístavu",
+        recovery: "Odtahový vůz a dva pracovníci vyprošťují auto na pobřežní silnici",
+        battery: "Technik startuje baterii auta vedle zaparkovaného odtahového vozu",
+      },
+    },
   },
   services: {
     title: "Co děláme",

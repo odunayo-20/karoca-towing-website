@@ -41,7 +41,17 @@ const es: Dictionary = {
     text: "¿Avería o necesitas mover algo pesado? Llama, dinos dónde estás y qué necesitas, y confirmaremos cómo podemos ayudarte.",
     callCta: "Llamar ahora",
     imageAlt: "Logotipo de Karoca Transporti: una grúa de plataforma transporta un coche",
-    photoAlt: "Logotipo de Karoca Transporti: una grúa de plataforma transporta un coche",
+    slideshow: {
+      label: "Fotos de nuestro trabajo",
+      pause: "Pausar la presentación",
+      play: "Reproducir la presentación",
+      goTo: "Mostrar la foto {number}",
+      alts: {
+        seafront: "Una grúa de plataforma carga un coche junto a un puerto",
+        recovery: "Una grúa de plataforma y dos trabajadores rescatan un coche en una carretera costera",
+        battery: "Un técnico arranca la batería de un coche junto a una grúa de plataforma aparcada",
+      },
+    },
   },
   services: {
     title: "Qué hacemos",

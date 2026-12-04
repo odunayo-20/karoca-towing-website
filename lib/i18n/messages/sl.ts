@@ -41,7 +41,17 @@ const sl: Dictionary = {
     text: "Okvara ali je treba prepeljati nekaj težkega? Pokličite, povejte, kje ste in kaj potrebujete, mi pa bomo potrdili, kako lahko pomagamo.",
     callCta: "Pokličite zdaj",
     imageAlt: "Logotip Karoca Transporti: vlečno vozilo s ploščadjo prevaža avtomobil",
-    photoAlt: "Logotip Karoca Transporti: vlečno vozilo s ploščadjo prevaža avtomobil",
+    slideshow: {
+      label: "Fotografije našega dela",
+      pause: "Ustavi predstavitev",
+      play: "Zaženi predstavitev",
+      goTo: "Pokaži fotografijo {number}",
+      alts: {
+        seafront: "Vlečno vozilo s ploščadjo nalaga avtomobil ob pristanišču",
+        recovery: "Vlečno vozilo in dva delavca rešujeta avtomobil na obalni cesti",
+        battery: "Tehnik zaganja akumulator avtomobila ob parkiranem vlečnem vozilu",
+      },
+    },
   },
   services: {
     title: "Kaj počnemo",

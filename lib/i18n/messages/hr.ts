@@ -41,7 +41,17 @@ const hr: Dictionary = {
     text: "Stali ste na cesti ili treba prevesti nešto teško? Nazovite, recite nam gdje ste i što trebate pa ćemo potvrditi kako možemo pomoći.",
     callCta: "Nazovite odmah",
     imageAlt: "Logotip Karoca Transporti: šlep vozilo s platformom prevozi automobil",
-    photoAlt: "Logotip Karoca Transporti: šlep vozilo s platformom prevozi automobil",
+    slideshow: {
+      label: "Fotografije naših usluga",
+      pause: "Zaustavi prikaz",
+      play: "Pokreni prikaz",
+      goTo: "Prikaži fotografiju {number}",
+      alts: {
+        seafront: "Šlep vozilo s platformom utovaruje automobil uz luku",
+        recovery: "Šlep vozilo s platformom i dva radnika izvlače automobil na obalnoj cesti",
+        battery: "Tehničar pokreće akumulator automobila pokraj parkiranog šlep vozila s platformom",
+      },
+    },
   },
   services: {
     title: "Što radimo",

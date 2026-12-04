@@ -41,7 +41,17 @@ const pl: Dictionary = {
     text: "Awaria albo trzeba przewieźć coś ciężkiego? Zadzwoń, podaj lokalizację i czego potrzebujesz, a potwierdzimy, jak możemy pomóc.",
     callCta: "Zadzwoń teraz",
     imageAlt: "Logo Karoca Transporti: laweta przewozi samochód",
-    photoAlt: "Logo Karoca Transporti: laweta przewozi samochód",
+    slideshow: {
+      label: "Zdjęcia naszej pracy",
+      pause: "Wstrzymaj pokaz slajdów",
+      play: "Uruchom pokaz slajdów",
+      goTo: "Pokaż zdjęcie {number}",
+      alts: {
+        seafront: "Laweta ładuje samochód obok portu",
+        recovery: "Laweta i dwóch pracowników wyciągają samochód na nadmorskiej drodze",
+        battery: "Technik uruchamia akumulator samochodu obok zaparkowanej lawety",
+      },
+    },
   },
   services: {
     title: "Czym się zajmujemy",

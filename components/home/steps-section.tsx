@@ -11,72 +11,64 @@ import type { Dictionary } from "@/lib/i18n/dictionary";
 /** One icon per step, in the same order as `steps.items`. */
 const stepIcons: readonly LucideIcon[] = [PhoneCall, ClipboardCheck, Truck];
 
+/**
+ * The process drawn as a route: three waypoints on a dashed road, the last one
+ * (the driver arriving) filled in the brand colour. Horizontal from `md`, vertical below.
+ */
 export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
   const { steps } = dictionary;
 
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-16 border-t border-border bg-background"
+      className="scroll-mt-16 bg-muted"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:py-24">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-24">
-            <span
-              aria-hidden="true"
-              className="block h-1 w-12 rounded-full bg-primary"
-            />
-            <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
-              {steps.title}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">{steps.intro}</p>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <header className="grid gap-4 md:grid-cols-2 md:items-end md:gap-12">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            {steps.title}
+          </h2>
+          <p className="text-lg text-muted-foreground md:max-w-sm md:justify-self-end">
+            {steps.intro}
+          </p>
+        </header>
 
-            <aside className="reveal mt-10 rounded-2xl bg-ink p-6 text-ink-foreground">
-              <div className="flex items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <TriangleAlert aria-hidden="true" className="size-5" />
-                </span>
-                <h3 className="text-lg font-semibold">{steps.safety.title}</h3>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                {steps.safety.text}
-              </p>
-            </aside>
-          </div>
-        </div>
+        <ol className="relative mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+          {/* The road: runs through the centre of every waypoint. */}
+          <span
+            aria-hidden="true"
+            className="absolute top-7 bottom-7 left-7 border-l-2 border-dashed border-ink/30 md:inset-x-7 md:top-7 md:bottom-auto md:left-auto md:border-t-2 md:border-l-0"
+          />
 
-        <ol className="lg:col-span-7">
           {steps.items.map((item, index) => {
             const Icon = stepIcons[index] ?? Truck;
             const isLast = index === steps.items.length - 1;
             return (
               <li
                 key={item.title}
-                className="reveal relative grid grid-cols-[auto_1fr] gap-x-6"
+                className="reveal relative grid grid-cols-[3.5rem_1fr] gap-x-5 md:block"
               >
-                <div className="flex flex-col items-center">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-primary ring-8 ring-background">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  {!isLast && (
-                    <span
-                      aria-hidden="true"
-                      className="w-px flex-1 bg-border"
-                    />
-                  )}
-                </div>
+                <span
+                  className={`relative flex size-14 items-center justify-center rounded-full border-2 border-ink ${
+                    isLast
+                      ? "bg-primary text-ink"
+                      : "bg-background text-ink"
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="size-6" />
+                </span>
 
-                <div className={isLast ? "pt-1" : "pt-1 pb-12"}>
+                <div className="md:mt-6">
                   <span
                     aria-hidden="true"
-                    className="text-xs font-semibold tracking-widest text-muted-foreground tabular-nums"
+                    className="font-heading text-6xl leading-none font-extrabold text-ink/10 tabular-nums md:text-7xl"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-1 text-xl font-semibold tracking-tight">
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="mt-2 max-w-md leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-xs leading-relaxed text-muted-foreground">
                     {item.text}
                   </p>
                 </div>
@@ -84,6 +76,29 @@ export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
             );
           })}
         </ol>
+
+        {/* Roadside advisory, in the style of a warning sign. */}
+        <aside className="reveal mt-16 flex overflow-hidden border-2 border-ink bg-background">
+          <span
+            aria-hidden="true"
+            className="hazard-stripe w-3 shrink-0 sm:w-5"
+          />
+          <div className="flex flex-1 flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-5 sm:p-7">
+            <TriangleAlert
+              aria-hidden="true"
+              className="size-9 shrink-0 text-ink"
+              strokeWidth={1.5}
+            />
+            <div className="max-w-3xl">
+              <h3 className="text-xl font-bold tracking-tight">
+                {steps.safety.title}
+              </h3>
+              <p className="mt-1.5 leading-relaxed text-muted-foreground">
+                {steps.safety.text}
+              </p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

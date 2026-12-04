@@ -41,7 +41,17 @@ const de: Dictionary = {
     text: "Panne oder etwas Schweres zu transportieren? Rufen Sie an, nennen Sie Ihren Standort und was Sie brauchen, und wir klären, wie wir helfen können.",
     callCta: "Jetzt anrufen",
     imageAlt: "Logo von Karoca Transporti: ein Abschleppwagen mit Ladefläche transportiert ein Auto",
-    photoAlt: "Logo von Karoca Transporti: ein Abschleppwagen mit Ladefläche transportiert ein Auto",
+    slideshow: {
+      label: "Fotos unserer Arbeit",
+      pause: "Diashow anhalten",
+      play: "Diashow starten",
+      goTo: "Foto {number} anzeigen",
+      alts: {
+        seafront: "Ein Abschleppwagen mit Ladefläche lädt ein Auto neben einem Hafen auf",
+        recovery: "Ein Abschleppwagen und zwei Mitarbeiter bergen ein Auto auf einer Küstenstraße",
+        battery: "Ein Techniker gibt einem Auto Starthilfe neben einem geparkten Abschleppwagen",
+      },
+    },
   },
   services: {
     title: "Was wir tun",

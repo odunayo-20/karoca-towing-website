@@ -41,7 +41,17 @@ const en: Dictionary = {
     text: "Broken down, or need something heavy moved? Call with your location and what you need, and we will confirm how we can help.",
     callCta: "Call now",
     imageAlt: "Karoca Transporti logo: a flatbed tow truck carrying a car",
-    photoAlt: "Karoca Transporti logo: a flatbed tow truck carrying a car",
+    slideshow: {
+      label: "Photos of our work",
+      pause: "Pause slideshow",
+      play: "Play slideshow",
+      goTo: "Show photo {number}",
+      alts: {
+        seafront: "A flatbed tow truck loading a car beside a harbour",
+        recovery: "A flatbed tow truck and two workers recovering a car on a coastal road",
+        battery: "A technician jump-starting a car battery beside a parked flatbed tow truck",
+      },
+    },
   },
   services: {
     title: "What we do",
