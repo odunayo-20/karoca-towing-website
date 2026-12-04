@@ -12,7 +12,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -20,8 +19,10 @@ import { fill } from "@/lib/admin/i18n/config";
 import { LanguageSwitch } from "@/lib/admin/i18n/language-switch";
 import { getAdminI18n } from "@/lib/admin/i18n/server";
 import { signOut } from "@/app/(staff)/sign-in/actions";
+import { pageTitle } from "@/components/admin/brand-font";
 import { WaitingAlert } from "@/components/admin/console/waiting-alert";
 import { PortalMobileMenu } from "@/components/admin/portal-mobile-menu";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { waitingJobs } from "@/lib/admin/stats";
 import type { SessionUser } from "@/lib/auth/session";
@@ -112,14 +113,19 @@ async function Navigation({ user, page }: { user: SessionUser; page: ConsolePage
                     className={cn(
                       "flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
                       itemPage === page
-                        ? "bg-ink-foreground/10 text-ink-foreground"
+                        ? "bg-primary text-primary-foreground"
                         : "text-ink-muted hover:bg-ink-foreground/5 hover:text-ink-foreground",
                     )}
                   >
                     <Icon aria-hidden="true" className="size-4.5" />
                     <span className="flex-1">{label}</span>
                     {badge ? (
-                      <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-ink tabular-nums">
+                      <span
+                        className={cn(
+                          "rounded-full px-2 py-0.5 text-xs font-bold tabular-nums",
+                          itemPage === page ? "bg-ink text-primary" : "bg-primary text-ink",
+                        )}
+                      >
                         <span className="sr-only">{fill(n.waiting, { count: badge })}</span>
                         {badge}
                       </span>
@@ -139,8 +145,8 @@ async function Sidebar({ user, page }: { user: SessionUser; page: ConsolePage })
   const { t } = await getAdminI18n();
   return (
     <div className="flex h-full flex-col gap-6 text-ink-foreground">
-      <Link href="/admin" className="shrink-0 self-start rounded-md px-1">
-        <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="132px" className="h-9 w-auto" />
+      <Link href="/admin" className="shrink-0 self-start rounded-md">
+        <BrandLogo className="h-14" />
       </Link>
       <Navigation user={user} page={page} />
       <div className="mt-auto">
@@ -223,7 +229,7 @@ export async function ConsoleShell({
         <div className="mx-auto w-full max-w-[96rem]">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3 print:hidden">
             <div>
-              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
+              <h1 className={cn(pageTitle, "text-3xl leading-none sm:text-4xl")}>{title}</h1>
               {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
             </div>
             {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}

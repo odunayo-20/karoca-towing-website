@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAdminT } from "@/lib/admin/i18n/provider";
 import { business } from "@/lib/business";
@@ -126,7 +125,7 @@ export function ConsoleSkeleton({ layout = "table" }: { layout?: SkeletonLayout 
       <span className="sr-only">{t.shell.loading}</span>
       <aside aria-hidden="true" className="fixed inset-y-0 start-0 z-40 hidden w-60 bg-ink p-4 lg:block">
         <div className="flex h-full flex-col gap-6">
-          <Image src="/karoca-logo.png" alt="" width={1200} height={600} sizes="132px" className="h-9 w-auto self-start px-1" priority />
+          <BrandLogo className="h-14 self-start" />
           <div className="flex flex-col gap-2">
             {Array.from({ length: 7 }, (_, index) => (
               <Skeleton key={index} className={cn(block, "h-9 w-full bg-ink-foreground/10")} />

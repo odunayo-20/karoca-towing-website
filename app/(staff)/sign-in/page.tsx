@@ -1,8 +1,8 @@
 import { ArrowLeft, Phone } from "lucide-react";
-import { Barlow_Condensed } from "next/font/google";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { headingFont } from "@/components/admin/brand-font";
 import { PageLoading } from "@/components/admin/page-loading";
 import { SignInForm } from "@/components/admin/sign-in-form";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -12,14 +12,6 @@ import { business } from "@/lib/business";
 import { defaultLocale } from "@/lib/i18n/config";
 
 export const metadata = { title: "Sign in" };
-
-/** The staff layout does not load the brand heading font, so this page brings its own. */
-const headingFont = Barlow_Condensed({
-  subsets: ["latin", "latin-ext"],
-  weight: ["700", "800"],
-  style: "italic",
-  display: "swap",
-});
 
 export default function SignInPage() {
   return (

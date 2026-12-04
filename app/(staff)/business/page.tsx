@@ -1,9 +1,10 @@
 import { FileText, ListChecks, MapPinned } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
+import { pageTitle } from "@/components/admin/brand-font";
 import { DemoForm } from "@/components/admin/demo-form";
 import { CallButton } from "@/components/call-button";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/lib/business";
 import { defaultLocale } from "@/lib/i18n/config";
@@ -39,7 +40,7 @@ export default function BusinessLandingPage() {
       <header className="bg-ink text-ink-foreground">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
           <Link href={`/${defaultLocale}`} className="shrink-0 rounded-md">
-            <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} priority sizes="132px" className="h-10 w-auto" />
+            <BrandLogo className="h-12" />
           </Link>
           <Link href="/sign-in" className={`${buttonVariants({ variant: "inverse", size: "touch" })} ms-auto`}>
             Business sign in
@@ -52,7 +53,7 @@ export default function BusinessLandingPage() {
           <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_26rem] lg:items-start lg:py-16">
             <div className="flex flex-col gap-5">
               <p className="text-sm font-semibold tracking-wide text-primary uppercase">For insurers, fleets and garages</p>
-              <h1 className="font-heading text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+              <h1 className={`${pageTitle} text-5xl leading-[0.95] text-balance sm:text-6xl`}>
                 Roadside help your customers will thank you for
               </h1>
               <p className="max-w-prose text-lg text-ink-muted">

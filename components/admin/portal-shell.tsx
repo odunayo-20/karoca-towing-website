@@ -1,14 +1,14 @@
 import { LayoutDashboard, LogOut, PlusCircle, Receipt, Truck, type LucideIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { pageTitle } from "@/components/admin/brand-font";
 import { PortalMobileMenu } from "@/components/admin/portal-mobile-menu";
 import { signOut } from "@/app/(staff)/sign-in/actions";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { canEditJobs, canManageInvoices, isStaff } from "@/lib/auth/guard";
 import type { SessionUser } from "@/lib/auth/session";
-import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
 export type PortalPage = "dispatch" | "overview" | "create" | "invoices" | "account";
@@ -36,7 +36,7 @@ function SidebarContent({ user, page }: { user: SessionUser; page: PortalPage })
   return (
     <div className="flex h-full flex-col gap-6 text-ink-foreground">
       <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="shrink-0 self-start rounded-md">
-        <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="140px" className="h-10 w-auto" />
+        <BrandLogo className="h-14" />
       </Link>
 
       <nav aria-label="Main">
@@ -49,7 +49,7 @@ function SidebarContent({ user, page }: { user: SessionUser; page: PortalPage })
                 className={cn(
                   "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors",
                   itemPage === page
-                    ? "bg-ink-raised text-ink-foreground"
+                    ? "bg-primary text-primary-foreground"
                     : "text-ink-muted hover:bg-ink-raised/60 hover:text-ink-foreground",
                 )}
               >
@@ -101,7 +101,7 @@ export function PortalShell({
 
       <header className="sticky top-0 z-40 flex h-16 items-center justify-between bg-ink px-4 lg:hidden print:hidden">
         <Link href={isStaff(user) ? "/dispatch" : "/business/overview"} className="rounded-md">
-          <Image src="/karoca-logo.png" alt={business.name} width={1200} height={600} sizes="120px" className="h-9 w-auto" />
+          <BrandLogo className="h-11" />
         </Link>
         <PortalMobileMenu>
           <SidebarContent user={user} page={page} />
@@ -111,7 +111,7 @@ export function PortalShell({
       <main className="px-4 py-6 sm:px-6 lg:ps-72 print:p-0">
         <div className="mx-auto w-full max-w-[100rem]">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+            <h1 className={cn(pageTitle, "text-3xl leading-none sm:text-4xl")}>{title}</h1>
             {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
           </div>
           {children}

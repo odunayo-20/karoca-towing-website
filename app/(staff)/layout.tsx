@@ -33,7 +33,13 @@ export const metadata: Metadata = {
  */
 export default function StaffLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="hr" className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}>
+    <html
+      lang="hr"
+      // The portal sets <html lang> to the staff member's language once it loads, and browser
+      // translation tools change it too, so it may differ from the server's value at hydration.
+      suppressHydrationWarning
+      className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}
+    >
       <body className="min-h-full bg-muted text-foreground">
         {/* Pages read the signed-in user, which is only known per request. */}
         <Suspense fallback={<p className="p-6 text-muted-foreground">Učitavanje…</p>}><AdminI18n><QueryProvider>{children}</QueryProvider></AdminI18n></Suspense>
