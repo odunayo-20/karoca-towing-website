@@ -2,7 +2,7 @@ import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
 
-import { and, eq, gt, lt } from "drizzle-orm";
+import { and, eq, gt, lt, or } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { cache } from "react";
@@ -14,6 +14,12 @@ import { organisations, sessions, users } from "@/lib/db/schema";
 const COOKIE = "session";
 /** Staff are signed out after this long without activity; every request pushes the deadline forward. */
 const SESSION_MINUTES = 30;
+/**
+ * Whatever the activity, a session ends this long after sign-in, so a stolen
+ * cookie cannot stay alive forever by being kept busy.
+ */
+const SESSION_MAX_HOURS = 12;
+const SESSION_MAX_MS = SESSION_MAX_HOURS * 60 * 60 * 1000;
 
 export interface SessionUser {
   id: string;
@@ -35,8 +41,14 @@ export async function startSession(userId: string): Promise<boolean> {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_MINUTES * 60 * 1000);
   await db.insert(sessions).values({ tokenHash: hashToken(token), userId, expiresAt });
-  // Sessions that ran out are no use to anyone; forget them now and then.
-  if (Math.random() < 0.05) await db.delete(sessions).where(lt(sessions.expiresAt, new Date()));
+  // Sessions that ran out, or passed the hard cap, are no use to anyone; forget them now and then.
+  if (Math.random() < 0.05) {
+    await db
+      .delete(sessions)
+      .where(
+        or(lt(sessions.expiresAt, new Date()), lt(sessions.createdAt, new Date(Date.now() - SESSION_MAX_MS))),
+      );
+  }
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -66,6 +78,7 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const [row] = await db
     .select({
       sessionExpiresAt: sessions.expiresAt,
+      sessionCreatedAt: sessions.createdAt,
       id: users.id,
       name: users.name,
       email: users.email,
@@ -77,12 +90,23 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     .from(sessions)
     .innerJoin(users, eq(users.id, sessions.userId))
     .leftJoin(organisations, eq(organisations.id, users.organisationId))
-    .where(and(eq(sessions.tokenHash, hashToken(token)), gt(sessions.expiresAt, new Date()), eq(users.active, true)))
+    .where(
+      and(
+        eq(sessions.tokenHash, hashToken(token)),
+        gt(sessions.expiresAt, new Date()),
+        // Past the hard cap the session is over, however recently it was used.
+        gt(sessions.createdAt, new Date(Date.now() - SESSION_MAX_MS)),
+        eq(users.active, true),
+      ),
+    )
     .limit(1);
   if (!row) return null;
-  // Activity keeps the session alive: push the deadline out, but not on every single request.
-  const { sessionExpiresAt, ...user } = row;
-  const renewed = new Date(Date.now() + SESSION_MINUTES * 60 * 1000);
+  // Activity keeps the session alive: push the deadline out, but not on every single request,
+  // and never past the hard cap.
+  const { sessionExpiresAt, sessionCreatedAt, ...user } = row;
+  const renewed = new Date(
+    Math.min(Date.now() + SESSION_MINUTES * 60 * 1000, sessionCreatedAt.getTime() + SESSION_MAX_MS),
+  );
   if (renewed.getTime() - sessionExpiresAt.getTime() > 60 * 1000) {
     await db.update(sessions).set({ expiresAt: renewed }).where(eq(sessions.tokenHash, hashToken(token)));
   }
