@@ -35,16 +35,18 @@ export default async function ContactPage({
       <section className="bg-background">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:gap-16 lg:py-20">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
               {form.title}
             </h2>
-            <p className="mt-3 text-lg text-muted-foreground">{form.intro}</p>
-            <p className="mt-6 flex items-start gap-3 rounded-2xl border-l-8 border-ink bg-amber-soft p-4 font-semibold">
-              <TriangleAlert
+            <p className="mt-4 text-lg text-muted-foreground">{form.intro}</p>
+            <p className="mt-8 flex items-start gap-4 rounded-2xl bg-ink p-5 font-semibold text-ink-foreground">
+              <span
                 aria-hidden="true"
-                className="mt-0.5 size-5 shrink-0"
-              />
-              {form.urgentNote}
+                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+              >
+                <TriangleAlert className="size-5" />
+              </span>
+              <span className="pt-1.5">{form.urgentNote}</span>
             </p>
           </div>
 

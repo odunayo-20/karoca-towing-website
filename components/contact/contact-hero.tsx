@@ -1,9 +1,16 @@
-import { Clock, MapPin, MessageCircle, type LucideIcon } from "lucide-react";
+import {
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CallButton } from "@/components/call-button";
 import { ShareLocation } from "@/components/share-location";
-import { business, phoneDigits } from "@/lib/business";
+import { business, formatAddress, phoneDigits } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
 interface InfoItem {
@@ -12,14 +19,14 @@ interface InfoItem {
   body: ReactNode;
 }
 
-/** Dark top band of the contact page: the one phone number, front and centre. */
+const linkClass =
+  "inline-flex min-h-11 items-center font-semibold text-ink-foreground underline underline-offset-4";
+
+/** Dark top of the contact page: title, the one phone number as the centrepiece, and the other ways to find us. */
 export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
   const { contactPage, coverage, hero } = dictionary;
   const { address, email } = business;
-
-  const addressLine = address
-    ? `${address.street}, ${address.postalCode} ${address.city}`
-    : null;
+  const addressLine = address ? formatAddress(address) : null;
 
   const info: InfoItem[] = [
     ...(addressLine
@@ -34,7 +41,7 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-semibold text-ink-foreground underline underline-offset-4"
+                  className={linkClass}
                 >
                   {contactPage.base.mapLink}
                 </a>
@@ -43,8 +50,21 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
           },
         ]
       : []),
+    ...(email
+      ? [
+          {
+            icon: Mail,
+            title: contactPage.channels.email,
+            body: (
+              <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
+                {email}
+              </a>
+            ),
+          },
+        ]
+      : []),
     {
-      icon: MapPin,
+      icon: Navigation,
       title: coverage.title,
       body: coverage.text.replace("{city}", business.city),
     },
@@ -56,27 +76,37 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
   ];
 
   return (
-    <section className="bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-        <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">
+    <section
+      className="bg-ink text-ink-foreground"
+      style={{
+        backgroundImage:
+          "radial-gradient(120% 140% at 90% 0%, color-mix(in oklab, var(--primary) 22%, var(--ink)) 0%, var(--ink) 60%)",
+      }}
+    >
+      <div className="mx-auto max-w-6xl px-4 pt-16 pb-16 sm:px-6 lg:pt-20 lg:pb-20">
+        <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">
+          {business.name}
+        </p>
+        <h1 className="mt-5 text-balance text-5xl leading-[0.95] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
           {contactPage.title}
         </h1>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">
           {contactPage.intro}
         </p>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <div className="rounded-3xl bg-ink-raised p-6 ring-1 ring-ink-foreground/10 sm:p-8">
-            <p className="text-sm font-semibold text-ink-muted">
+        <div className="mt-12 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+          <div className="flex flex-col rounded-3xl border border-ink-foreground/10 bg-ink-raised p-6 sm:p-10">
+            <p className="text-sm font-semibold tracking-[0.12em] text-ink-muted uppercase">
               {contactPage.channels.phone}
             </p>
             <a
               href={business.phone.href}
-              className="mt-1 block font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl"
+              translate="no"
+              className="mt-3 block font-heading text-[clamp(2.25rem,7vw,4.25rem)] leading-none font-extrabold tracking-tight whitespace-nowrap text-primary tabular-nums"
             >
               {business.phone.display}
             </a>
-            <div className="mt-6 flex flex-col items-start gap-4">
+            <div className="mt-8 flex flex-col items-start gap-4">
               <CallButton prominent size="xl" className="w-full sm:w-auto">
                 {hero.callCta}
               </CallButton>
@@ -85,7 +115,7 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
                   href={`https://wa.me/${phoneDigits}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink-foreground underline underline-offset-4"
+                  className={`${linkClass} gap-2`}
                 >
                   <MessageCircle aria-hidden="true" className="size-5 text-primary" />
                   {contactPage.channels.whatsapp}
@@ -93,33 +123,22 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
               ) : null}
               <ShareLocation labels={dictionary.shareLocation} />
             </div>
-
-            {email ? (
-              <div className="mt-8 border-t border-ink-foreground/10 pt-6">
-                <p className="text-sm font-semibold text-ink-muted">
-                  {contactPage.channels.email}
-                </p>
-                <a
-                  href={`mailto:${email}`}
-                  className="mt-1 inline-flex min-h-11 items-center text-xl font-semibold break-all underline underline-offset-4 sm:text-2xl"
-                >
-                  {email}
-                </a>
-              </div>
-            ) : null}
           </div>
 
-          <dl className="flex flex-col gap-6 rounded-3xl p-6 ring-1 ring-ink-foreground/10 sm:p-8">
+          <dl className="grid content-start gap-3">
             {info.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="flex items-start gap-4">
+              <div
+                key={title}
+                className="flex items-start gap-4 rounded-2xl border border-ink-foreground/10 p-5"
+              >
                 <span
                   aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink-raised text-primary"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
                 >
                   <Icon className="size-5" />
                 </span>
-                <div>
-                  <dt className="font-semibold">{title}</dt>
+                <div className="min-w-0">
+                  <dt className="font-bold">{title}</dt>
                   <dd className="mt-1 text-ink-muted">{body}</dd>
                 </div>
               </div>
@@ -127,7 +146,6 @@ export function ContactHero({ dictionary }: { dictionary: Dictionary }) {
           </dl>
         </div>
       </div>
-      <div className="hazard-stripe h-2" aria-hidden="true" />
     </section>
   );
 }
