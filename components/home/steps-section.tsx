@@ -81,7 +81,7 @@ export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
         <aside className="reveal mt-16 flex overflow-hidden border-2 border-ink bg-background">
           <span
             aria-hidden="true"
-            className="hazard-stripe w-3 shrink-0 sm:w-5"
+            className="w-3 shrink-0 bg-primary sm:w-5"
           />
           <div className="flex flex-1 flex-col gap-3 p-5 sm:flex-row sm:items-start sm:gap-5 sm:p-7">
             <TriangleAlert

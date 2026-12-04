@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { CtaSection } from "@/components/home/cta-section";
-import { PageIntro } from "@/components/page-intro";
+import { PageHero } from "@/components/page-hero";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { pageMetadata } from "@/lib/seo";
@@ -30,14 +30,16 @@ export default async function GalleryPage({
 
   return (
     <>
-      <PageIntro
+      <PageHero
+        eyebrow={dictionary.nav.gallery}
         title={gallery.title}
         intro={gallery.intro}
-        callLabel={dictionary.hero.callCta}
       />
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-        <GalleryGrid gallery={gallery} />
-      </div>
+      <section className="bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-6xl px-4 pt-2 pb-16 sm:px-6 lg:pb-24">
+          <GalleryGrid gallery={gallery} />
+        </div>
+      </section>
       <CtaSection dictionary={dictionary} />
     </>
   );

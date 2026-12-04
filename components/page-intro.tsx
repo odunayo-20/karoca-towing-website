@@ -23,7 +23,6 @@ export function PageIntro({ title, intro, callLabel }: PageIntroProps) {
           <span className="font-bold">{business.phone.display}</span>
         </CallButton>
       </div>
-      <div className="hazard-stripe h-2" aria-hidden="true" />
     </section>
   );
 }

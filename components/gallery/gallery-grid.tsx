@@ -101,25 +101,19 @@ export function GalleryGrid({ gallery }: GalleryGridProps) {
               aria-selected={active}
               onClick={() => handleCategoryChange(category)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "inline-flex min-h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 active
-                  ? "bg-ink text-ink-foreground shadow-sm"
-                  : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground",
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-ink-foreground/15 bg-ink-raised text-ink-muted hover:text-ink-foreground",
               )}
             >
-              {active && (
-                <span
-                  className="size-1.5 rounded-full bg-primary"
-                  aria-hidden="true"
-                />
-              )}
               <span>{gallery.categories[category]}</span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-xs tabular-nums",
+                  "rounded-md px-1.5 py-0.5 text-xs tabular-nums",
                   active
-                    ? "bg-white/15 text-ink-foreground"
-                    : "bg-background/80 text-muted-foreground",
+                    ? "bg-ink/15 text-primary-foreground"
+                    : "bg-ink-foreground/10 text-ink-muted",
                 )}
               >
                 {counts[category]}
@@ -148,7 +142,7 @@ export function GalleryGrid({ gallery }: GalleryGridProps) {
                 onClick={() => setSelectedIndex(index)}
                 aria-label={`${meta.title} — ${meta.location}`}
                 className={cn(
-                  "group relative block w-full overflow-hidden rounded-2xl bg-muted text-left ring-1 ring-border/80 transition-shadow hover:ring-primary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  "group relative block w-full overflow-hidden rounded-2xl bg-ink-raised text-left ring-1 ring-ink-foreground/10 transition-shadow hover:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   isFeatured
                     ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px]"
                     : "aspect-[4/3]",

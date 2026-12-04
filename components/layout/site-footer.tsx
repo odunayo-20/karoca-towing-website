@@ -31,8 +31,6 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
 
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="hazard-stripe h-2" aria-hidden="true" />
-
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div className="flex flex-col items-start gap-5">
           <Link href={`/${locale}`} className="rounded-md">

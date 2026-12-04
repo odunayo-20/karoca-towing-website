@@ -41,7 +41,6 @@ export default async function RequestPage({ params }: PageProps<"/[lang]/request
             <span className="font-bold">{business.phone.display}</span>
           </CallButton>
         </div>
-        <div className="hazard-stripe h-2" aria-hidden="true" />
       </section>
       <section className="bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">

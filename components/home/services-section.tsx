@@ -109,12 +109,6 @@ export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
                     } ${featured ? "sm:right-8 sm:bottom-8" : ""}`}
                   />
 
-                  {featured && (
-                    <span
-                      aria-hidden="true"
-                      className="hazard-stripe absolute inset-x-0 bottom-0 h-2"
-                    />
-                  )}
                 </Link>
               </li>
             );

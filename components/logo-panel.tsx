@@ -21,7 +21,6 @@ export function LogoPanel({ className }: { className?: string }) {
           className="h-auto w-full"
         />
       </div>
-      <div className="hazard-stripe h-3" aria-hidden="true" />
     </div>
   );
 }

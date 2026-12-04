@@ -67,7 +67,6 @@ async function RequestStatus({ params }: Pick<PageProps<"/[lang]/request/[id]">,
           </h1>
           <p className="text-ink-muted">{business.name}</p>
         </div>
-        <div className="hazard-stripe h-2" aria-hidden="true" />
       </section>
 
       <section className="bg-muted">

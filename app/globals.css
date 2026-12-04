@@ -173,15 +173,6 @@
       }
     }
   }
-
-  /* Road-marking stripe: orange and black, echoing the logo's road stripes. */
-  .hazard-stripe {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      var(--primary) 0 14px,
-      var(--ink) 14px 28px
-    );
-  }
 }
 @keyframes reveal {
   from {

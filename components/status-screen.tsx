@@ -28,7 +28,6 @@ export function StatusScreen({ title, text, callLabel, children }: StatusScreenP
           {children}
         </div>
       </div>
-      <div className="hazard-stripe h-2" aria-hidden="true" />
     </section>
   );
 }
