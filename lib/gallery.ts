@@ -1,11 +1,11 @@
 import type { StaticImageData } from "next/image";
 
-import fleetHighway from "@/public/images/gallery/fleet-highway.jpg";
-import nightRecovery from "@/public/images/gallery/night-recovery.jpg";
-import roadsideBattery from "@/public/images/gallery/roadside-battery.jpg";
-import urbanTowing from "@/public/images/gallery/urban-towing.jpg";
-import winchRecovery from "@/public/images/gallery/winch-recovery.jpg";
-import truckCoast from "@/public/images/tow-truck-coast.webp";
+import boatTransport from "@/public/images/services/boat-transport.jpg";
+import carTransport from "@/public/images/services/car-transport.jpg";
+import craneServices from "@/public/images/services/crane-services.jpg";
+import machineryTransport from "@/public/images/services/machinery-transport.jpg";
+import trailerRental from "@/public/images/services/trailer-rental.jpg";
+import vehicleRepair from "@/public/images/services/vehicle-repair.jpg";
 
 export const galleryCategories = ["all", "towing", "recovery", "roadside"] as const;
 
@@ -40,10 +40,10 @@ export interface GalleryPhoto {
 }
 
 export const galleryPhotos: readonly GalleryPhoto[] = [
-  { id: "truckCoast", image: truckCoast, category: "towing", featured: true },
-  { id: "fleetHighway", image: fleetHighway, category: "towing" },
-  { id: "nightRecovery", image: nightRecovery, category: "recovery" },
-  { id: "winchRecovery", image: winchRecovery, category: "recovery" },
-  { id: "roadsideBattery", image: roadsideBattery, category: "roadside" },
-  { id: "urbanTowing", image: urbanTowing, category: "towing" },
+  { id: "truckCoast", image: carTransport, category: "towing", featured: true },
+  { id: "fleetHighway", image: machineryTransport, category: "towing" },
+  { id: "nightRecovery", image: craneServices, category: "recovery" },
+  { id: "winchRecovery", image: boatTransport, category: "recovery" },
+  { id: "roadsideBattery", image: vehicleRepair, category: "roadside" },
+  { id: "urbanTowing", image: trailerRental, category: "towing" },
 ];
