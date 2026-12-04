@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { PrinciplesSection } from "@/components/about/principles-section";
 import { WhoWeAre } from "@/components/about/who-we-are";
 import { CtaSection } from "@/components/home/cta-section";
-import { PageIntro } from "@/components/page-intro";
+import { PageHero } from "@/components/page-hero";
+import { business } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
 import { pageMetadata } from "@/lib/seo";
@@ -30,10 +31,10 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageIntro
+      <PageHero
+        eyebrow={business.name}
         title={dictionary.aboutPage.title}
         intro={dictionary.aboutPage.intro}
-        callLabel={dictionary.hero.callCta}
       />
       <WhoWeAre locale={lang} dictionary={dictionary} />
       <PrinciplesSection dictionary={dictionary} />
