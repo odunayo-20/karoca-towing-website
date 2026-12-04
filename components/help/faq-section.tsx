@@ -22,20 +22,25 @@ export function FaqSection({ dictionary }: { dictionary: Dictionary }) {
 
   return (
     <section className="bg-background">
-      <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:py-24">
+        <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
           {faq.title}
         </h2>
-        <Accordion className="mt-8 border-y border-border">
+
+        <Accordion className="gap-3">
           {items.map((item) => (
-            <AccordionItem key={item.question}>
-              <AccordionTrigger className="min-h-14 items-center py-4 text-lg font-semibold">
+            <AccordionItem
+              key={item.question}
+              className="rounded-2xl border border-ink/15 bg-muted px-5 not-last:border-b"
+            >
+              <AccordionTrigger className="min-h-16 items-center gap-4 py-4 text-lg font-semibold hover:no-underline">
                 {item.question}
               </AccordionTrigger>
               {/* hiddenUntilFound keeps answers in the HTML and lets find-in-page open them. */}
               <AccordionContent
                 hiddenUntilFound
-                className="pb-5 text-base leading-relaxed text-muted-foreground">
+                className="pb-5 text-base leading-relaxed text-muted-foreground"
+              >
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

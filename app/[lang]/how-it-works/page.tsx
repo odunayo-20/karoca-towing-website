@@ -7,7 +7,7 @@ import { CallChecklist } from "@/components/help/call-checklist";
 import { FaqSection } from "@/components/help/faq-section";
 import { CtaSection } from "@/components/home/cta-section";
 import { StepsSection } from "@/components/home/steps-section";
-import { PageIntro } from "@/components/page-intro";
+import { PageHero } from "@/components/page-hero";
 import { business } from "@/lib/business";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -40,40 +40,42 @@ export default async function HowItWorksPage({
 
   return (
     <>
-      <PageIntro
+      <PageHero
+        eyebrow={dictionary.nav.howItWorks}
         title={howItWorksPage.title.replace("{city}", business.city)}
         intro={howItWorksPage.intro.replace("{city}", business.city)}
-        callLabel={dictionary.hero.callCta}
       />
       <StepsSection dictionary={dictionary} />
 
-      <section className="bg-muted">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto] md:items-center lg:py-16">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight">
-              {howItWorksPage.trafficInfo.title}
-            </h2>
-            <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-              {howItWorksPage.trafficInfo.text}
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-3">
-            <a
-              href="https://www.hak.hr/info/stanje-na-cestama/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-5 py-3 font-semibold text-ink-foreground hover:bg-ink-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {howItWorksPage.trafficInfo.linkLabel}
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </a>
-            <Link
-              href={`/${lang}/services/car-transport`}
-              className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {dictionary.servicesPage.towingLinkLabel}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
+          <div className="reveal grid gap-8 rounded-3xl bg-accent p-8 sm:p-12 md:grid-cols-[1fr_auto] md:items-center md:gap-12">
+            <div>
+              <h2 className="text-3xl leading-[0.95] font-extrabold tracking-tight sm:text-4xl">
+                {howItWorksPage.trafficInfo.title}
+              </h2>
+              <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/80">
+                {howItWorksPage.trafficInfo.text}
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-3">
+              <a
+                href="https://www.hak.hr/info/stanje-na-cestama/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-14 items-center gap-2 rounded-xl bg-ink px-6 font-semibold text-ink-foreground hover:bg-ink-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {howItWorksPage.trafficInfo.linkLabel}
+                <ArrowUpRight aria-hidden="true" className="size-4 text-primary" />
+              </a>
+              <Link
+                href={`/${lang}/services/car-transport`}
+                className="inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {dictionary.servicesPage.towingLinkLabel}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

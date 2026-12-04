@@ -1,4 +1,4 @@
-import { CircleCheck } from "lucide-react";
+import { Check } from "lucide-react";
 
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
@@ -6,31 +6,39 @@ export function CallChecklist({ dictionary }: { dictionary: Dictionary }) {
   const { checklist } = dictionary.helpPage;
 
   return (
-    <section className="bg-amber-soft">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-20">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+    <section className="bg-ink text-ink-foreground">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-24">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
             {checklist.title}
           </h2>
-          <p className="mt-3 text-lg text-muted-foreground">
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-muted">
             {checklist.intro}
           </p>
         </div>
 
-        <ul className="flex flex-col gap-4">
-          {checklist.items.map((item) => (
+        <ol className="flex flex-col gap-3">
+          {checklist.items.map((item, index) => (
             <li
               key={item}
-              className="reveal flex items-start gap-3 rounded-2xl bg-background p-4 text-lg"
+              className="reveal flex items-center gap-4 rounded-2xl border border-ink-foreground/10 bg-ink-raised p-5 text-lg"
             >
-              <CircleCheck
+              <span
                 aria-hidden="true"
-                className="mt-1 size-5 shrink-0"
-              />
-              {item}
+                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+              >
+                <Check className="size-5" strokeWidth={3} />
+              </span>
+              <span className="flex-1">{item}</span>
+              <span
+                aria-hidden="true"
+                className="font-heading text-3xl leading-none font-extrabold text-ink-foreground/10 tabular-nums"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );
