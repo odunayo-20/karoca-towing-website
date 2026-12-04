@@ -1,36 +1,53 @@
-import { ArrowUpRight } from "lucide-react";
-
-import { CALL_CTA_ATTRIBUTE } from "@/components/call-button";
+import { CallButton } from "@/components/call-button";
 import { business } from "@/lib/business";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
-/** The closing call to action: the phone number itself, set as a headline. */
+/**
+ * The closing call to action, drawn as a dispatch ticket: the number on the
+ * main slip, a perforated tear-off stub with the call button. Contained on a
+ * light background, so it shares nothing with a full-width colour band.
+ */
 export function CtaSection({ dictionary }: { dictionary: Dictionary }) {
-  const { cta } = dictionary;
+  const { cta, hero } = dictionary;
 
   return (
-    <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      <span aria-hidden="true" className="hazard-stripe block h-2" />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          {cta.title}
-        </h2>
-        <p className="mt-1 text-lg">{cta.text}</p>
+    <section className="bg-background">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <div className="reveal relative grid overflow-hidden border-2 border-ink bg-accent lg:grid-cols-[1fr_auto]">
+          <div className="p-6 sm:p-10 lg:p-12">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {cta.title}
+            </h2>
+            <p className="mt-2 text-lg text-ink/80">{cta.text}</p>
 
-        <a
-          href={business.phone.href}
-          {...{ [CALL_CTA_ATTRIBUTE]: "" }}
-          className="group mt-6 flex items-end justify-between gap-4 border-t-2 border-ink pt-4"
-        >
-          <span className="font-heading text-[clamp(2.25rem,9.5vw,6.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
-            {business.phone.display}
-          </span>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="mb-1 size-8 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-14 motion-reduce:transition-none"
-            strokeWidth={2}
-          />
-        </a>
+            <p
+              className="mt-8 font-heading text-[clamp(2.25rem,8vw,5.5rem)] leading-none font-extrabold tracking-tight text-ink tabular-nums"
+              translate="no"
+            >
+              {business.phone.display}
+            </p>
+          </div>
+
+          {/* The stub: separated by a dashed perforation with notches punched out. */}
+          <div className="relative flex items-center border-t-2 border-dashed border-ink bg-primary p-6 sm:p-10 lg:w-80 lg:border-t-0 lg:border-l-2">
+            <span
+              aria-hidden="true"
+              className="absolute -top-3 -left-3 size-6 rounded-full border-2 border-ink bg-background"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -top-3 -right-3 size-6 rounded-full border-2 border-ink bg-background lg:top-auto lg:right-auto lg:-bottom-3 lg:-left-3"
+            />
+            <CallButton
+              prominent
+              variant="ink"
+              size="xl"
+              className="w-full"
+            >
+              {hero.callCta}
+            </CallButton>
+          </div>
+        </div>
       </div>
     </section>
   );

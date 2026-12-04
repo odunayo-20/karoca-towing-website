@@ -21,7 +21,7 @@ export interface HeroSlideSource {
  * `hero.slideshow.alts` in every dictionary.
  */
 export const heroSlideSources: readonly HeroSlideSource[] = [
-  { id: "seafront", image: urbanTowing, alt: "seafront" },
   { id: "recovery", image: winchRecovery, alt: "recovery" },
+  { id: "seafront", image: urbanTowing, alt: "seafront" },
   { id: "battery", image: roadsideBattery, alt: "battery" },
 ];
