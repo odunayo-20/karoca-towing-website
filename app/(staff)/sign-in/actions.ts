@@ -30,6 +30,26 @@ export async function signIn(_state: SignInState, formData: FormData): Promise<S
   const db = getDb();
   if (!db) return { error: "Sign-in is not available right now." };
 
+  let signedIn: Awaited<ReturnType<typeof attemptSignIn>>;
+  try {
+    signedIn = await attemptSignIn(db, parsed);
+  } catch (error) {
+    // Already retried on the way; what is left is a database that cannot be reached.
+    console.error("Sign-in could not reach the database.", error);
+    return {
+      error:
+        "We could not reach the database. Check your internet connection and try again in a moment.",
+    };
+  }
+  if (!("user" in signedIn) || !signedIn.user) return { error: signedIn.error ?? null };
+  // Outside the try: redirect() works by throwing.
+  redirect(homePath({ ...signedIn.user, organisationName: null, targetArrivalMinutes: null }));
+}
+
+async function attemptSignIn(
+  db: NonNullable<ReturnType<typeof getDb>>,
+  parsed: ReturnType<typeof credentials.safeParse>,
+) {
   // Limits are kept in the database, so restarting the server does not reset them.
   // One counter per address and email slows guessing one account; one per address
   // slows trying many accounts.
@@ -54,7 +74,7 @@ export async function signIn(_state: SignInState, formData: FormData): Promise<S
   if (!user || !user.active || !matches) return wrong;
 
   if (!(await startSession(user.id))) return { error: "Sign-in is not available right now." };
-  redirect(homePath({ ...user, organisationName: null, targetArrivalMinutes: null }));
+  return { user };
 }
 
 /** Signs out and returns to the sign-in page. */
