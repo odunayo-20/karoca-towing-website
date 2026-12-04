@@ -38,6 +38,8 @@ export default function StaffLayout({ children }: { children: ReactNode }) {
       // The portal sets <html lang> to the staff member's language once it loads, and browser
       // translation tools change it too, so it may differ from the server's value at hydration.
       suppressHydrationWarning
+      // Browser translation rewrites text nodes under React and breaks updates (insertBefore errors).
+      translate="no"
       className={`${plexSans.variable} ${plexCondensed.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-muted text-foreground">
