@@ -64,7 +64,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
           </FooterColumn>
 
           <FooterColumn title={footer.pagesTitle} asNav>
-            <FooterLinks links={getNavLinks(locale, nav)} />
+            <FooterLinks links={getNavLinks(locale, nav, dictionary.bookingPage.promo.link)} />
           </FooterColumn>
 
           {/* All the ways to reach us, in one place. */}

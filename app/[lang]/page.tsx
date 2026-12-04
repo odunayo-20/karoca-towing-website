@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { BookingPromo } from "@/components/booking/booking-promo";
 import { CoverageSection } from "@/components/home/coverage-section";
 import { CtaSection } from "@/components/home/cta-section";
 import { Hero } from "@/components/home/hero";
@@ -34,6 +35,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Hero locale={lang} dictionary={dictionary} />
       <ServicesSection locale={lang} dictionary={dictionary} />
       <StepsSection dictionary={dictionary} />
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-20">
+          <BookingPromo locale={lang} labels={dictionary.bookingPage.promo} />
+        </div>
+      </section>
       <CoverageSection dictionary={dictionary} />
       <CtaSection dictionary={dictionary} />
     </>

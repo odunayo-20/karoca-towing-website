@@ -6,7 +6,10 @@ import { languageUrls, sitePaths, siteUrl } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const absolute = (path: string) => new URL(path, siteUrl).toString();
 
-  return sitePaths.flatMap((path) => {
+  // The business landing page is English only, so it has no language alternates.
+  const businessPage = { url: absolute("/business") };
+
+  const localizedPages = sitePaths.flatMap((path) => {
     const languages = {
       ...Object.fromEntries(
         Object.entries(languageUrls(path)).map(([locale, url]) => [
@@ -22,4 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+
+  return [...localizedPages, businessPage];
 }

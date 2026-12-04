@@ -23,7 +23,7 @@ export function DesktopNav({
   return (
     <nav
       aria-label={label}
-      className="hidden items-center gap-1 rounded-full bg-ink-raised p-1 ring-1 ring-ink-foreground/10 lg:flex"
+      className="hidden items-center gap-1 rounded-full bg-ink-raised p-1 ring-1 ring-ink-foreground/10 xl:flex"
     >
       {links.map((link) => {
         const current =
@@ -37,7 +37,9 @@ export function DesktopNav({
               "rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               current
                 ? "bg-primary text-primary-foreground"
-                : "text-ink-muted hover:text-ink-foreground",
+                : link.accent
+                  ? "text-primary ring-1 ring-primary/50 hover:bg-primary/10"
+                  : "text-ink-muted hover:text-ink-foreground",
             )}
           >
             {link.label}

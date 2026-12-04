@@ -19,11 +19,11 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
   const { nav, header, footer } = dictionary;
-  const links = getNavLinks(locale, nav);
+  const links = getNavLinks(locale, nav, dictionary.bookingPage.promo.link);
 
   return (
     <header className="sticky top-0 z-40 bg-ink text-ink-foreground">
-      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr] items-center gap-4 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr] items-center gap-4 px-4 sm:px-6 xl:grid-cols-[1fr_auto_1fr]">
         <Link
           href={`/${locale}`}
           className="shrink-0 justify-self-start rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -34,18 +34,15 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
         <DesktopNav links={links} label={header.mainNavLabel} />
 
         <div className="flex items-center justify-self-end gap-2">
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Suspense fallback={<span aria-hidden="true" className="inline-block h-11 w-20" />}>
               <LanguageSwitcher locale={locale} label={header.languageLabel} />
             </Suspense>
           </div>
           <CallButton size="touch" className="rounded-full">
             {header.call}
-            <span className="hidden font-bold xl:inline" translate="no">
-              {business.phone.display}
-            </span>
           </CallButton>
-          <div className="lg:hidden">
+          <div className="xl:hidden">
             <MobileNav
               locale={locale}
               links={links}

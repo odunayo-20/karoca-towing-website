@@ -20,6 +20,8 @@ import { LanguageLinks } from "./language-links";
 export interface NavLink {
   href: string;
   label: string;
+  /** Drawn in the brand colour: a call to action among the plain pages. */
+  accent?: boolean;
 }
 
 interface MobileNavProps {
@@ -82,7 +84,9 @@ export function MobileNav({ locale, links, labels }: MobileNavProps) {
                     }
                     className={cn(
                       "group flex min-h-16 items-center gap-4 border-b border-ink-foreground/10 font-heading text-3xl font-extrabold tracking-tight uppercase",
-                      current ? "text-primary" : "text-ink-foreground",
+                      current || link.accent
+                        ? "text-primary"
+                        : "text-ink-foreground",
                     )}
                   >
                     <span
