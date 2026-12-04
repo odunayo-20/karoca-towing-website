@@ -74,7 +74,7 @@ export function ServicePageContent({
       </section>
 
       {/* Lead-in: what it is, and the ways to act on it. */}
-      <section className="bg-background">
+      <section className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16 lg:py-14">
           <p className="max-w-2xl text-xl leading-relaxed sm:text-2xl">
             {item.text}
@@ -88,7 +88,7 @@ export function ServicePageContent({
               <Link
                 href={`/${locale}/how-it-works`}
                 className={buttonVariants({
-                  variant: "outline",
+                  variant: "inverse",
                   size: "xl",
                   className: "w-full sm:w-auto",
                 })}

@@ -62,7 +62,7 @@ export function ServicesSection({ locale, dictionary }: ServicesSectionProps) {
                   className={
                     featured
                       ? "group relative flex h-full min-h-72 flex-col justify-between gap-12 overflow-hidden bg-ink p-6 text-ink-foreground transition-colors hover:bg-ink-raised sm:p-8 lg:min-h-96"
-                      : "group flex h-full min-h-56 flex-col justify-between gap-10 p-6 transition-colors hover:bg-accent sm:p-7"
+                      : "group relative flex h-full min-h-56 flex-col justify-between gap-10 p-6 transition-colors hover:bg-accent sm:p-7"
                   }
                 >
                   <div className="flex items-start justify-between">

@@ -1,8 +1,8 @@
-import { Mail, MapPin, Star } from "lucide-react";
-import Image from "next/image";
+import { Mail, MapPin, Phone, Star } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { LiveDot } from "@/components/live-dot";
 import {
   business,
   formatAddress,
@@ -12,6 +12,7 @@ import {
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
+import { BrandLogo } from "./brand-logo";
 import { LanguageLinks } from "./language-links";
 import type { NavLink } from "./mobile-nav";
 import { getNavLinks } from "./nav-links";
@@ -22,7 +23,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
-  const { footer, nav, cta, services } = dictionary;
+  const { footer, nav, cta, services, aboutPage } = dictionary;
 
   const serviceLinks: NavLink[] = serviceKeys.map((key) => ({
     href: `/${locale}/services/${serviceSlugs[key]}`,
@@ -31,69 +32,75 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
 
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1.2fr_1fr_1fr] lg:gap-12 lg:py-16">
-        <div className="flex flex-col items-start gap-5">
-          <Link href={`/${locale}`} className="rounded-md">
-            <Image
-              src="/karoca-logo.png"
-              alt={business.name}
-              width={1200}
-              height={600}
-              sizes="192px"
-              className="h-24 w-auto"
-            />
-          </Link>
-          <p className="max-w-xs leading-relaxed text-ink-muted">{cta.text}</p>
-          {business.googleReviewsUrl ? (
-            <a
-              href={business.googleReviewsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-primary"
-            >
-              <Star aria-hidden="true" className="size-4 text-primary" />
-              {footer.reviews}
-            </a>
-          ) : null}
-        </div>
-
-        <FooterColumn title={nav.contact}>
-          <a
-            href={business.phone.href}
-            className="inline-flex min-h-11 items-center font-heading text-3xl font-bold tracking-tight text-primary hover:underline hover:underline-offset-4"
-          >
-            {business.phone.display}
-          </a>
-          <ul className="mt-3 flex flex-col gap-3 text-ink-muted">
-            {business.email ? (
-              <FooterInfo icon={<Mail />}>
-                <a
-                  href={`mailto:${business.email}`}
-                  className="break-all text-ink-foreground underline underline-offset-4"
-                >
-                  {business.email}
-                </a>
-              </FooterInfo>
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-12">
+          {/* Who we are, and whether we are open. */}
+          <div className="flex flex-col items-start gap-5 sm:col-span-2 lg:col-span-1">
+            <Link href={`/${locale}`} className="rounded-md">
+              <BrandLogo className="h-20" />
+            </Link>
+            <p className="max-w-xs leading-relaxed text-ink-muted">{cta.text}</p>
+            {business.openAllHours ? (
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-ink-foreground/15 px-4 py-2 text-sm font-semibold">
+                <LiveDot />
+                {aboutPage.principles.items.available.title}
+              </p>
             ) : null}
-            {business.address ? (
-              <FooterInfo icon={<MapPin />}>
-                <address className="not-italic">
-                  {formatAddress(business.address)}
-                </address>
-              </FooterInfo>
-            ) : (
-              <FooterInfo icon={<MapPin />}>{business.city}</FooterInfo>
-            )}
-          </ul>
-        </FooterColumn>
+            {business.googleReviewsUrl ? (
+              <a
+                href={business.googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-primary"
+              >
+                <Star aria-hidden="true" className="size-4 text-primary" />
+                {footer.reviews}
+              </a>
+            ) : null}
+          </div>
 
-        <FooterColumn title={nav.services} asNav>
-          <FooterLinks links={serviceLinks} />
-        </FooterColumn>
+          <FooterColumn title={nav.services} asNav>
+            <FooterLinks links={serviceLinks} />
+          </FooterColumn>
 
-        <FooterColumn title={footer.pagesTitle} asNav>
-          <FooterLinks links={getNavLinks(locale, nav)} />
-        </FooterColumn>
+          <FooterColumn title={footer.pagesTitle} asNav>
+            <FooterLinks links={getNavLinks(locale, nav)} />
+          </FooterColumn>
+
+          {/* All the ways to reach us, in one place. */}
+          <FooterColumn title={nav.contact}>
+            <ul className="flex flex-col gap-4">
+              <ContactLine icon={<Phone />}>
+                <a
+                  href={business.phone.href}
+                  translate="no"
+                  className="font-heading text-2xl font-extrabold tracking-tight !text-primary hover:underline hover:underline-offset-4"
+                >
+                  {business.phone.display}
+                </a>
+              </ContactLine>
+              {business.email ? (
+                <ContactLine icon={<Mail />}>
+                  <a
+                    href={`mailto:${business.email}`}
+                    className="break-all underline underline-offset-4 hover:text-primary"
+                  >
+                    {business.email}
+                  </a>
+                </ContactLine>
+              ) : null}
+              <ContactLine icon={<MapPin />}>
+                {business.address ? (
+                  <address className="not-italic">
+                    {formatAddress(business.address)}
+                  </address>
+                ) : (
+                  business.city
+                )}
+              </ContactLine>
+            </ul>
+          </FooterColumn>
+        </div>
       </div>
 
       {/* Extra bottom space on phones so the call bar never covers this row. */}
@@ -124,18 +131,20 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
   );
 }
 
-interface FooterColumnProps {
+function FooterColumn({
+  title,
+  asNav = false,
+  children,
+}: {
   title: string;
   /** Link lists are navigation landmarks; contact details are not. */
   asNav?: boolean;
   children: ReactNode;
-}
-
-function FooterColumn({ title, asNav = false, children }: FooterColumnProps) {
+}) {
   const Wrapper = asNav ? "nav" : "div";
   return (
     <Wrapper {...(asNav ? { "aria-label": title } : {})}>
-      <h2 className="mb-4 text-sm font-semibold tracking-wide text-ink-muted uppercase">
+      <h2 className="mb-4 text-sm font-semibold tracking-[0.12em] text-primary uppercase">
         {title}
       </h2>
       {children}
@@ -160,13 +169,13 @@ function FooterLinks({ links }: { links: NavLink[] }) {
   );
 }
 
-function FooterInfo({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function ContactLine({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
     <li className="flex items-start gap-3">
-      <span aria-hidden="true" className="mt-0.5 text-primary [&_svg]:size-5">
+      <span aria-hidden="true" className="mt-1 text-primary [&_svg]:size-5">
         {icon}
       </span>
-      <span>{children}</span>
+      <span className="text-ink-muted [&_a]:text-ink-foreground">{children}</span>
     </li>
   );
 }

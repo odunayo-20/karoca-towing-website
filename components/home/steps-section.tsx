@@ -37,7 +37,7 @@ export function StepsSection({ dictionary }: { dictionary: Dictionary }) {
           {/* The road: runs through the centre of every waypoint. */}
           <span
             aria-hidden="true"
-            className="absolute top-7 bottom-7 left-7 border-l-2 border-dashed border-ink/30 md:inset-x-7 md:top-7 md:bottom-auto md:left-auto md:border-t-2 md:border-l-0"
+            className="absolute top-7 bottom-7 left-7 border-l-2 border-dashed border-ink/30 md:inset-x-7 md:top-7 md:bottom-auto md:border-t-2 md:border-l-0"
           />
 
           {steps.items.map((item, index) => {

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -7,6 +6,8 @@ import { business } from "@/lib/business";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionary";
 
+import { BrandLogo } from "./brand-logo";
+import { DesktopNav } from "./desktop-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
 import { getNavLinks } from "./nav-links";
@@ -21,42 +22,29 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
   const links = getNavLinks(locale, nav);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-foreground/10 bg-ink text-ink-foreground">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
-        <Link href={`/${locale}`} className="shrink-0 rounded-md">
-          <Image
-            src="/karoca-logo.png"
-            alt={business.name}
-            width={1200}
-            height={600}
-            priority
-            sizes="112px"
-            className="h-12 w-auto sm:h-14"
-          />
+    <header className="sticky top-0 z-40 bg-ink text-ink-foreground">
+      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr] items-center gap-4 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
+        <Link
+          href={`/${locale}`}
+          className="shrink-0 justify-self-start rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <BrandLogo className="h-14 sm:h-16" />
         </Link>
 
-        <nav
-          aria-label={header.mainNavLabel}
-          className="ml-6 hidden items-center gap-1 lg:flex"
-        >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <DesktopNav links={links} label={header.mainNavLabel} />
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           <div className="hidden lg:block">
             <Suspense fallback={<span aria-hidden="true" className="inline-block h-11 w-20" />}>
               <LanguageSwitcher locale={locale} label={header.languageLabel} />
             </Suspense>
           </div>
-          <CallButton size="touch">{header.call}</CallButton>
+          <CallButton size="touch" className="rounded-full">
+            {header.call}
+            <span className="hidden font-bold xl:inline" translate="no">
+              {business.phone.display}
+            </span>
+          </CallButton>
           <div className="lg:hidden">
             <MobileNav
               locale={locale}

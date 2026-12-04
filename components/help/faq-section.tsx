@@ -33,7 +33,7 @@ export function FaqSection({ dictionary }: { dictionary: Dictionary }) {
               key={item.question}
               className="rounded-2xl border border-ink/15 bg-muted px-5 not-last:border-b"
             >
-              <AccordionTrigger className="min-h-16 items-center gap-4 py-4 text-lg font-semibold hover:no-underline">
+              <AccordionTrigger className="min-h-16 items-center gap-4 py-4 font-sans text-lg font-semibold not-italic hover:no-underline">
                 {item.question}
               </AccordionTrigger>
               {/* hiddenUntilFound keeps answers in the HTML and lets find-in-page open them. */}
