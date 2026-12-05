@@ -26,7 +26,14 @@ export function proxy(request: NextRequest) {
 
   // Always default to Croatian, regardless of the browser's language.
   const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+  if (pathname === "/") {
+    // Answer the bare address with the page itself, not a redirect: link-preview crawlers
+    // (Facebook, WhatsApp, LinkedIn) often do not follow a temporary redirect, so a shared
+    // root link would show no preview. The page's canonical and og:url still name /hr.
+    url.pathname = `/${defaultLocale}`;
+    return NextResponse.rewrite(url);
+  }
+  url.pathname = `/${defaultLocale}${pathname}`;
   return NextResponse.redirect(url);
 }
 
